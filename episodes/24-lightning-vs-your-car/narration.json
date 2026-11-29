@@ -1,0 +1,56 @@
+{
+ "voice": "af_heart",
+ "speed": 1.1,
+ "lines": [
+  {
+   "i": 1,
+   "text": "The tyres won't save you.",
+   "dur": 1.239,
+   "start": 0.2,
+   "end": 1.439
+  },
+  {
+   "i": 2,
+   "text": "Lightning just hit your car.",
+   "dur": 1.324,
+   "start": 1.639,
+   "end": 2.963
+  },
+  {
+   "i": 3,
+   "text": "It crossed kilometres of air. Rubber is nothing.",
+   "dur": 2.464,
+   "start": 3.163,
+   "end": 5.627
+  },
+  {
+   "i": 4,
+   "text": "The metal shell carries about thirty thousand amps around you.",
+   "dur": 3.007,
+   "start": 5.827,
+   "end": 8.834
+  },
+  {
+   "i": 5,
+   "text": "Hands in your lap, off the metal.",
+   "dur": 1.484,
+   "start": 9.034,
+   "end": 10.518
+  },
+  {
+   "i": 6,
+   "text": "The twist?",
+   "dur": 0.586,
+   "start": 10.718,
+   "end": 11.304
+  },
+  {
+   "i": 7,
+   "text": "Often, it's the tyres that blow.",
+   "dur": 1.588,
+   "start": 11.504,
+   "end": 13.092
+  }
+ ],
+ "card_start": 13.142000000000001
+}

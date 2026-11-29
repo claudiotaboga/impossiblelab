@@ -10,21 +10,21 @@ def font(w, s): return ImageFont.truetype(F + f"Inter-{w}.otf", s)
 AMBER = (255, 176, 46); WHITE = (255, 255, 255); INK = (18, 12, 6)
 
 # ---- per-episode content: the only block to change for a new episode ----
-EP_NUM = 22
-TITLE = ["ALL YOUR BACTERIA", "ON ONE SCALE"]
+EP_NUM = None   # EXPLORE reel (Playbook v3 rule 1): no "#NN" tag, "THE IMPOSSIBLE LAB" only
+TITLE = ["LIGHTNING VS", "YOUR CAR"]
 FACTS = [  # (start, end, text) — times match the narration lines
-    (3.85, 6.10, "1 DISC = 1 TRILLION · 38 vs 30"),
-    (6.35, 8.75, "ALL TOGETHER ≈ 0.2 kg · 0.3 % OF YOU"),
-    (8.95, 10.15, "ALMOST ALL LIVE IN YOUR COLON"),
+    (3.30, 5.60, "IT JUST CROSSED KILOMETRES OF AIR"),
+    (6.00, 8.80, "≈ 30,000 A FLOW OVER THE METAL"),
+    (9.10, 10.50, "WINDOWS UP · HANDS OFF THE METAL"),
 ]
-CARD_SUB = "70 kg reference adult · Sender, Fuchs & Milo 2016"
-CARD = [("Bacteria in you", "≈ 38 trillion", "3.8 × 10¹³ · PLOS Biology 2016"),
-        ("Your own cells", "≈ 30 trillion", "3.0 × 10¹³ · 84 % are red blood cells"),
-        ("All bacteria", "≈ 0.2 kg", "Old claim 1–3 kg · medium apple 182 g"),
+CARD_SUB = "Hard-top metal car · US National Weather Service"
+CARD = [("Typical flash", "≈ 30,000 A", "≈ 300 million volts · NWS"),
+        ("Channel heat", "≈ 28,000 °C", "50,000 °F · 5× the Sun's surface"),
+        ("What saves you", "Metal shell", "Not the tyres · not convertibles"),
        ]
-DISCLAIMER = "Don't try this. Never take antibiotics to change it."
-NEXT = "TOMORROW: PUSH A SHIP WITH ONE FINGER"   # series teaser end card (binding for TIL-23 = V3)
-NEXT_START = 13.9
+DISCLAIMER = "Don't try this. In a storm, stay inside a hard-top car."
+NEXT = "TOMORROW: MANTIS SHRIMP VS YOUR GLASS"   # series teaser end card (binding for TIL-25 = V4)
+NEXT_START = 13.85
 
 # ---- follow invite (Claudio, 20 Nov 2026: "invite the viewer to subscribe to the channel") — house rule, every reel ----
 # Shown mid-reel, while most viewers are still watching (avg watch ≈ 9 s; the 13.5 s end card is seen by few),
@@ -69,7 +69,7 @@ def frame(f):
     img.alpha_composite(g)
 
     # tag
-    pill(img, W / 2, 150, f"THE IMPOSSIBLE LAB  ·  #{EP_NUM:02d}", font("Bold", 34), AMBER, INK)
+    pill(img, W / 2, 150, "THE IMPOSSIBLE LAB" if EP_NUM is None else f"THE IMPOSSIBLE LAB  ·  #{EP_NUM:02d}", font("Bold", 34), AMBER, INK)
     # title: big for the hook, then smaller
     k = ease((t - 1.3) / 0.5)
     size = int(84 - 26 * k); y0 = 250 - 10 * k
@@ -93,6 +93,7 @@ def frame(f):
             ends = [i for i, w in enumerate(shown[:-1]) if w["w"][-1] in ".?!"]
             if ends: shown = shown[ends[-1] + 1:]
             rows = wrap(shown, cf, W - 160, d)
+            rows = rows[-2:]   # never more than 2 caption rows (a 3rd row touched the FOLLOW pill in ep. 24)
             yb = 1330 - (len(rows) - 1) * 40
             for ri, row in enumerate(rows):
                 xs = sum(d.textlength(w["w"] + " ", font=cf) for w in row) - d.textlength(" ", font=cf)

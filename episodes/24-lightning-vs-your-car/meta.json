@@ -1,0 +1,49 @@
+{
+ "episode_id": "TIL-24",
+ "status": "ready",
+ "qa_passed": true,
+ "width": 1080,
+ "height": 1920,
+ "duration_seconds": 15.0,
+ "title": "Lightning hits your car: it's NOT the tyres",
+ "video_url": "https://raw.githubusercontent.com/claudiotaboga/impossiblelab/main/episodes/24-lightning-vs-your-car/video.mp4",
+ "caption": "The tyres won't save you. ⚡🚗\n\nA lightning bolt has just crossed thousands of metres of air, so a little rubber is nothing to it. What protects you in a hard-topped metal car is the metal itself: the roof and sides carry the current (a typical flash is about 30,000 amps, per the US National Weather Service) around you and down to the ground. That's also why convertibles, fibreglass cars, motorbikes and bikes give no protection. The usual casualties are the car's electronics and, very often, a tyre that blows as the current leaves through it.\n\nSend this to the driver who still says the rubber tyres keep you safe.\n\nTomorrow: a mantis shrimp punch vs your aquarium glass. 🔔 Follow @the.impossible.lab (or subscribe on YouTube) so you don't miss it.\n\n⚠️ Don't try this. In a thunderstorm, stay inside a hard-top car with the windows up and your hands off the metal.\n\n#lightning #carsafety #mythbusting #science #physics #storm #sciencefacts #theimpossiblelab",
+ "sources": [
+  "https://weather.gov/safety/lightning-cars",
+  "https://weather.gov/fwd/ltgmythvfact",
+  "https://www.weather.gov/okx/LightningSafetyAwarenessWeek",
+  "https://www.canada.ca/en/environment-climate-change/services/lightning/learn-more/facts-myths.html",
+  "https://www.weather.gov/safety/lightning-power",
+  "https://www.weather.gov/mlb/what_is_lightning"
+ ],
+ "qa": {
+  "duration_s": 15.0,
+  "resolution": "1080x1920",
+  "video": "H.264 High yuv420p, 24 fps, faststart",
+  "audio": "AAC LC 128k 48 kHz stereo",
+  "max_1s_video_mbps": 2.74,
+  "loudness_lufs": -14.2,
+  "true_peak_dbfs": -1.9,
+  "frames_inspected": [
+   "0.5",
+   "1.9 (bolt held, L2)",
+   "2.6",
+   "4.2",
+   "4.9 (RUBBER ✗)",
+   "5.4 (FOLLOW pill)",
+   "7.1 (FOLLOW pill)",
+   "7.9 (FOLLOW pill)",
+   "9.8 (HANDS IN LAP)",
+   "10.9",
+   "12.1 (arc)",
+   "12.7 (TYRE BLOWN)",
+   "13.75 (card + disclaimer)",
+   "14.96 (end card + follow, loop strike)"
+  ],
+  "disclaimer_caption": true,
+  "disclaimer_card": true,
+  "follow_invite": "pill 5.0-8.2 s + end card + caption",
+  "sha256": "f9a8e3785b43fc20f5be9f61280d388421da0dc6dcf2baacb99deed53378968f",
+  "checked": "2026-11-29 EET"
+ }
+}

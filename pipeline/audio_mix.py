@@ -151,32 +151,28 @@ def tinkles(t0, dur, k=10):  # falling shards
 def pop(g=1.0, f=None):  # popcorn pop: short bright snap + small body
     n = int(0.09 * SR); tt = np.arange(n) / SR; f = f or rng.uniform(500, 1100)
     return (hp(rng.standard_normal(n), 1800) * np.exp(-tt * 90) * 0.9 + np.sin(2 * np.pi * f * tt) * np.exp(-tt * 60) * 0.6) * g
-# ---- episode 22 SFX: every bacterium in your body on one scale ----
-def clinkglass(g=1.0):  # glass jar set down on a steel pan
-    return (clink(2600, 0.4) * 0.8 + thud(0.4, 90) * 0.6) * g
-def splash(dur=1.0):  # toilet flush: rushing water swirl
+# ---- episode 24 SFX: lightning hits your car ----
+def thunderclap(dur=2.2):  # close strike: sharp crack + rolling low rumble
     n = int(dur * SR); tt = np.arange(n) / SR
-    x = bp(rng.standard_normal(n), 300, 3000) * (0.6 + 0.4 * np.sin(2 * np.pi * 6 * tt))
-    return x * np.sin(np.linspace(0, np.pi, n)) ** 0.8
-def ding(f=1320, dur=0.5):
+    roll = lp(rng.standard_normal(n), 220) * np.exp(-tt * 1.6) * (0.7 + 0.3 * np.sin(2 * np.pi * 3.1 * tt)) * 2.2
+    c = crack(0.35); out = roll.copy(); m = min(n, len(c)); out[:m] += c[:m] * 1.4
+    return out
+def buzz(dur):  # electric current crawling over metal
     n = int(dur * SR); tt = np.arange(n) / SR
-    return (np.sin(2 * np.pi * f * tt) + 0.5 * np.sin(2 * np.pi * f * 1.5 * tt)) * np.exp(-tt * 6) * 0.6
-put(sfx, whoosh(0.2, 2000, 600, False), B["jar"] - 0.15, 0.12); put(sfx, clinkglass(), B["jar"], 0.45)
-put(sfx, creak(0.35), B["jar"] + 0.02, 0.25)
-put(sfx, thud(0.3, 110), B["apple"], 0.55); put(sfx, creak(0.6), B["apple"] + 0.03, 0.25)
-s0, s1 = B["stream"]
-for k in range(B["n_beads"]):
-    if k % 2 == 0: put(sfx, plink(rng.uniform(1500, 2600), 0.12), s0 + (s1 - s0) * k / B["n_beads"] + 0.45, 0.05)
-d0, dd = B["disc"]
-for k in range(B["ng"]):
-    put(sfx, beep(900 + 25 * k, 0.03), d0 + k * dd, 0.05 if k < B["nr"] else 0.08)
-put(sfx, pop(1.0, 500), B["cell"], 0.4); put(sfx, pop(0.8, 1400), B["bug"], 0.35); put(sfx, ding(1760, 0.4), B["x"], 0.18)
-put(sfx, ding(1100, 0.5), B["bal2"] + 0.15, 0.2)
-put(sfx, shimmer(0.8), B["glow"], 0.3)
-f0, fd = B["flush"]
-put(sfx, splash(0.4 + fd * B["n_flush"] + 0.4), f0 - 0.1, 0.35)
-for k in range(B["n_flush"]): put(sfx, whoosh(0.25, 1800, 400, False), f0 + k * fd, 0.06)
-put(sfx, ding(990, 0.5), f0 + fd * B["n_flush"] + 0.25, 0.22)
+    x = np.sign(np.sin(2 * np.pi * 120 * tt)) * 0.3 + hp(rng.standard_normal(n), 3000) * 0.5
+    return x * np.clip(tt / 0.05, 0, 1) * np.clip((dur - tt) / 0.1, 0, 1)
+def bang(dur=0.8):  # tyre blow-out: loud pop + air rush
+    n = int(dur * SR); tt = np.arange(n) / SR
+    return hp(rng.standard_normal(n), 500) * np.exp(-tt * 30) * 1.6 + thud(dur, 45) + bp(rng.standard_normal(n), 1500, 6000) * np.exp(-tt * 4) * 0.4
+put(sfx, rain(DUR), 0.0, 0.18)
+for k in (0, 2, 4):   # first stroke of the hook, of line 2 and of the loop
+    b0 = B["strokes"][k][0]; put(sfx, thunderclap(max(0.4, min(2.2, DUR - b0))), b0, 0.55)
+put(sfx, buzz(0.8), 0.05, 0.10)
+put(sfx, wind(B["t3b"] - B["cuts"][1], 0.6), B["cuts"][1], 0.12)   # held L3 bolt: soft air tone
+put(sfx, buzz(1.5), B["cuts"][3] + 0.1, 0.08)
+TB_ = B["tyre_blow"]
+put(sfx, buzz(0.32), TB_, 0.22); put(sfx, crack(0.3), TB_, 0.3); put(sfx, bang(0.9), TB_ + 0.20, 0.6)
+put(sfx, whistle(0.9) * 0.4, TB_ + 0.3, 0.12)
 for t_cut in B["cuts"]:
     put(sfx, whoosh(0.35, 1800, 500, False), t_cut - 0.15, 0.10)
 put(sfx, thud(0.4, 60), CARD_START, 0.6); put(sfx, whoosh(0.3, 800, 3000), CARD_START - 0.25, 0.2)

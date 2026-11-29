@@ -4,13 +4,13 @@ from kokoro_onnx import Kokoro
 from config import VOICE, VOICE_SPEED
 
 LINES = [
-    "Your bacteria weigh about an apple.",
-    "Every germ in you, on one scale.",
-    "Nearly forty trillion, more than your own cells.",
-    "Each is so tiny, they total two hundred grams.",
-    "Most live in your gut.",
+    "The tyres won't save you.",
+    "Lightning just hit your car.",
+    "It crossed kilometres of air. Rubber is nothing.",
+    "The metal shell carries about thirty thousand amps around you.",
+    "Hands in your lap, off the metal.",
     "The twist?",
-    "One trip to the toilet can flip the count.",
+    "Often, it's the tyres that blow.",
 ]
 
 k = Kokoro("models/kokoro-v1.0.onnx", "models/voices-v1.0.bin")
