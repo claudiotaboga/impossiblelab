@@ -10,20 +10,20 @@ def font(w, s): return ImageFont.truetype(F + f"Inter-{w}.otf", s)
 AMBER = (255, 176, 46); WHITE = (255, 255, 255); INK = (18, 12, 6)
 
 # ---- per-episode content: the only block to change for a new episode ----
-EP_NUM = None   # EXPLORE reel (Playbook v3 rule 1): no "#NN" tag, "THE IMPOSSIBLE LAB" only
-TITLE = ["LIGHTNING VS", "YOUR CAR"]
+EP_NUM = 25     # CORE reel (E22 r1: your fingertip on the glass at t = 0)
+TITLE = ["MANTIS SHRIMP VS", "YOUR GLASS"]
 FACTS = [  # (start, end, text) — times match the narration lines
-    (3.30, 5.60, "IT JUST CROSSED KILOMETRES OF AIR"),
-    (6.00, 8.80, "≈ 30,000 A FLOW OVER THE METAL"),
-    (9.10, 10.50, "WINDOWS UP · HANDS OFF THE METAL"),
+    (1.95, 4.35, "CLUB SPEED ≈ 80 KM/H"),
+    (4.70, 6.15, "WHOLE STRIKE: UNDER 3 MS"),
+    (11.40, 12.70, "1998: A 10 CM SHRIMP · 6 MM GLASS"),
 ]
-CARD_SUB = "Hard-top metal car · US National Weather Service"
-CARD = [("Typical flash", "≈ 30,000 A", "≈ 300 million volts · NWS"),
-        ("Channel heat", "≈ 28,000 °C", "50,000 °F · 5× the Sun's surface"),
-        ("What saves you", "Metal shell", "Not the tyres · not convertibles"),
+CARD_SUB = "Peacock mantis shrimp · Patek et al., 2004–2005"
+CARD = [("Club speed", "≈ 23 m/s", "≈ 83 km/h · strike < 3 ms"),
+        ("Two hits per punch", "≈ 0.4 ms apart", "club ≤ 1,501 N · bubble ≤ 504 N"),
+        ("Glass broken", "6 mm", "'Tyson', 10 cm, 1998 · Nat Geo"),
        ]
-DISCLAIMER = "Don't try this. In a storm, stay inside a hard-top car."
-NEXT = "TOMORROW: MANTIS SHRIMP VS YOUR GLASS"   # series teaser end card (binding for TIL-25 = V4)
+DISCLAIMER = "Don't try this. Never tap or reach into its tank."
+NEXT = "TOMORROW: COULD YOU CATCH YOUR PHONE?"   # series teaser end card (binding for TIL-26 = X3-a)
 NEXT_START = 13.85
 
 # ---- follow invite (Claudio, 20 Nov 2026: "invite the viewer to subscribe to the channel") — house rule, every reel ----

@@ -1,0 +1,48 @@
+{
+ "episode_id": "TIL-25",
+ "status": "ready",
+ "qa_passed": true,
+ "width": 1080,
+ "height": 1920,
+ "duration_seconds": 15.0,
+ "title": "Can a mantis shrimp crack your aquarium glass?",
+ "video_url": "https://raw.githubusercontent.com/claudiotaboga/impossiblelab/main/episodes/25-mantis-shrimp-vs-glass/video.mp4",
+ "caption": "This shrimp can crack your glass. 🦐💥\n\nThe peacock mantis shrimp's club hits at up to about 23 m/s (≈ 80 km/h) and the whole strike is over in under 3 milliseconds — around 50 times faster than you blink. Every punch lands twice: first the club, then a bubble of vapour that forms in the water and collapses with a tiny flash, about 0.4 ms later (Patek & Caldwell, 2005). In 1998 a 10 cm mantis shrimp nicknamed Tyson smashed through the 6 mm glass of his tank.\n\nSend this to the friend who always taps on the aquarium glass.\n\nA new impossible experiment every day — tomorrow: could you catch your phone before it hits the floor? 🔔 Follow @the.impossible.lab (or subscribe on YouTube) so you don't miss it.\n\n⚠️ Don't try this. Never tap on a mantis shrimp's tank or put your hand in it — that punch can hurt.\n\n#mantisshrimp #animalfacts #aquarium #science #physics #sealife #sciencefacts #theimpossiblelab",
+ "sources": [
+  "https://newsarchive.berkeley.edu/news/media/releases/2004/04/21_shrimp.shtml",
+  "https://scholars.duke.edu/individual/pub953836",
+  "https://www.nationalgeographic.com/science/article/the-mantis-shrimp-has-the-worlds-fastest-punch",
+  "https://www.nationalgeographic.com/animals/invertebrates/facts/mantis-shrimp"
+ ],
+ "qa": {
+  "duration_s": 15.0,
+  "resolution": "1080x1920",
+  "video": "H.264 High yuv420p, 24 fps, faststart",
+  "audio": "AAC LC 128k 48 kHz stereo",
+  "max_1s_video_mbps": 4.09,
+  "loudness_lufs": -14.4,
+  "true_peak_dbfs": -1.3,
+  "frames_inspected": [
+   "0.1 (fingertip on glass + shrimp, fish control)",
+   "0.5",
+   "1.0 (crack star)",
+   "2.4 (strike, chip)",
+   "3.0",
+   "4.8",
+   "5.6 (FOLLOW pill + blink board)",
+   "7.2 (FOLLOW pill)",
+   "8.2 (HIT 1)",
+   "9.5 (HIT 2)",
+   "11.0",
+   "11.7 (final strike)",
+   "12.2 (shatter)",
+   "13.6 (card + disclaimer)",
+   "14.96 (end card + follow)"
+  ],
+  "disclaimer_caption": true,
+  "disclaimer_card": true,
+  "follow_invite": "pill 5.0-8.2 s + end card + caption",
+  "sha256": "92809415f670207769c8fdbb4cc83b1b841254461e7ab96fcdeb2805f3063c85",
+  "checked": "2026-11-30 EET"
+ }
+}

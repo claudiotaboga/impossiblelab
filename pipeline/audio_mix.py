@@ -151,28 +151,37 @@ def tinkles(t0, dur, k=10):  # falling shards
 def pop(g=1.0, f=None):  # popcorn pop: short bright snap + small body
     n = int(0.09 * SR); tt = np.arange(n) / SR; f = f or rng.uniform(500, 1100)
     return (hp(rng.standard_normal(n), 1800) * np.exp(-tt * 90) * 0.9 + np.sin(2 * np.pi * f * tt) * np.exp(-tt * 60) * 0.6) * g
-# ---- episode 24 SFX: lightning hits your car ----
-def thunderclap(dur=2.2):  # close strike: sharp crack + rolling low rumble
+# ---- episode 25 SFX: mantis shrimp vs your aquarium glass ----
+def snap(dur=0.25):  # club strike on glass: very sharp click + glassy ring
     n = int(dur * SR); tt = np.arange(n) / SR
-    roll = lp(rng.standard_normal(n), 220) * np.exp(-tt * 1.6) * (0.7 + 0.3 * np.sin(2 * np.pi * 3.1 * tt)) * 2.2
-    c = crack(0.35); out = roll.copy(); m = min(n, len(c)); out[:m] += c[:m] * 1.4
-    return out
-def buzz(dur):  # electric current crawling over metal
+    click = hp(rng.standard_normal(n), 2500) * np.exp(-tt * 180) * 2.0
+    ring = sum(np.sin(2 * np.pi * f * tt) * np.exp(-tt * d) for f, d in ((2900, 18), (4700, 26), (6100, 34))) * 0.35
+    return click + ring + thud(dur, 90) * 0.4
+def bloop(dur=0.5):  # slow-motion bubble swelling under water
     n = int(dur * SR); tt = np.arange(n) / SR
-    x = np.sign(np.sin(2 * np.pi * 120 * tt)) * 0.3 + hp(rng.standard_normal(n), 3000) * 0.5
-    return x * np.clip(tt / 0.05, 0, 1) * np.clip((dur - tt) / 0.1, 0, 1)
-def bang(dur=0.8):  # tyre blow-out: loud pop + air rush
+    return np.sin(2 * np.pi * (160 + 220 * tt / dur) * tt) * np.sin(np.pi * tt / dur) ** 2 * 0.6
+def aquarium(dur):  # filter hum + tiny bubbles
     n = int(dur * SR); tt = np.arange(n) / SR
-    return hp(rng.standard_normal(n), 500) * np.exp(-tt * 30) * 1.6 + thud(dur, 45) + bp(rng.standard_normal(n), 1500, 6000) * np.exp(-tt * 4) * 0.4
-put(sfx, rain(DUR), 0.0, 0.18)
-for k in (0, 2, 4):   # first stroke of the hook, of line 2 and of the loop
-    b0 = B["strokes"][k][0]; put(sfx, thunderclap(max(0.4, min(2.2, DUR - b0))), b0, 0.55)
-put(sfx, buzz(0.8), 0.05, 0.10)
-put(sfx, wind(B["t3b"] - B["cuts"][1], 0.6), B["cuts"][1], 0.12)   # held L3 bolt: soft air tone
-put(sfx, buzz(1.5), B["cuts"][3] + 0.1, 0.08)
-TB_ = B["tyre_blow"]
-put(sfx, buzz(0.32), TB_, 0.22); put(sfx, crack(0.3), TB_, 0.3); put(sfx, bang(0.9), TB_ + 0.20, 0.6)
-put(sfx, whistle(0.9) * 0.4, TB_ + 0.3, 0.12)
+    x = np.sin(2 * np.pi * 100 * tt) * 0.08 + lp(rng.standard_normal(n), 500) * 0.15
+    for k in range(int(dur * 6)):
+        t0 = rng.uniform(0, dur - 0.05); i = int(t0 * SR); m = int(0.04 * SR); u = np.arange(m) / SR
+        x[i:i + m] += np.sin(2 * np.pi * rng.uniform(600, 1400) * u) * np.exp(-u * 90) * 0.25
+    return x
+def shatter(dur=1.2):  # glass pane breaking + water gush
+    n = int(dur * SR); tt = np.arange(n) / SR
+    burst = hp(rng.standard_normal(n), 1800) * np.exp(-tt * 8) * 1.4
+    gush = lp(rng.standard_normal(n), 1200) * np.clip(tt / 0.1, 0, 1) * np.exp(-tt * 1.8) * 1.1
+    return burst + gush + thud(dur, 55) * 0.8
+put(sfx, aquarium(DUR), 0.0, 0.35)
+for k, th in enumerate(B["fast_strikes"]):
+    put(sfx, snap(0.3), th, 0.75 if k in (0, 5) else 0.5)
+put(sfx, crack(0.3), B["fast_strikes"][0] + 0.02, 0.35); put(sfx, crack(0.3), B["fast_strikes"][5] + 0.02, 0.35)
+put(sfx, whoosh(1.5, 200, 900), B["hit1"] - 1.5, 0.12)          # slow-motion approach
+put(sfx, thud(0.7, 50) + snap(0.7) * 0.4, B["hit1"], 0.6)       # slow-mo HIT 1 (pitched down)
+put(sfx, bloop(B["collapse"] - B["hit1"] - 0.05), B["hit1"] + 0.05, 0.35)
+put(sfx, snap(0.4), B["collapse"], 0.7); put(sfx, crack(0.25), B["collapse"], 0.3)   # HIT 2
+put(sfx, snap(0.3), B["final_strike"], 0.75); put(sfx, crack(0.35), B["final_strike"] + 0.05, 0.5)
+put(sfx, shatter(1.3), B["shatter"], 0.7); tinkles(B["shatter"] + 0.1, 0.9, 14)
 for t_cut in B["cuts"]:
     put(sfx, whoosh(0.35, 1800, 500, False), t_cut - 0.15, 0.10)
 put(sfx, thud(0.4, 60), CARD_START, 0.6); put(sfx, whoosh(0.3, 800, 3000), CARD_START - 0.25, 0.2)

@@ -4,13 +4,13 @@ from kokoro_onnx import Kokoro
 from config import VOICE, VOICE_SPEED
 
 LINES = [
-    "The tyres won't save you.",
-    "Lightning just hit your car.",
-    "It crossed kilometres of air. Rubber is nothing.",
-    "The metal shell carries about thirty thousand amps around you.",
-    "Hands in your lap, off the metal.",
+    "This shrimp can crack your glass.",
+    "Its club strikes at about eighty kilometres an hour.",
+    "Fifty times faster than you blink.",
+    "And every punch hits twice.",
+    "The club, then a collapsing bubble that flashes.",
     "The twist?",
-    "Often, it's the tyres that blow.",
+    "One smashed through its own tank.",
 ]
 
 k = Kokoro("models/kokoro-v1.0.onnx", "models/voices-v1.0.bin")
