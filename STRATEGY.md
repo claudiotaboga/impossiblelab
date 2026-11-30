@@ -766,3 +766,22 @@ NEXT BUILD INSTRUCTION (from 29 Nov 2026, Claudio's reply "1 ok 2 ok" to the wee
 Other reels unchanged since the weekly check. Totals **43,100 views (IG 21,270 + YT 21,830)**; IG followers 6, YT subscribers 9. Medians TIL-01..22: hook hold 62.4 %, watch ratio 60 %, IG views 758, YT views 1,058.
 - **Findings:** 1. TIL-22 is confirmed in the low IG tier at 24 h (137 accounts, frozen since ≤ 19 h) while YT is at the median (1,003) — the IG gate, not the content's general appeal, is the bottleneck for that premise (low–medium, n = 1). 2. No IG movement on any older reel between 11:08 and 16:02 EET (all frozen): daily IG growth now depends entirely on the newest reel's first ~20 h, so each build's opening is the main lever (medium, consistent with the weekly finding 1).
 - **Adjustment applied:** none — NEXT BUILD INSTRUCTION (29 Nov, incl. Claudio's "1 ok 2 ok") followed: **TIL-24 = EXPLORE X1-a "Lightning vs your car"** (binding: TIL-23 end card; Playbook v3 rule 1: storm set, single car with cut-aways, no split screen, tag without #NN; ⚠️ disclaimer — E24 not applicable; no POV hand, not part of E22); send test logged in the brief; end card binds **TIL-25 = CORE V4 mantis shrimp (E22 r1)**, whose end card must name X3-a. Experiment status: E19 started (EXPLORE 1/3 built), E22 starts TIL-25, E24 first use TIL-26.
+
+### Production run 30 Nov 2026 (13:12–16:20 EET, on schedule)
+- **TIL-24 published on time by the guard task** (webhook 16:00:07, IG 16:00:37; exec 52af9d7a… SUCCESS, 5 operations; IG DgXkcXUhIf6, YT sE305v6GP-o; FB exec 5dfba8cc… SUCCESS) — this run (fallback only) sent nothing. Build decisions used the 29 Nov 15:02 CET capture; this block uses the guard's post-publish capture 30 Nov 15:02–15:03 CET = 16:02–16:03 EET (store 250779 trimmed to the newest row per media, 48 rows).
+- **Growth KPIs first (v3 rule 4):** breakouts **0** (TIL-23 at 24.0 h: 1,657 IG views / 1,166 accounts, YT 1,148 — below 5× the rolling median and < 10 k); max ÷ median on lifetime views IG 4.1× (TIL-09 3,285 vs 800), YT 1.6× (1,741 vs 1,091). Shares per 1,000 IG reach **0** (0 shares, 24 reels). Follows: IG 6 (flat), YT subs 9 (flat). CORE vs EXPLORE: first EXPLORE reel (TIL-24) live since 16:00:37, first read at 24 h (1 Dec 16:00).
+
+| Reel | Age | IG views | IG reach | Hook hold | Avg watch | Watch ratio | Shares / saves | YT views |
+|---|---|---|---|---|---|---|---|---|
+| TIL-09 olive oil (best) | 360 h | 3,285 | 2,149 | 72.1 % | 11.1 s | 74 % | 0 / 0 | 1,509 |
+| TIL-17 popcorn on Mars (7 d) | 164 h | 800 | 590 | 62.4 % | 8.5 s | 57 % | 0 / 0 | 687 |
+| TIL-18 water on the Moon | 144 h | 166 | 125 | 56.0 % | 8.0 s | 54 % | 0 / 0 | 460 |
+| TIL-19 balloon on Mars | 120 h | 565 | 419 | 63.7 % | 8.3 s | 55 % | 0 / 0 | 980 |
+| TIL-20 candle in space | 96 h | 1,583 | 1,083 | 70.3 % | 10.5 s | 70 % | 0 / 1 | 1,136 |
+| TIL-21 toast butter-side down (≈ 72 h) | 65 h | 1,663 | 1,146 | 60.5 % | 8.2 s | 55 % | 0 / 0 | 1,027 |
+| TIL-22 bacteria on a scale | 48 h | 187 | 138 | 61.6 % | 8.8 s | 59 % | 0 / 0 | 1,009 |
+| **TIL-23 push a ship (24 h)** | **24 h** | **1,657** | **1,166** | **66.8 %** | 9.6 s | 64 % | 0 / 0 | **1,148** |
+| TIL-24 lightning vs your car (just posted) | 0 h | 0 | 0 | – | – | – | – | 0 |
+Other reels unchanged. Totals **45,934 views (IG 22,929 + YT 23,005)**; IG followers 6, YT subscribers 9. Medians TIL-01..23: IG views 800, IG reach 590, YT views 1,091; hook hold 62.4 %, watch ratio 60 %.
+- **Findings:** 1. TIL-23 (CORE, your finger on the hull at t = 0 + an outcome that sounds wrong) reached 1,166 accounts at 24 h with hook hold 66.8 % — upper IG tier again after TIL-22's 137; consistent with the recovery-plan hook gate (low–medium, n = 1; the finger makes it a partial E22 precedent, so it cannot serve as E22's no-hand control). 2. Conversion still flat: 0 shares, IG followers 6 and YT subs 9 unchanged across ≈ 2,300 accounts reached by TIL-21..23 (medium).
+- **Adjustment applied:** none — NEXT BUILD INSTRUCTION (29 Nov, incl. Claudio's "1 ok 2 ok") followed: **TIL-25 = CORE V4 mantis shrimp vs your aquarium glass, E22 r1** (your fingertip on the pane in frame 0, strike + crack under it at 0.25 s; fish behind the untouched pane = normal-world control; tag #25; ⚠️ disclaimer — E24 not applicable). End card binds **TIL-26 = EXPLORE X3-a "Could you catch your phone?"** (E24 first use, "✅ Safe to try" line). Experiment status: E19 EXPLORE 1/3 live, E22 1/3 built, E24 next build.
