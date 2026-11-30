@@ -26,13 +26,13 @@
 | 21 | TIL-21 | 27 Nov 2026 23:05:22 (16:00 slot, 7 h 5 min late — Instagram token invalidated at 16:00 (exec d4aeb991… ERROR); Claudio reconnected, lock cleared, queued payload published on reactivation; from READY) | Does toast really land butter-side down? | Blame the table, not the butter. | 15.0 s | 71258e6cf9bf4f7cbb642845d095545f · FB cb00977f0d62451f9815196fb1c1657f | [DgQmpwfMKFu](https://www.instagram.com/reel/DgQmpwfMKFu/) | [Inm1PWd5Jv8](https://youtube.com/shorts/Inm1PWd5Jv8) |
 | 22 | TIL-22 | 28 Nov 2026 16:00:46 (on time; from READY) | Every bacterium in your body on one scale | Your bacteria weigh about an apple. | 15.0 s | 5f0eec460180432c9ecc35c175958bfa · FB 80e2b81fcd6b464f929f249a42cfed16 | [DgSa2PuNZzq](https://www.instagram.com/reel/DgSa2PuNZzq/) | [fqAogy09ALU](https://youtube.com/shorts/fqAogy09ALU) |
 | 23 | TIL-23 | 29 Nov 2026 16:01:30 (on time; webhook 16:00:09; from READY) | Pushing a 100,000-tonne ship with one finger | One finger can move this ship. | 15.0 s | 9d3f7549e09d4891b7aabe012a63ada4 · FB 34f6c48b6f024c80b87e6577a9a3d3df | [DgU_vNGTVuz](https://www.instagram.com/reel/DgU_vNGTVuz/) | [EhK4qmUmCqA](https://youtube.com/shorts/EhK4qmUmCqA) |
+| 24 | TIL-24 | 30 Nov 2026 16:00:37 (on time; webhook 16:00:07; from READY) | Lightning hits your car — it's not the tyres | The tyres won't save you. | 15.0 s | 52af9d7a22be4df488598853e94717ab · FB 5dfba8ccd2ff47508618ff10a11f5261 | [DgXkcXUhIf6](https://www.instagram.com/reel/DgXkcXUhIf6/) | [sE305v6GP-o](https://youtube.com/shorts/sE305v6GP-o) |
 
 ## READY TO PUBLISH
 Buffer: the daily run publishes the first entry here at 16:00 EET (its `meta.json` is final and its video is already hosted), moves it to the register, then builds the next episode into this section.
 
 | Episode ID | Folder | Premise | Hook line | Length | SHA-256 | Built |
 |---|---|---|---|---|---|---|
-| TIL-24 | episodes/24-lightning-vs-your-car | Lightning hits your car — it's not the tyres (X1-a, EXPLORE #1 of E19, myth-buster, lane C; binding: TIL-23 end card; storm set, no split screen, no #NN tag: bolt on the roof from frame 0, current racing roof → pillars → sides → ground rings, labels METAL ✓ / TYRES ✗ → whole bolt from the cloud 1.6 s → tilt up "KILOMETRES OF AIR" 3.2 s → tyre close-up RUBBER ✗ 4.5 s → current over the METAL SHELL around the seated mannequin 5.8 s → HANDS IN LAP ✓ 9.0 s → rear tyre: arc to the road 12.05 s, TYRE BLOWN 12.25 s → card; E16 follow pill 5.0–8.2 s + end card; end card "TOMORROW: MANTIS SHRIMP VS YOUR GLASS" = V4, binding for TIL-25) | The tyres won't save you. | 15.0 s (E4) | `f9a8e3785b43fc20f5be9f61280d388421da0dc6dcf2baacb99deed53378968f` | 29 Nov 2026 14:04 EET |
 
 ## Topic queue
 Take the first item that is not in the register. Every premise must be buildable from Blender primitives, safe to show, and its science checkable. Verify every number before use; the notes are starting points, not facts.
