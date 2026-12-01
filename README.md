@@ -94,3 +94,6 @@ The scenario only publishes payloads with `status: ready`, `qa_passed: true`, 10
 - Camera-locked infographic (episode 25 blink board): parent planes/text to the camera at local z −0.5 (rotation 0); they follow the TRACK_TO-evaluated camera and stay readable while the scene moves behind them.
 - `scene.py` honours `HIDE=name1,name2` (objects whose name starts with these are excluded from the render) — quick A/B to find which object causes an artefact.
 - Episode 25 (tank + water + many thin crack cylinders, 2 processes) rendered at ~7 frames/min (≈ 50 min for 360).
+- Live on-screen stopwatch (episode 26): a camera-parented `HUD` empty at local z −0.5 holding text + plate in "half-frame-height units", scaled per frame by `vis(HUD, on, f, base=(6/lens,)*3)` so it keeps its screen position across lens changes; the digits come from a `frame_change_pre` handler reading a per-frame dict. A single `sim(t)` (reel time → simulated time) drives real-time, slow-motion, freeze and resume segments from one physics function.
+- `overlay.py` `DISC_COLOR` (per-episode block): green (110, 225, 120) for the E24 "Safe to try" card line; red (255, 120, 90) remains the default for "Don't try this.".
+- Episode 26 (simple room + hands + small props, 2 processes) rendered at ~7 frames/min (≈ 50 min for 360).
