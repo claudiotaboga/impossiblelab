@@ -68,6 +68,26 @@ X block (EXPLORE; verify every number before use, the notes are starting points,
 - X3-b. **[could you · A] Could you return a 250 km/h tennis serve?**: the ball covers ≈ 24 m in ≈ 0.4 s; reaction + swing take most of that, so pros read the toss before contact. Verify serve speed record, court distance and reaction literature; no real players named.
 - X3-c. **[could you · B] Could you out-hold your breath against a seal?**: untrained adults ≈ 30–90 s; Weddell seals dive > 60 min (verify NOAA/peer-reviewed). Swimmer mannequin + seal primitive.
 
+Idea bank (added 1 Dec; candidates, NOT verified — every number below is a starting claim that must be confirmed against a primary/reputable source before use, and several are flagged as likely wrong; slot them into the X/V rotation by family and lane, never ahead of a binding end card):
+- I1. **[could you · B/E] If you ran like a mite, you'd break the sound barrier**: a California mite (*Paratarsotomus macropalpis*) runs ≈ 322 body lengths/s (≈ 0.2 m/s on a 0.7 mm body); scaled to a 1.7 m human ≈ 550 m/s > 343 m/s. Verify: Pitzer College / Rubin et al. 2014 (Experimental Biology).
+- I2. **[E] All 8 billion people would fit in a sugar cube**: atoms are almost entirely empty; at nuclear density (≈ 2.3·10¹⁷ kg/m³) humanity's mass (≈ 5·10¹¹ kg) is a few cm³. Verify nuclear density + humanity's biomass; your own body ≈ a speck of dust.
+- I3. **[C/E] The air in your room is faster than a jet**: N₂ molecules average ≈ 470 m/s at 20 °C (Maxwell–Boltzmann) — faster than sound and an airliner. Verify with a university physics source.
+- I4. **[C] A snail beats the electrons in your charger cable**: electron drift speed in household wire is a fraction of a mm/s (≈ 0.02–0.2 mm/s; one claim says 2 mm/s — likely too high) vs garden snail ≈ 1 mm/s; the signal itself moves near light speed. Verify drift-velocity calculation + snail speed.
+- I5. **[E] The drop that falls once a decade**: University of Queensland pitch-drop experiment (since 1927, 9 drops); pitch ≈ 100 billion × water's viscosity. Verify on UQ's pages.
+- I6. **[X1 myth · C] Hot water does NOT reliably freeze faster** (Mpemba effect): controlled tests (Burridge & Linden 2016, Scientific Reports) found no reproducible effect. Verify the paper.
+- I7. **[X1 myth · A/C] Your skate blade doesn't melt the ice by pressure**: pressure-melting shifts the melting point only ≈ −0.0074 °C/atm; slipperiness comes from a premelted surface layer. Verify Clausius–Clapeyron numbers + surface-premelting papers.
+- I8. **[X1 myth · C] It's not the turkey that makes you sleepy**: turkey's tryptophan per 100 g is similar to chicken/egg white; the big meal is the cause. Verify USDA FoodData Central.
+- I9. **[X1 myth · C/E] Old church windows don't prove glass flows**: panes were installed thick-edge-down; at room temperature sagging would take vastly longer than the age of the universe (Zanotto 1998, Am. J. Phys.). Verify the paper.
+- I10. **[C] Why freezing water can burst a steel pipe**: water expands ≈ 9 % on freezing (0.9998 → 0.9167 g/cm³). Verify USGS density figures + pressure estimate.
+- I11. **[D/E] How much of an iceberg you actually see**: ice 917 vs seawater ≈ 1,025 kg/m³ → ≈ 89–90 % below the surface; your ice cube in a glass shows the same. Verify NOAA/encyclopaedia densities.
+- I12. **[E] A fluffy cloud weighs about 100 elephants**: a typical cumulus holds ≈ 500 t of water (USGS Water Science School); verify and pick the elephant mass from an encyclopaedia.
+- I13. **[B/E] A termite mound at your scale would be a ≈ 3 km tower**: *Macrotermes* mounds reach ≈ 9 m with ≈ 5 mm workers. Verify mound heights + worker length.
+- I14. **[E] A whip crack is a tiny sonic boom**: part of the whip exceeds 343 m/s; high-speed studies (McMillen & Goriely, PRL 2002) put the boom at the travelling loop, not the tip. Verify; primitive rope only, no person struck.
+- I15. **[E] 24 hours from warm to deep-frozen**: US record 24-hour drop, Browning, Montana, 23–24 Jan 1916: 44 °F → −56 °F (100 °F). Verify NOAA/NWS climate extremes; frame with a cup of coffee left outside.
+- I16. **[X1 myth · C] A carton of 12 double-yolk eggs isn't a miracle**: double yolks ≈ 1 in 1,000 eggs, so 12 by chance ≈ 1 in 10³⁶ — but farms candle and sort them, so whole cartons are sold. Verify poultry-science frequency + candling practice.
+- I17. **[D] A 1.5 hp motor turns a 125-tonne revolving restaurant floor**: one turn ≈ every 47 min. Verify the operator's engineering data; show a generic tower, no name/brand.
+- I18. **[E] A shuttlecock is faster than a racing car**: fastest recorded smash ≈ 565 km/h (2023 Guinness; older claim 417 km/h is outdated); drag slows it to a crawl in ≈ 0.1 s. Verify; no player named.
+
 Variety block (take in order, before the old lists; verify every number):
 - **29 Nov weekly check — CORE order for TIL-25..30 (lane rotation around the EXPLORE slots):** TIL-25 = V4 (B), TIL-27 = V7 (D), TIL-29 = V5 (E), TIL-30 = V6 (A). V-items otherwise unchanged; ready premises in queue: X1-a..d, X2-a..c, X3-a..c, V4–V8, V10–V13.
 - **29 Nov (Claudio "1 ok 2 ok") — order superseded:** TIL-26 = X3-a (+ E24 ruler-drop self-test, "✅ Safe to try" line), TIL-27 = V7 (D), TIL-28 = X2-a (E), TIL-29 = V6 (A), TIL-30 = V5 (E). EXPLORE rotation from TIL-31: X1 → X3 → X2.
