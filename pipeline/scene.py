@@ -1,11 +1,11 @@
-"""The Impossible Lab #25 - a mantis shrimp punch vs your aquarium glass (CORE V4, lane B, E22 r1).
+"""The Impossible Lab TIL-26 - could you catch your phone before it hits the floor? (EXPLORE X3-a, lane A, E24 self-test).
 Usage: python3 scene.py [start end [step]] | [f1,f2,...] | [f]  [--force]   (no args = all frames)
 """
 import bpy, addon_utils, math, random, sys, os, json, time
 from mathutils import Vector
 from config import FPS, FRAMES as N, DUR
 
-random.seed(25)
+random.seed(26)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 addon_utils.enable("cycles", default_set=True)
 S = bpy.context.scene
@@ -141,278 +141,236 @@ def open_cyl(loc, r, d, m, name, thick=0.006, verts=40):
 
 
 
-# ================= episode 25: mantis shrimp vs your aquarium glass (CORE V4, E22 POV hand) =================
-# Hook (t = 0): POV at a home aquarium split by a glass divider: left section a small fish (control, glass untouched),
-# right section a peacock mantis shrimp. YOUR fingertip rests on the right front pane; at 0.25 s the club strikes the
-# glass right under it -> spark + crack star; the hand flinches away. L2: side close-up, three fast strikes with motion
-# ghosts. L3: wide + camera-locked board STRIKE sliver vs YOUR BLINK bar (50x). L4/L5: slow-motion macro at the glass:
-# HIT 1 (club, spark) -> cavitation bubble grows -> collapses with a flash = HIT 2. L6/L7: wide; final strike, cracks
-# run across the pane, the pane shatters, water spills. After the card: hook state again, strike at 14.7 s (loop).
-M_WALL = mat("wall", (0.30, 0.27, 0.24), 0.9)
-M_FLOOR = noise_mat("floor", (0.10, 0.06, 0.035), (0.16, 0.10, 0.06), 3.0, 0.5)
-M_CAB = mat("cab", (0.06, 0.045, 0.035), 0.5)
-M_FRAME = mat("frame", (0.012, 0.012, 0.014), 0.35)
-M_GLASS = liquid("glass", (0.90, 0.95, 0.97), (0.85, 0.92, 0.96), 0.02)
-def pane_mat(name):
-    """front panes: almost pure transmission; gloss only at grazing angles (a plain liquid() veiled the close-ups)"""
-    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree
-    for n in list(nt.nodes):
-        if n.type != "OUTPUT_MATERIAL": nt.nodes.remove(n)
-    out = next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL")
-    tr = nt.nodes.new("ShaderNodeBsdfTransparent"); tr.inputs[0].default_value = (0.95, 0.98, 0.99, 1)
-    gl = nt.nodes.new("ShaderNodeBsdfGlossy"); gl.inputs["Roughness"].default_value = 0.05; gl.inputs["Color"].default_value = (0.8, 0.85, 0.9, 1)
-    fr = nt.nodes.new("ShaderNodeLayerWeight"); fr.inputs["Blend"].default_value = 0.2
-    pw = nt.nodes.new("ShaderNodeMath"); pw.operation = "POWER"; pw.inputs[1].default_value = 4.0
-    ml = nt.nodes.new("ShaderNodeMath"); ml.operation = "MULTIPLY"; ml.inputs[1].default_value = 0.35
-    nt.links.new(fr.outputs["Facing"], pw.inputs[0]); nt.links.new(pw.outputs[0], ml.inputs[0])
-    mx = nt.nodes.new("ShaderNodeMixShader"); nt.links.new(ml.outputs[0], mx.inputs[0])
-    nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(gl.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs[0])
-    return m
-M_PANE = pane_mat("pane")
-M_WATER = liquid("water", (0.62, 0.86, 0.90), (0.70, 0.88, 0.95), 0.04)
-M_BACK = noise_mat("back", (0.01, 0.05, 0.10), (0.03, 0.12, 0.20), 1.5, 0.9)
-bb = bsdf(M_BACK); M_BACK.node_tree.links.new(M_BACK.node_tree.nodes["Color Ramp"].outputs[0], bb.inputs["Emission Color"]); bb.inputs["Emission Strength"].default_value = 0.6
-M_SAND = noise_mat("sand", (0.55, 0.47, 0.34), (0.80, 0.72, 0.55), 60.0, 0.9)
-M_ROCK = noise_mat("rock", (0.20, 0.19, 0.18), (0.40, 0.38, 0.35), 25.0, 0.8)
-M_PLANT = mat("plant", (0.05, 0.40, 0.10), 0.6)
-M_FISH = mat("fish", (1.0, 0.38, 0.04), 0.35, 0, (1.0, 0.35, 0.03), 0.3)
-M_SHR1 = mat("shr1", (0.05, 0.42, 0.28), 0.35)
-M_SHR2 = mat("shr2", (0.10, 0.55, 0.38), 0.35)
-M_SHRL = mat("shrl", (0.90, 0.25, 0.10), 0.4)
-M_CLUB = mat("club", (0.95, 0.20, 0.25), 0.3, 0, (0.9, 0.15, 0.2), 0.4)
-M_EYE = mat("eye", (0.20, 0.85, 0.35), 0.2, 0, (0.15, 0.8, 0.3), 1.0)
-M_TAILB = mat("tailb", (0.10, 0.25, 0.85), 0.4)
+
+# ================= TIL-26: could you catch your phone? (EXPLORE X3-a, lane A, E24 ruler self-test) =================
+# Hook (t = 0): raised POV over YOUR hand at waist height; the phone slips at 0.15 s and hits the floor 0.45 s later
+# (real time), screen cracks; a wall timer reads 0.45 s. L2: wide side view with a 1 m height scale, slow-motion replay
+# (timer 0.00 -> 0.45 s). L3: replay again, freezes at 0.25 s when your brain finally reacts (amber burst on the hand).
+# L4: a yellow 30 cm ruler slides in beside the frozen phone: it has already fallen a ruler's length. L5: resume, your
+# hand lunges but the phone lands first. L6: the ruler-drop test: a friend's hand lets a ruler go, your fingers pinch
+# it at the 20 cm mark (0.20 s). After the card: back to the hook framing, phone in hand (loop).
+M_WALL = mat("wall", (0.55, 0.52, 0.47), 0.9)
+M_FLOOR = noise_mat("floor", (0.20, 0.12, 0.06), (0.32, 0.20, 0.10), 4.0, 0.45)
 M_SKIN = mat("skin", (0.42, 0.26, 0.17), 0.55)
-M_NAIL = mat("nail", (0.85, 0.70, 0.64), 0.3)
-M_CRACK = mat("crack", (0.95, 0.97, 1.0), 0.2, 0, (0.95, 0.97, 1.0), 1.0)
-M_SPARK = mat("spark", (1.0, 0.95, 0.8), 0.3, 0, (1.0, 0.95, 0.8), 5.0)
-M_BUB = liquid("bubble", (0.95, 0.98, 1.0), (1.0, 1.0, 1.0), 0.25)
-M_GHOST = mat("ghost", (0.95, 0.30, 0.30), 0.4, 0, (1.0, 0.35, 0.3), 2.0)
+M_SKIN2 = mat("skin2", (0.62, 0.42, 0.30), 0.55)
+M_SLEEVE = mat("sleeve", (0.08, 0.16, 0.32), 0.8)
+M_SLEEVE2 = mat("sleeve2", (0.45, 0.10, 0.10), 0.8)
+M_PHONE = mat("phone", (0.02, 0.02, 0.025), 0.3)
+M_CASE = mat("case", (1.0, 0.35, 0.05), 0.45)
+M_SCREEN = mat("screen", (0.05, 0.25, 0.55), 0.15, 0, (0.15, 0.45, 1.0), 1.2)
+M_CRACK = mat("crack", (1, 1, 1), 0.2, 0, (1, 1, 1), 2.5)
+M_POST = mat("post", (0.04, 0.04, 0.05), 0.5)
+M_TICK = mat("tick", (1, 1, 1), 0.4, 0, (1, 1, 1), 1.5)
+M_RULER = mat("ruler", (1.0, 0.78, 0.05), 0.4, 0, (1.0, 0.7, 0.05), 0.25)
+M_RTICK = mat("rtick", (0.02, 0.02, 0.02), 0.6)
 M_WHITE = mat("lblw", (1, 1, 1), 0.4, 0, (1, 1, 1), 3.0)
 M_AMB = mat("lbla", (1.0, 0.55, 0.08), 0.4, 0, (1.0, 0.5, 0.06), 3.0)
 M_RED = mat("redl", (0.9, 0.04, 0.02), 0.4, 0, (1.0, 0.06, 0.03), 3.0)
-M_BOARD = mat("board", (0.015, 0.015, 0.02), 0.6)
+M_BURST = mat("burst", (1.0, 0.6, 0.1), 0.4, 0, (1.0, 0.55, 0.08), 4.0)
+M_TABLE = mat("table", (0.85, 0.85, 0.82), 0.5)
+M_PLATE = mat("lplate", (0.02, 0.02, 0.03), 0.6)
 
 world = bpy.data.worlds.new("w"); S.world = world; world.use_nodes = True
-WBG = world.node_tree.nodes["Background"]; WBG.inputs[0].default_value = (0.05, 0.055, 0.07, 1); WBG.inputs[1].default_value = 0.6
-S.view_settings.exposure = -0.2
+WBG = world.node_tree.nodes["Background"]; WBG.inputs[0].default_value = (0.35, 0.36, 0.40, 1); WBG.inputs[1].default_value = 0.5
+S.view_settings.exposure = -0.4
 
 # ---------- timing ----------
-t2, t3, t4, t5, t6, t7 = (L[i]["start"] for i in range(2, 8))
+t2, t3, t4, t5, t6 = (L[i]["start"] for i in range(2, 7))
 tc = CARD_START
 T_LOOP = tc + 0.25
-H0 = 0.25                                     # hook strike
-FAST = [H0, t2 + 0.55, t2 + 1.35, t2 + 2.05, t3 + 0.40, 14.70]
-TH1 = t5 + 0.10                               # slow-motion HIT 1 (club)
-TCOL = t5 + 1.45                              # bubble collapse = HIT 2 (flash)
-TF = t7 + 0.30                                # final strike: cracks across the pane
-TS = t7 + 0.72                                # pane shatters
-SPARKS = [(x, x + 0.09) for x in FAST] + [(TH1, TH1 + 0.12), (TCOL, TCOL + 0.12), (TF, TF + 0.10)]
+G = 9.81
+Z_HOLD = 1.0                       # phone centre in your hand (waist height ~1 m)
+S_LAND = math.sqrt(2 * (Z_HOLD - 0.006) / G)   # ~0.450 s
+S_REACT = 0.25
+B0 = t2 + 0.15; B1 = t3 - 0.40      # slow replay (L2) maps s 0 -> S_LAND + 0.1
+C0 = t3 + 0.10; C1 = t3 + 1.55      # replay to the reaction freeze (L3)
+E0 = t5 + 0.02; E1 = t6 - 0.25      # resume (L5): s S_REACT -> S_LAND + 0.08
+def sim(t):
+    """simulated seconds since the slip (None = phone still in hand); also returns 'frozen' flag"""
+    if t < t2 - 0.05: return t - 0.15, False
+    if t < t3 - 0.05: return (t - B0) / (B1 - B0) * (S_LAND + 0.08), False
+    if t < t4 - 0.05:
+        if t < C1: return (t - C0) / (C1 - C0) * S_REACT, False
+        return S_REACT, True
+    if t < t5 - 0.05: return S_REACT, True
+    if t < t6 - 0.05:
+        if t < E0: return S_REACT, True
+        return S_REACT + (t - E0) / (E1 - E0) * (S_LAND + 0.10 - S_REACT), False
+    if t < T_LOOP: return None, False   # ruler test set
+    return -1.0, False                   # loop: phone back in hand
 def clamp01(x): return max(0.0, min(1.0, x))
-TH_REST, TH_COCK, TH_HIT = 25.0, 5.0, 100.0
-def club_angle(t):
-    # slow-motion strike (L4 -> HIT 1) then slow recoil
-    if t4 - 0.05 <= t < t6 - 0.05:
-        if t < TH1: return TH_COCK + (TH_HIT - TH_COCK) * smooth((t - t4) / (TH1 - t4)) ** 1.6
-        if t < TH1 + 0.15: return TH_HIT
-        return TH_HIT - 18 * smooth((t - TH1 - 0.15) / 0.8)
-    for th in FAST + [TF]:
-        if th - 0.05 <= t < th: return TH_COCK
-        if th <= t < th + 0.08: return TH_HIT
-        if th + 0.08 <= t < th + 0.40: return TH_HIT + (TH_REST - TH_HIT) * smooth((t - th - 0.08) / 0.32)
-    return TH_REST
+
+def phone_pose(s):
+    if s is None or s <= 0: return V((0.0, 0.0, Z_HOLD)), (math.radians(-8), 0, math.radians(4)), 0.0
+    if s < S_LAND:
+        z = Z_HOLD - 0.5 * G * s * s
+        u = s / S_LAND
+        return V((0.0, 0.0, z)), (math.radians(-8 - 70 * u), math.radians(25 * u), math.radians(4 + 30 * u)), 0.0
+    # landed: small bounce, settles flat, screen up
+    d = s - S_LAND
+    zb = 0.006 + max(0.0, 0.05 * math.sin(math.pi * min(d / 0.18, 1.0))) * (1 if d < 0.18 else 0)
+    return V((0.02 * clamp01(d / 0.2), 0.0, zb)), (math.radians(-90), 0, math.radians(34)), 1.0
+def hand_drop(s):
+    """your hand: open after the slip, starts to lunge only after the reaction time"""
+    if s is None or s <= S_REACT: return 0.0
+    return min(0.55, 11.0 * (s - S_REACT) ** 2 + 0.6 * (s - S_REACT))
 
 # ---------- room ----------
-bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, 0)); g = bpy.context.object; g.scale = (20, 20, 1); link(g, M_FLOOR)
-box((0, 0.70, 1.5), (6, 0.05, 3), M_WALL, "wall")
-box((0, 0.0, 0.39), (0.86, 0.50, 0.78), M_CAB, "cabinet")
-box((0, -0.252, 0.39), (0.004, 0.004, 0.70), M_FRAME, "cabgap")
-# ---------- tank: x -0.32..0.32, y -0.20..0.20, z 0.80..1.20; divider x = 0 ----------
-TX, TY, Z0, Z1 = 0.32, 0.20, 0.80, 1.20
-box((0, 0, 0.79), (0.68, 0.44, 0.02), M_FRAME, "base")
-box((0, 0, 1.205), (0.68, 0.44, 0.012), M_FRAME, "toprim")
-box((0, -TY - 0.006, 1.185), (0.66, 0.012, 0.035), M_FRAME, "toprail")
-box((0, -TY - 0.006, 0.815), (0.66, 0.012, 0.03), M_FRAME, "botrail")
-for sx in (-1, 0, 1):
-    box((sx * TX, -TY - 0.006, 1.0), (0.014, 0.014, 0.40), M_FRAME, "post")
-box((0, TY - 0.004, 1.0), (0.64, 0.008, 0.40), M_BACK, "backpanel")
-box((0, 0, 0.83), (0.64, 0.40, 0.04), M_SAND, "sand")
-for sx in (-1, 1):
-    bpy.ops.mesh.primitive_plane_add(size=1); p = bpy.context.object; p.name = "side"
-    p.scale = (0.40, 0.40, 1); p.rotation_euler = (0, math.radians(90), 0); p.location = (sx * TX, 0, 1.0); link(p, M_GLASS); p.visible_shadow = False
-bpy.ops.mesh.primitive_plane_add(size=1); p = bpy.context.object; p.name = "divider"
-p.scale = (0.40, 0.38, 1); p.rotation_euler = (0, math.radians(90), 0); p.location = (0, 0, 1.0); link(p, M_GLASS); p.visible_shadow = False
-def pane(x0, x1, name):
-    o = box(((x0 + x1) / 2, -TY, 1.0), (x1 - x0, 0.006, 0.40), M_PANE, name); o.visible_shadow = False; return o
-PANE_L = pane(-TX + 0.007, -0.007, "paneL")
-PANE_R = pane(0.007, TX - 0.007, "paneR")
-WATER_L = box((-0.16, 0, 0.98), (0.312, 0.392, 0.27), M_WATER, "waterL"); WATER_L.visible_shadow = False
-WATER_R = box((0.16, 0, 0.98), (0.312, 0.392, 0.27), M_WATER, "waterR"); WATER_R.visible_shadow = False
-# decor: rocks (right = the shrimp's burrow), plants left
-for (x, y, r) in ((0.25, 0.10, 0.045), (0.08, 0.13, 0.035), (0.28, -0.06, 0.022), (-0.26, 0.12, 0.04), (-0.05, 0.10, 0.025)):
-    s = sphere((x, y, 0.85), 1.0, M_ROCK, "rock", seg=14); s.scale = (r * 1.3, r, r * 0.8)
+bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, 0)); g = bpy.context.object; g.scale = (30, 30, 1); link(g, M_FLOOR)
+box((0, 0.9, 1.5), (12, 0.05, 3), M_WALL, "wall")
+box((-1.6, 0.55, 0.45), (1.2, 0.6, 0.9), M_TABLE, "cabinet")
+box((-1.6, 0.55, 0.915), (1.24, 0.64, 0.03), M_POST, "worktop")
+
+# ---------- phone ----------
+PH = empty("phone")
+body = box((0, 0, 0), (0.075, 0.010, 0.155), M_CASE, "phbody", PH)
+PH.scale = (1.15, 1.15, 1.15)
+bv = body.modifiers.new("bev", "BEVEL"); bv.width = 0.008; bv.segments = 3
+scr = box((0, -0.0055, 0.0), (0.066, 0.002, 0.143), M_SCREEN, "screen", PH); noshadow(scr)
+CRACKS = []
+random.seed(7)
+c0 = V((0.012, -0.0068, 0.03))
 for k in range(9):
-    x, y = random.uniform(-0.29, -0.05), random.uniform(0.02, 0.16); h = random.uniform(0.10, 0.25)
-    cyl_between((x, y, 0.85), (x + random.uniform(-0.02, 0.02), y, 0.85 + h), 0.004, M_PLANT, None, "plant", caps=False, verts=6)
-# ---------- fish (control) ----------
-FISH = empty("fish")
-fb = sphere((0, 0, 0), 1.0, M_FISH, "fishbody", FISH, 18); fb.scale = (0.030, 0.011, 0.018)
-bpy.ops.mesh.primitive_cone_add(vertices=12, radius1=0.014, radius2=0.0, depth=0.022, location=(-0.035, 0, 0), rotation=(0, math.radians(-90), 0))
-ft = link(bpy.context.object, M_FISH, FISH); ft.scale = (1, 0.3, 1)
-sphere((0.020, -0.008, 0.005), 0.0035, M_FRAME, "fisheye", FISH, 8); sphere((0.020, 0.008, 0.005), 0.0035, M_FRAME, "fisheye", FISH, 8)
-def fish_pos(t):
-    w = 0.9; return V((-0.07 + 0.035 * math.cos(w * t), -0.09 + 0.03 * math.sin(2 * w * t), 0.93 + 0.02 * math.sin(0.7 * t)))
-# ---------- mantis shrimp (faces -y; head at y = -0.15) ----------
-SX, SZ = 0.16, 0.868
-SHR = empty("shrimp")
-for i in range(7):
-    y = -0.125 + i * 0.024; r = 1.0 - 0.06 * i
-    seg = sphere((SX, y, SZ - 0.004 * i), 1.0, M_SHR1 if i % 2 else M_SHR2, "seg", SHR, 18); seg.scale = (0.024 * r, 0.015, 0.017 * r)
-    for sxx in (-1, 1):
-        cyl_between((SX + sxx * 0.016 * r, y, SZ - 0.01), (SX + sxx * 0.03 * r, y + 0.004, 0.851), 0.0022, M_SHRL, SHR, "leg", caps=False, verts=6)
-for sxx in (-1, 0, 1):   # tail fan
-    t_ = sphere((SX + sxx * 0.016, 0.055, SZ - 0.02), 1.0, M_TAILB if sxx else M_SHRL, "fan", SHR, 12); t_.scale = (0.012, 0.022, 0.004)
-hd = sphere((SX, -0.148, SZ + 0.004), 1.0, M_SHR2, "head", SHR, 18); hd.scale = (0.020, 0.018, 0.016)
-for sxx in (-1, 1):
-    cyl_between((SX + sxx * 0.006, -0.158, SZ + 0.012), (SX + sxx * 0.012, -0.166, SZ + 0.034), 0.0022, M_SHR2, SHR, "stalk", caps=False, verts=6)
-    sphere((SX + sxx * 0.012, -0.166, SZ + 0.036), 0.0062, M_EYE, "eye", SHR, 12)
-    a0 = V((SX + sxx * 0.008, -0.162, SZ + 0.006))
-    cyl_between(a0, a0 + V((sxx * 0.03, -0.012, 0.045)), 0.0012, M_SHRL, SHR, "antenna", caps=False, verts=5)
-    sc = sphere(a0 + V((sxx * 0.012, -0.008, 0.004)), 1.0, M_SHRL, "scale", SHR, 10); sc.scale = (0.008, 0.003, 0.002)
-ARMS = []
-ARM_L = 0.040
-for sxx in (-1, 1):
-    piv = empty("piv", (SX + sxx * 0.011, -0.150, 0.875))
-    cyl_between((0, 0, 0), (0, 0, -ARM_L), 0.0045, M_SHR2, piv, "merus", caps=True, verts=10)
-    sphere((0, 0, -ARM_L), 0.011, M_CLUB, "club", piv, 16)
-    ARMS.append(piv)
-IMP = V((SX, -TY + 0.004, 0.875 + ARM_L * math.cos(math.radians(TH_HIT))))   # impact point on the inner glass face
-def club_world(th):
-    r = math.radians(th); return V((SX, -0.150 - ARM_L * math.sin(r), 0.875 - ARM_L * math.cos(r)))
-GHOSTS = []
-for k in range(5):
-    gq = sphere((0, 0, 0), 0.010, M_GHOST, "ghost", seg=10); noshadow(gq); GHOSTS.append(gq)
-# ---------- cracks on the right pane (outer face y = -0.204) ----------
-YC = -TY - 0.0035
-CR_SMALL, CR_BIG = [], []
-for k in range(9):
-    ang = k * 2 * math.pi / 9 + random.uniform(-0.2, 0.2)
-    p = V((IMP.x, YC, IMP.z)); ln = random.uniform(0.018, 0.04)
+    a = k * 2 * math.pi / 9 + random.uniform(-0.25, 0.25); p = c0.copy()
     for j in range(3):
-        a2 = ang + random.uniform(-0.35, 0.35); q = p + V((math.cos(a2), 0, math.sin(a2))) * ln / 3
-        o = cyl_between(p, q, 0.00055, M_CRACK, None, "crack", caps=False, verts=5); noshadow(o); CR_SMALL.append(o); p = q
-    # long extension for the final strike, clipped to the pane
-    for j in range(5):
-        a2 = ang + random.uniform(-0.3, 0.3); q = p + V((math.cos(a2), 0, math.sin(a2))) * random.uniform(0.025, 0.045)
-        q.x = min(max(q.x, 0.012), TX - 0.012); q.z = min(max(q.z, Z0 + 0.005), Z1 - 0.005)
-        o = cyl_between(p, q, 0.0010, M_CRACK, None, "crack", caps=False, verts=5); noshadow(o); CR_BIG.append((j, o)); p = q
-for rr in (0.012, 0.03):   # concentric ring cracks (final strike)
-    pts_ = [V((IMP.x + rr * math.cos(a), YC, IMP.z + rr * math.sin(a) * 1.1)) for a in [i * 2 * math.pi / 14 for i in range(15)]]
-    for a, b in zip(pts_, pts_[1:]):
-        o = cyl_between(a, b, 0.0009, M_CRACK, None, "ring", caps=False, verts=5); noshadow(o); CR_BIG.append((1 if rr < 0.02 else 3, o))
-SPK = sphere(IMP + V((0, -0.002, 0)), 0.006, M_SPARK, "spark", seg=12); noshadow(SPK)
-BUB = sphere(IMP + V((0, 0.012, 0)), 1.0, M_BUB, "bubble", seg=20); noshadow(BUB)
-# shards + spilled water (final strike)
-SHARDS = []
-for i in range(6):
-    for j in range(5):
-        x = 0.02 + i * 0.05 + random.uniform(-0.01, 0.01); z = Z0 + 0.03 + j * 0.08 + random.uniform(-0.01, 0.01)
-        o = box((0, 0, 0), (random.uniform(0.03, 0.05), 0.005, random.uniform(0.04, 0.07)), M_GLASS, "shard"); o.visible_shadow = False
-        SHARDS.append((o, V((x, -TY, z)), V((random.uniform(-0.3, 0.3), -random.uniform(0.5, 1.1), random.uniform(0.0, 0.6))), V((random.uniform(-9, 9), random.uniform(-9, 9), random.uniform(-9, 9)))))
-SPILL = box((0.16, -0.30, 0.79), (0.30, 0.22, 0.02), M_WATER, "spill"); SPILL.visible_shadow = False
-FALL = box((0.16, -0.225, 0.60), (0.28, 0.04, 0.40), M_WATER, "fall"); FALL.visible_shadow = False
-DROPS = []
-for k in range(14):
-    d = sphere((0, 0, 0), random.uniform(0.006, 0.012), M_WATER, "drop", seg=10); noshadow(d)
-    DROPS.append((d, V((random.uniform(0.03, 0.29), -TY, random.uniform(0.85, 1.1))), V((random.uniform(-0.2, 0.2), -random.uniform(0.6, 1.3), random.uniform(0.0, 0.8)))))
-# ---------- your hand (first-person, enters from the bottom edge) ----------
-HAND = empty("hand")
-TIP = V((IMP.x, -TY - 0.016, IMP.z + 0.004))            # fingertip resting on the outer glass, right over the strike
-K1 = TIP + V((0.004, -0.032, -0.012)); K2 = K1 + V((0.006, -0.030, -0.018))
-cyl_between(TIP, K1, 0.0085, M_SKIN, HAND, "finger1", caps=True, verts=12)
-cyl_between(K1, K2, 0.0092, M_SKIN, HAND, "finger2", caps=True, verts=12)
-nail = sphere(TIP + V((0, -0.004, 0.006)), 1.0, M_NAIL, "nail", HAND, 10); nail.scale = (0.006, 0.008, 0.002)
-palm = sphere(K2 + V((0.025, -0.045, -0.03)), 1.0, M_SKIN, "palm", HAND, 18); palm.scale = (0.042, 0.055, 0.024); palm.rotation_euler = (math.radians(35), 0, math.radians(-12))
-for dx in (0.018, 0.034, 0.048):   # curled fingers
-    b0 = K2 + V((dx, -0.012, -0.012))
-    cyl_between(b0, b0 + V((0.004, 0.012, -0.03)), 0.0085, M_SKIN, HAND, "curl", caps=True, verts=10)
-cyl_between((0.20, -0.36, 0.42), (K2.x + 0.03, K2.y - 0.07, K2.z - 0.05), 0.030, M_SKIN, HAND, "forearm", caps=True, verts=16)
-cyl_between(TIP + V((-0.012, -0.02, -0.03)), K2 + V((-0.01, -0.03, -0.035)), 0.009, M_SKIN, HAND, "thumb", caps=True, verts=10)
-def hand_off(t):
-    """offset of the hand: 0 = touching; flinch after the hook strike; returns for the loop"""
-    if t < H0 + 0.04: return V((0, 0, 0))
-    if t < T_LOOP:
-        u = clamp01((t - H0 - 0.04) / 0.30); return V((0.02, -0.10, -0.16)) * (u ** 0.7) + V((0, 0, -0.5)) * clamp01((t - 0.9) / 0.4)
-    u = clamp01((t - T_LOOP) / 0.6); v = clamp01((t - 14.74) / 0.25)
-    return V((0.02, -0.10, -0.30)) * (1 - smooth(u)) + V((0.02, -0.10, -0.16)) * (v ** 0.7)
+        a2 = a + random.uniform(-0.4, 0.4); q = p + V((math.cos(a2), 0, math.sin(a2))) * random.uniform(0.015, 0.03)
+        q.x = min(max(q.x, -0.032), 0.032); q.z = min(max(q.z, -0.07), 0.07)
+        o = cyl_between(p, q, 0.0007, M_CRACK, PH, "crack", caps=False, verts=5); noshadow(o); CRACKS.append(o); p = q
 
-# ---------- labels ----------
-L_FISH = label("FISH", (-0.16, -TY - 0.0125, 1.185), 0.022, M_WHITE)
-L_MANT = label("MANTIS SHRIMP", (0.16, -TY - 0.0125, 1.185), 0.022, M_AMB)
-L_HIT1 = label("HIT 1 · CLUB", (0, 0, 0), 0.0042, M_AMB)
-L_HIT2 = label("HIT 2 · BUBBLE", (0, 0, 0), 0.0042, M_WHITE)
-TRACKED = ((L_HIT1, 12), (L_HIT2, 14))
+# ---------- a hand (built along -x from the wrist at the origin) ----------
+def make_hand(name, mskin, msleeve, mirror=1):
+    root = empty(name)
+    palm = sphere((-0.045 * mirror, 0, 0), 1.0, mskin, name + "palm", root, 18); palm.scale = (0.050, 0.022, 0.042)
+    fingers = []
+    for k, dz in enumerate((0.028, 0.010, -0.008, -0.025)):
+        piv = empty(name + f"fp{k}", (-0.088 * mirror, 0, dz), root)
+        ln = 0.075 if k in (1, 2) else 0.065
+        cyl_between((0, 0, 0), (-ln * mirror, 0, 0), 0.0085, mskin, piv, name + "finger", caps=True, verts=10)
+        fingers.append(piv)
+    tp = empty(name + "tp", (-0.05 * mirror, -0.018, -0.03), root)
+    cyl_between((0, 0, 0), (-0.05 * mirror, -0.01, -0.012), 0.0095, mskin, tp, name + "thumb", caps=True, verts=10)
+    cyl_between((0.0, 0, 0), (0.42 * mirror, 0.05, 0.10), 0.034, msleeve, root, name + "arm", caps=True, verts=16)
+    return root, fingers, tp
+def pose_hand(fingers, tp, grip, f, mirror=1):
+    for piv in fingers:
+        piv.rotation_euler = (0, math.radians(-85 * grip) * mirror, 0); piv.keyframe_insert("rotation_euler", frame=f)
+    tp.rotation_euler = (0, math.radians(40 * grip) * mirror, 0); tp.keyframe_insert("rotation_euler", frame=f)
+
+YOU, YF, YT = make_hand("you", M_SKIN, M_SLEEVE)
+HAND0 = V((0.135, -0.005, Z_HOLD + 0.01))
+
+# ---------- height scale + timer (main set) ----------
+SC_X = -0.30
+POST = box((SC_X, 0.10, 0.5), (0.025, 0.02, 1.0), M_POST, "post")
+SCALE_OBJS = [POST]
+for k in range(11):
+    w_ = 0.07 if k % 5 == 0 else 0.04
+    o = box((SC_X + 0.0125 + w_ / 2, 0.095, k * 0.1), (w_, 0.012, 0.008), M_TICK, "tick"); noshadow(o); SCALE_OBJS.append(o)
+for z, s_ in ((1.0, "1 m"), (0.5, "50 cm"), (0.0, "0")):
+    o = label(s_, (SC_X - 0.045, 0.09, z + 0.0), 0.055, M_WHITE, "RIGHT"); SCALE_OBJS.append(o)
+HUD = empty("hud")   # camera-locked timer; parented to the camera below, scaled by the lens each frame
+TIMER = text("0.00 s", (0.33, 0.10, 0), (0, 0, 0), 0.10, M_AMB, "CENTER", HUD); TIMER.data.font = FNT; noshadow(TIMER)
+TIMER_PL = box((0.33, 0.112, -0.003), (0.36, 0.175, 0.002), M_PLATE, "timerbg", HUD); noshadow(TIMER_PL)
+TIMER_LB = text("SINCE IT SLIPPED", (0.33, 0.168, 0), (0, 0, 0), 0.034, M_WHITE, "CENTER", HUD); TIMER_LB.data.font = FNT; noshadow(TIMER_LB)
+REACT = label("REACT!", (-0.11, -0.02, 0.87), 0.06, M_AMB)
+BURST = []
+for k in range(10):
+    a = k * 2 * math.pi / 10
+    o = cyl_between((0, 0, 0), (math.cos(a) * 0.05, 0, math.sin(a) * 0.05), 0.004, M_BURST, None, "burst", caps=False, verts=6)
+    noshadow(o); BURST.append((o, a))
+# yellow 30 cm ruler beside the frozen phone (L4)
+RUL = empty("rul")
+rb = box((0, 0, -0.15), (0.032, 0.004, 0.30), M_RULER, "rulbody", RUL)
+for k in range(31):
+    w_ = 0.014 if k % 10 == 0 else (0.009 if k % 5 == 0 else 0.005)
+    o = box((-0.016 + w_ / 2, -0.0025, -k * 0.01), (w_, 0.0015, 0.0012), M_RTICK, "rtick", RUL); noshadow(o)
+L_30 = label("30 cm", (0, 0, 0), 0.06, M_AMB, "LEFT")
+L_LAND = label("0.45 s", (0, 0, 0), 0.06, M_RED)
+
+# ---------- ruler-drop test set (L6), at x = 3 ----------
+RX = 3.0
+box((RX, 0.6, 0.45), (1.4, 0.5, 0.9), M_TABLE, "rtable")
+R2 = empty("r2")
+r2b = box((0, 0, -0.15), (0.034, 0.004, 0.30), M_RULER, "r2body", R2)
+for k in range(31):
+    w_ = 0.016 if k % 10 == 0 else (0.010 if k % 5 == 0 else 0.006)
+    o = box((-0.017 + w_ / 2, -0.0026, -0.30 + k * 0.01), (w_, 0.0015, 0.0012), M_RTICK, "r2tick", R2); noshadow(o)
+for k in (0, 10, 20, 30):
+    o = label(str(k), (0.004, -0.004, -0.30 + k * 0.01), 0.011, mat("r2n", (0.02, 0.02, 0.02), 0.6), "LEFT", TR); o.parent = R2
+FRIEND, FF, FT = make_hand("friend", M_SKIN2, M_SLEEVE2, mirror=-1)
+ME, MF, MT = make_hand("me", M_SKIN, M_SLEEVE)
+R_TOP = 1.27; R_FING = 0.95
+FRIEND_POS = V((RX - 0.105, -0.005, R_TOP - 0.005))
+ME_POS = V((RX + 0.125, -0.005, R_FING + 0.008))
+L_20 = label("20 cm = 0.20 s", (RX + 0.07, -0.03, 0.80), 0.032, M_AMB, "LEFT")
+TR_DROP = t6 + 0.45; TR_SLOW = 2.0
+def ruler_drop(t):
+    if t < TR_DROP: return 0.0, 0.0
+    s = (t - TR_DROP) / TR_SLOW
+    s_catch = math.sqrt(2 * 0.20 / G)        # 0.202 s
+    if s < s_catch: return 0.5 * G * s * s, clamp01((s - s_catch + 0.06) / 0.06)
+    return 0.20, 1.0
+
 # ---------- lights ----------
-top = bpy.data.objects.new("top", bpy.data.lights.new("top", "AREA")); top.data.energy = 45; top.data.size = 0.6
-top.data.color = (0.80, 0.92, 1.0); top.location = (0, -0.02, 1.45); S.collection.objects.link(top)
-fill = bpy.data.objects.new("fill", bpy.data.lights.new("fill", "AREA")); fill.data.energy = 70; fill.data.size = 1.5
-fill.data.color = (1.0, 0.88, 0.75); fill.location = (0.5, -1.7, 1.6); fill.rotation_euler = (math.radians(62), 0, math.radians(15)); S.collection.objects.link(fill)
-FL = bpy.data.objects.new("flash", bpy.data.lights.new("flash", "POINT")); FL.data.color = (1.0, 0.95, 0.85); FL.data.shadow_soft_size = 0.01
-FL.location = IMP + V((0, -0.03, 0.01)); S.collection.objects.link(FL)
+key = bpy.data.objects.new("key", bpy.data.lights.new("key", "AREA")); key.data.energy = 220; key.data.size = 2.0
+key.data.color = (1.0, 0.93, 0.85); key.location = (0.8, -1.6, 2.4); key.rotation_euler = (math.radians(40), 0, math.radians(25)); S.collection.objects.link(key)
+fill = bpy.data.objects.new("fill", bpy.data.lights.new("fill", "AREA")); fill.data.energy = 90; fill.data.size = 2.5
+fill.data.color = (0.8, 0.88, 1.0); fill.location = (-1.0, -1.8, 1.2); fill.rotation_euler = (math.radians(70), 0, math.radians(-30)); S.collection.objects.link(fill)
+key2 = bpy.data.objects.new("key2", bpy.data.lights.new("key2", "AREA")); key2.data.energy = 120; key2.data.size = 1.5
+key2.data.color = (1.0, 0.93, 0.85); key2.location = (RX + 0.6, -1.4, 1.9); key2.rotation_euler = (math.radians(45), 0, math.radians(20)); S.collection.objects.link(key2)
 
+TIMES = {}
 for f in range(0, N + 1):
     t = f / FPS
-    th = club_angle(t)
-    for piv in ARMS:
-        piv.rotation_euler = (math.radians(-th), 0, 0); piv.keyframe_insert("rotation_euler", frame=f)
-    # motion ghosts on the fast strikes (L2 close-up)
-    gon = any(x - 0.05 <= t < x + 0.01 for x in FAST[1:4])
-    for k, gq in enumerate(GHOSTS):
-        gq.location = club_world(TH_COCK + (TH_HIT - TH_COCK) * (k + 0.5) / 5); gq.keyframe_insert("location", frame=f); vis(gq, gon, f)
-    spk = next((a for a, b in SPARKS if a <= t < b), None)
-    vis(SPK, spk is not None, f, base=(1.0 + (1.2 if spk in (TCOL,) else 0),) * 3)
-    FL.data.energy = (3.0 if spk == TCOL else 1.5) if spk is not None else 0; FL.data.keyframe_insert("energy", frame=f)
-    # bubble: grows after HIT 1, collapses at TCOL (slow motion)
-    if TH1 + 0.05 <= t < TCOL: r = 0.004 + 0.009 * smooth((t - TH1 - 0.05) / 0.9)
-    elif TCOL <= t < TCOL + 0.10: r = 0.013 * (1 - (t - TCOL) / 0.10)
-    else: r = 0.0
-    BUB.scale = (max(r, 0.0001),) * 3; BUB.keyframe_insert("scale", frame=f)
-    # cracks
-    small = (H0 <= t < T_LOOP) or t >= 14.70
-    for o in CR_SMALL: vis(o, small and t < TS, f)
-    for j, o in CR_BIG: vis(o, TF + j * 0.05 <= t < TS, f)
-    broken = TS <= t < T_LOOP
-    vis(PANE_R, not broken, f, base=(1, 1, 1))
-    ts = t - TS
-    for o, p0, v0, w in SHARDS:
-        if broken and ts < 1.2:
-            pos = p0 + v0 * ts + V((0, 0, -4.9 * ts * ts)); pos.z = max(pos.z, 0.005)
-            o.location = pos; o.rotation_euler = w * min(ts, 0.35); vis(o, True, f)
-        else:
-            o.location = p0; vis(o, False, f)
-        o.keyframe_insert("location", frame=f); o.keyframe_insert("rotation_euler", frame=f)
-    for d, p0, v0 in DROPS:
-        if broken and ts < 0.9:
-            pos = p0 + v0 * ts + V((0, 0, -4.9 * ts * ts)); pos.z = max(pos.z, 0.005); d.location = pos; vis(d, True, f)
-        else:
-            d.location = p0; vis(d, False, f)
-        d.keyframe_insert("location", frame=f)
-    lvl = 1.0 - 0.75 * smooth(ts / 1.1) if broken else 1.0
-    WATER_R.scale = (1, 1, lvl); WATER_R.location = (0.16, 0, 0.845 + 0.135 * lvl); WATER_R.keyframe_insert("scale", frame=f); WATER_R.keyframe_insert("location", frame=f)
-    fl_on = broken and ts < 1.3
-    vis(FALL, fl_on, f, base=(1, 1, max(0.05, 1 - smooth((ts - 0.6) / 0.7))) if fl_on else (1, 1, 1))
-    vis(SPILL, broken, f, base=(min(1, 0.3 + ts * 1.5), min(1, 0.2 + ts * 2.0), 1) if broken else (1, 1, 1))
-    # fish: calm, never reacts (control)
-    p = fish_pos(t); p2 = fish_pos(t + 0.05); FISH.location = p
-    FISH.rotation_euler = (0, 0, math.atan2(p2.y - p.y, p2.x - p.x)); FISH.keyframe_insert("location", frame=f); FISH.keyframe_insert("rotation_euler", frame=f)
-    # hand (E22)
-    HAND.location = hand_off(t); HAND.keyframe_insert("location", frame=f)
-    vis(HAND, t < 1.4 or t >= T_LOOP, f)
-    # labels
-    for lo in (L_FISH, L_MANT): vis(lo, t3 - 0.05 <= t < T_LOOP, f)
-    L_HIT1.location = IMP + V((0.0, -0.012, 0.030)); vis(L_HIT1, TH1 <= t < TCOL, f)
-    L_HIT2.location = IMP + V((0.0, -0.012, 0.030)); vis(L_HIT2, TCOL <= t < t6 - 0.05, f)
-    for o, _ in TRACKED: o.keyframe_insert("location", frame=f)
+    s, frozen = sim(t)
+    main = s is not None
+    p, r, landed = phone_pose(s)
+    PH.location = p; PH.rotation_euler = r; PH.keyframe_insert("location", frame=f); PH.keyframe_insert("rotation_euler", frame=f)
+    vis(PH, main, f)
+    for o in CRACKS: vis(o, main and s >= S_LAND, f)
+    # your hand: holds, opens at the slip, lunges after the reaction time
+    dz = hand_drop(s if main else None)
+    YOU.location = HAND0 + V((-0.05 * clamp01(dz / 0.3), 0, -dz)); YOU.keyframe_insert("location", frame=f)
+    if not main or s <= 0: grip = 0.55
+    elif s < 0.06: grip = 0.55 * (1 - s / 0.06)
+    elif s < S_REACT: grip = 0.0
+    else: grip = 0.9 * clamp01((s - S_REACT) / 0.12)
+    pose_hand(YF, YT, grip, f)
+    vis(YOU, main, f)
+    TIMES[f] = None if not main else max(0.0, min(s, S_LAND))
+    show_scale = main and (t2 - 0.05 <= t < t6 - 0.05)
+    for o in SCALE_OBJS: vis(o, show_scale, f)
+    tm_on = main and t < t6 - 0.05 and not (t >= T_LOOP)
+    hh = 0.5 * 12 / (27 if (t < t2 - 0.05 or t >= T_LOOP) else 21)
+    vis(HUD, tm_on, f, base=(hh,) * 3)
+    # reaction burst (L3 freeze)
+    bon = main and frozen and (t3 - 0.05 <= t < t4 - 0.05)
+    hp_ = YOU.location + V((-0.07, -0.03, 0.0))
+    k_ = clamp01((t - C1) / 0.35)
+    for o, a in BURST:
+        o.location = hp_ + V((math.cos(a), 0, math.sin(a))) * (0.07 + 0.05 * k_); o.keyframe_insert("location", frame=f); vis(o, bon, f)
+    vis(REACT, bon, f)
+    # 30 cm ruler beside the frozen phone (L4) + landing label (L5)
+    ron = main and (t4 - 0.05 <= t < t5 - 0.05)
+    slide = smooth((t - t4) / 0.45)
+    RUL.location = V((-0.11 - 0.6 * (1 - slide), -0.03, Z_HOLD)); RUL.keyframe_insert("location", frame=f); vis(RUL, ron, f)
+    L_30.location = V((-0.62 - 0.6 * (1 - slide), -0.04, Z_HOLD - 0.15)); L_30.keyframe_insert("location", frame=f); vis(L_30, ron, f)
+    L_LAND.location = V((0.05, -0.05, 0.15)); L_LAND.keyframe_insert("location", frame=f)
+    vis(L_LAND, main and (t5 - 0.05 <= t < t6 - 0.05) and s >= S_LAND, f)
+    # ruler test
+    rt = t6 - 0.05 <= t < T_LOOP
+    drop, pinch = ruler_drop(t)
+    R2.location = V((RX, -0.01, R_TOP - drop)); R2.keyframe_insert("location", frame=f); vis(R2, rt, f)
+    FRIEND.location = FRIEND_POS + V((-0.25, 0, 0.30)) * smooth((t - TR_DROP - 0.15) / 0.45); FRIEND.keyframe_insert("location", frame=f); vis(FRIEND, rt, f)
+    pose_hand(FF, FT, 0.75 if t < TR_DROP else 0.0, f, mirror=-1)
+    ME.location = ME_POS; ME.keyframe_insert("location", frame=f); vis(ME, rt, f)
+    pose_hand(MF, MT, 0.15 + 0.65 * pinch, f)
+    vis(L_20, rt and drop >= 0.199, f)
+
+def upd(scene, depsgraph=None):
+    v = TIMES.get(scene.frame_current)
+    TIMER.data.body = "0.00 s" if v is None else f"{v:.2f} s"
+bpy.app.handlers.frame_change_pre.append(upd)
 
 # ---------- camera ----------
 cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); S.collection.objects.link(cam); S.camera = cam
@@ -422,14 +380,16 @@ c.track_axis = "TRACK_NEGATIVE_Z"; c.up_axis = "UP_Y"
 def fixed(pa, ta, pb=None, tb=None):
     pb = pb or pa; tb = tb or ta
     return (V(pa), V(ta), V(pb), V(tb))
-HOOK = fixed((0.09, -0.64, 1.10), (0.08, -0.08, 0.90), (0.09, -0.60, 1.09), (0.08, -0.08, 0.90))
+HOOK = fixed((0.42, -2.15, 1.30), (0.03, 0.0, 0.50), (0.40, -2.08, 1.29), (0.03, 0.0, 0.50))
+WIDE = fixed((-0.08, -2.60, 0.62), (-0.08, 0.0, 0.50), (-0.08, -2.50, 0.62), (-0.08, 0.0, 0.50))
 SEG = [
-    (0.0, t2 - 0.05, HOOK, 23, 23),
-    (t2 - 0.05, t3 - 0.05, fixed((0.25, -0.44, 0.93), (0.15, -0.12, 0.885), (0.23, -0.41, 0.925), (0.15, -0.12, 0.885)), 32, 32),
-    (t3 - 0.05, t4 - 0.05, fixed((0.10, -1.10, 1.00), (0.08, 0.0, 0.975), (0.10, -1.14, 1.00), (0.08, 0.0, 0.975)), 26, 26),
-    (t4 - 0.05, t6 - 0.05, fixed((0.25, -0.40, 0.925), (0.16, -0.18, 0.885), (0.23, -0.37, 0.92), (0.16, -0.18, 0.885)), 36, 36),
-    (t6 - 0.05, T_LOOP, fixed((0.10, -1.05, 1.02), (0.08, 0.0, 0.97), (0.10, -1.12, 1.03), (0.08, 0.0, 0.96)), 25, 25),
-    (T_LOOP, DUR + 0.01, HOOK, 23, 23),
+    (0.0, t2 - 0.05, HOOK, 27, 27),
+    (t2 - 0.05, t3 - 0.05, WIDE, 21, 21),
+    (t3 - 0.05, t4 - 0.05, fixed((-0.05, -2.45, 0.66), (-0.05, 0.0, 0.52), (0.0, -2.20, 0.70), (0.0, 0.0, 0.56)), 21, 21),
+    (t4 - 0.05, t5 - 0.05, fixed((-0.05, -2.10, 0.70), (-0.05, 0.0, 0.58), (-0.05, -2.00, 0.70), (-0.05, 0.0, 0.58)), 21, 21),
+    (t5 - 0.05, t6 - 0.05, WIDE, 21, 21),
+    (t6 - 0.05, T_LOOP, fixed((RX + 0.05, -1.60, 1.00), (RX + 0.05, 0.0, 0.93), (RX + 0.05, -1.50, 1.00), (RX + 0.05, 0.0, 0.93)), 30, 30),
+    (T_LOOP, DUR + 0.01, HOOK, 27, 27),
 ]
 for f in range(0, N + 1):
     t = f / FPS
@@ -440,36 +400,20 @@ for f in range(0, N + 1):
     tgt.location = q; tgt.keyframe_insert("location", frame=f)
     cam.data.lens = seg[3] + (seg[4] - seg[3]) * u; cam.data.keyframe_insert("lens", frame=f)
 
-# ---------- L3 board (camera-locked): STRIKE sliver vs YOUR BLINK bar (50x) ----------
-BOARD = empty("board", (0, -0.035, -0.5), cam)
-bp = box((0, 0, -0.002), (0.240, 0.125, 0.002), M_BOARD, "boardbg", BOARD); noshadow(bp)
-def ctext(body, loc, size, m):
-    o = text(body, loc, (0, 0, 0), size, m, "LEFT", BOARD); o.data.font = FNT; noshadow(o); return o
-X0 = -0.100
-ctext("MANTIS STRIKE", (X0, 0.040, 0), 0.016, M_RED)
-SBAR = box((X0 + 0.0017, 0.019, 0), (0.0034, 0.011, 0.002), M_RED, "sbar", BOARD); noshadow(SBAR)
-ctext("YOUR BLINK", (X0, -0.006, 0), 0.016, M_WHITE)
-BBAR = empty("bbar", (X0, -0.028, 0), BOARD)
-bb_ = box((0.085, 0, 0), (0.17, 0.011, 0.002), M_WHITE, "bbar_m", BBAR); noshadow(bb_)
-ctext("50× LONGER", (X0 + 0.105, -0.006, 0), 0.016, M_AMB)
-for f in range(0, N + 1):
-    t = f / FPS
-    on = t3 + 0.05 <= t < t4 - 0.08
-    vis(BOARD, on, f)
-    BBAR.scale = (max(0.0001, smooth((t - t3 - 0.30) / 1.0)), 1, 1) if on else (0.0001, 1, 1); BBAR.keyframe_insert("scale", frame=f)
-    SBAR.scale = (1, 1, 1) if t >= t3 + 0.30 else (0.0001,) * 3; SBAR.keyframe_insert("scale", frame=f)
-
-M_PLATEL = mat("lplate", (0.02, 0.02, 0.03), 0.6)
-for o, nch in TRACKED:
+HUD.parent = cam; HUD.location = (0, 0, -0.5)
+for o, nch in ((REACT, 6), (L_30, 5), (L_LAND, 6), (L_20, 14)):
     o.rotation_euler = (0, 0, 0); cc = o.constraints.new("TRACK_TO"); cc.target = cam
     cc.track_axis = "TRACK_Z"; cc.up_axis = "UP_Y"
     sz = o.data.size; w = nch * sz * 0.72 + sz * 0.5
     bpy.ops.mesh.primitive_plane_add(size=1); pl = bpy.context.object; pl.name = o.name + "_bg"
-    pl.data.materials.append(M_PLATEL); noshadow(pl); pl.visible_glossy = False
-    for v in pl.data.vertices: v.co.x = v.co.x * w; v.co.y = v.co.y * sz * 1.35; v.co.z = -0.002
+    pl.data.materials.append(M_PLATE); noshadow(pl); pl.visible_glossy = False
+    off = 0 if o.data.align_x == "CENTER" else (w / 2 - sz * 0.25 if o.data.align_x == "LEFT" else -w / 2)
+    for v in pl.data.vertices: v.co.x = v.co.x * w + off; v.co.y = v.co.y * sz * 1.35; v.co.z = -0.002
     pl.parent = o
-json.dump({"t_loop": T_LOOP, "t_card": tc, "cuts": [s[0] for s in SEG[1:]], "fast_strikes": FAST, "hit1": TH1, "collapse": TCOL,
-           "final_strike": TF, "shatter": TS}, open("/home/claude/reel/beats.json", "w"), indent=1)
+json.dump({"t_loop": T_LOOP, "t_card": tc, "cuts": [s[0] for s in SEG[1:]], "slip": 0.15, "land_hook": 0.15 + S_LAND,
+           "land_replay": B0 + S_LAND / (S_LAND + 0.08) * (B1 - B0), "react": C1,
+           "land_resume": E0 + (S_LAND - S_REACT) / (S_LAND + 0.10 - S_REACT) * (E1 - E0),
+           "ruler_drop": TR_DROP, "ruler_catch": TR_DROP + math.sqrt(0.4 / G) * TR_SLOW, "loop_slip": None}, open("/home/claude/reel/beats.json", "w"), indent=1)
 
 for nm in os.environ.get("HIDE", "").split(","):
     for o in bpy.data.objects:
