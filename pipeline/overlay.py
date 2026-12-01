@@ -10,20 +10,21 @@ def font(w, s): return ImageFont.truetype(F + f"Inter-{w}.otf", s)
 AMBER = (255, 176, 46); WHITE = (255, 255, 255); INK = (18, 12, 6)
 
 # ---- per-episode content: the only block to change for a new episode ----
-EP_NUM = 25     # CORE reel (E22 r1: your fingertip on the glass at t = 0)
-TITLE = ["MANTIS SHRIMP VS", "YOUR GLASS"]
+EP_NUM = None   # EXPLORE reel (X3-a "Could you...?"; Playbook v3 rule 1: no #NN tag)
+TITLE = ["COULD YOU CATCH", "YOUR PHONE?"]
 FACTS = [  # (start, end, text) — times match the narration lines
-    (1.95, 4.35, "CLUB SPEED ≈ 80 KM/H"),
-    (4.70, 6.15, "WHOLE STRIKE: UNDER 3 MS"),
-    (11.40, 12.70, "1998: A 10 CM SHRIMP · 6 MM GLASS"),
+    (2.10, 4.40, "1 M DROP ≈ 0.45 S"),
+    (5.00, 9.40, "YOUR REACTION ≈ 0.25 S = 30 CM FALLEN"),
+    (11.30, 12.85, "CAUGHT AT 20 CM = 0.20 S"),
 ]
-CARD_SUB = "Peacock mantis shrimp · Patek et al., 2004–2005"
-CARD = [("Club speed", "≈ 23 m/s", "≈ 83 km/h · strike < 3 ms"),
-        ("Two hits per punch", "≈ 0.4 ms apart", "club ≤ 1,501 N · bubble ≤ 504 N"),
-        ("Glass broken", "6 mm", "'Tyson', 10 cm, 1998 · Nat Geo"),
+CARD_SUB = "Free fall, g = 9.81 m/s² · ruler-drop reaction test"
+CARD = [("Fall from 1 m", "0.45 s", "lands at ≈ 4.4 m/s · t = √(2h/g)"),
+        ("Typical reaction", "0.15–0.30 s", "see → move · Scientific American"),
+        ("Ruler test", "20 cm = 0.20 s", "30 cm = 0.25 s · same formula"),
        ]
-DISCLAIMER = "Don't try this. Never tap or reach into its tank."
-NEXT = "TOMORROW: COULD YOU CATCH YOUR PHONE?"   # series teaser end card (binding for TIL-26 = X3-a)
+DISCLAIMER = "Safe to try: use a ruler, never your phone."   # E24 self-test line (Claudio, 29 Nov)
+DISC_COLOR = (110, 225, 120)   # green for E24 "Safe to try"; red (255, 120, 90) for "Don't try this."
+NEXT = "TOMORROW: A SHIP MADE OF ICE"   # series teaser end card (binding for TIL-27 = V7)
 NEXT_START = 13.85
 
 # ---- follow invite (Claudio, 20 Nov 2026: "invite the viewer to subscribe to the channel") — house rule, every reel ----
@@ -123,7 +124,7 @@ def frame(f):
             dl.text((cx0 + 60, yy), lab, font=font("SemiBold", 40), fill=(235, 228, 215, int(255 * a)), anchor="lm")
             dl.text((cx0 + cw - 60, yy - 14), val, font=font("Black", 50), fill=(255, 255, 255, int(255 * a)), anchor="rm")
             dl.text((cx0 + cw - 60, yy + 30), ref, font=font("Medium", 26), fill=(200, 190, 175, int(255 * a)), anchor="rm")
-        dl.text((W / 2, cy0 + ch - 50), DISCLAIMER, font=font("SemiBold", 30), fill=(255, 120, 90, int(255 * a)), anchor="mm")
+        dl.text((W / 2, cy0 + ch - 50), DISCLAIMER, font=font("SemiBold", 30), fill=(*globals().get("DISC_COLOR", (255, 120, 90)), int(255 * a)), anchor="mm")
         img.alpha_composite(lay)
     if t >= NEXT_START:
         a2 = ease((t - NEXT_START) / 0.35)

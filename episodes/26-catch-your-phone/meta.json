@@ -1,0 +1,33 @@
+{
+ "episode_id": "TIL-26",
+ "status": "ready",
+ "qa_passed": true,
+ "width": 1080,
+ "height": 1920,
+ "duration_seconds": 15.0,
+ "title": "Could you catch your phone before it hits the floor?",
+ "video_url": "https://raw.githubusercontent.com/claudiotaboga/impossiblelab/main/episodes/26-catch-your-phone/video.mp4",
+ "caption": "Your phone hits the floor in about half a second. 📱⏱️\n\nDropped from waist height (about 1 m), a phone lands in ≈ 0.45 s. A typical reaction to something you see takes about 0.15–0.3 s — so by the time your hand even starts to move, the phone has already fallen roughly a ruler's length (30 cm in 0.25 s). That leaves your hand about 0.2 s to get there.\n\nTry it with a ruler: a friend holds a 30 cm ruler between your open fingers and lets go without warning. Where you pinch it gives your reaction time — 20 cm means 0.20 s, 30 cm means 0.25 s (t = √(2d/g)).\n\nSend this to the friend who swears they always catch their phone.\n\nA new impossible experiment every day — tomorrow: a ship made of ice. 🔔 Follow @the.impossible.lab (or subscribe on YouTube) so you don't miss it.\n\n✅ Safe to try: use a ruler, never your phone — don't drop your phone on purpose to test it.\n\n#reactiontime #physics #science #phone #freefall #sciencefacts #experiment #theimpossiblelab",
+ "sources": [
+  "Free fall (computed, g = 9.81 m/s²): t = √(2h/g) = √(2·1.0/9.81) = 0.452 s; impact speed √(2gh) = 4.43 m/s",
+  "Topendsports, Reaction Time Ruler Drop Test: t = √(2d/g); 20 cm = 0.202 s, 30 cm = 0.247 s — https://new.topendsports.com/testing/tests/reaction-stick.htm",
+  "Scientific American, Speedy Science: How Fast Can You React? — 'On average, reaction time takes between 150 and 300 milliseconds'; 20 cm ≈ 0.20 s, 30.5 cm ≈ 0.25 s — https://www.scientificamerican.com/article/bring-science-home-reaction-time/",
+  "NRICH (University of Cambridge), How do you react? — g ≈ 9.8 m/s²; average reaction time about 0.2 s — https://nrich.maths.org/7033"
+ ],
+ "qa": {
+  "duration_s": 15.0,
+  "resolution": "1080x1920",
+  "video": "H.264 High yuv420p, CRF 20, maxrate 3.5M",
+  "audio": "AAC LC 128k 48 kHz stereo",
+  "faststart": true,
+  "max_1s_video_mbps": 1.72,
+  "loudness_lufs": -14.1,
+  "true_peak_dbfs": -1.9,
+  "frames_inspected": "t=0,0.25,0.42,0.54,0.5,2.5,3.0,6.3 (FOLLOW pill),6.7,7.5,8.6,10.2,10.3,11.0,11.9,12.1,13.6 (card),14.95 (end card + follow line)",
+  "disclaimer_caption": "✅ Safe to try: use a ruler, never your phone (E24 self-test line, Claudio 29 Nov)",
+  "disclaimer_card": "green 'Safe to try: use a ruler, never your phone.'",
+  "follow_invite": "pill 5.0–8.2 s + end card FOLLOW @the.impossible.lab + caption line",
+  "sha256": "abae86dc6c0204b012e9d676bc4cc5d5d058d2dd86d39a03fc48faf375bb8de5",
+  "checked": "2026-12-01 ~14:50 EET"
+ }
+}

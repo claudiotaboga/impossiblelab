@@ -1,0 +1,44 @@
+[
+ {
+  "i": 1,
+  "text": "Half a second to save it.",
+  "file": "vo/line1.wav",
+  "dur": 1.244,
+  "sr": 24000
+ },
+ {
+  "i": 2,
+  "text": "From waist height, your phone lands in about half a second.",
+  "file": "vo/line2.wav",
+  "dur": 2.781,
+  "sr": 24000
+ },
+ {
+  "i": 3,
+  "text": "Your brain needs about a quarter second just to react.",
+  "file": "vo/line3.wav",
+  "dur": 2.728,
+  "sr": 24000
+ },
+ {
+  "i": 4,
+  "text": "By then, it's fallen a ruler's length.",
+  "file": "vo/line4.wav",
+  "dur": 1.865,
+  "sr": 24000
+ },
+ {
+  "i": 5,
+  "text": "Can you catch it?",
+  "file": "vo/line5.wav",
+  "dur": 0.834,
+  "sr": 24000
+ },
+ {
+  "i": 6,
+  "text": "Test yourself with a ruler, not your phone.",
+  "file": "vo/line6.wav",
+  "dur": 2.177,
+  "sr": 24000
+ }
+]

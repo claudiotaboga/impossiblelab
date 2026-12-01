@@ -151,39 +151,32 @@ def tinkles(t0, dur, k=10):  # falling shards
 def pop(g=1.0, f=None):  # popcorn pop: short bright snap + small body
     n = int(0.09 * SR); tt = np.arange(n) / SR; f = f or rng.uniform(500, 1100)
     return (hp(rng.standard_normal(n), 1800) * np.exp(-tt * 90) * 0.9 + np.sin(2 * np.pi * f * tt) * np.exp(-tt * 60) * 0.6) * g
-# ---- episode 25 SFX: mantis shrimp vs your aquarium glass ----
-def snap(dur=0.25):  # club strike on glass: very sharp click + glassy ring
+# ---- episode 26 SFX: could you catch your phone? ----
+def clack(dur=0.35):  # phone hitting a wooden floor: hard plastic click + body knock
     n = int(dur * SR); tt = np.arange(n) / SR
-    click = hp(rng.standard_normal(n), 2500) * np.exp(-tt * 180) * 2.0
-    ring = sum(np.sin(2 * np.pi * f * tt) * np.exp(-tt * d) for f, d in ((2900, 18), (4700, 26), (6100, 34))) * 0.35
-    return click + ring + thud(dur, 90) * 0.4
-def bloop(dur=0.5):  # slow-motion bubble swelling under water
+    click = hp(rng.standard_normal(n), 3000) * np.exp(-tt * 140) * 1.6
+    knock = sum(np.sin(2 * np.pi * f * tt) * np.exp(-tt * d) for f, d in ((420, 35), (1150, 50), (2300, 70))) * 0.45
+    return click + knock + thud(dur, 110) * 0.5
+def slowclack(dur=0.8):  # same impact, slowed down
     n = int(dur * SR); tt = np.arange(n) / SR
-    return np.sin(2 * np.pi * (160 + 220 * tt / dur) * tt) * np.sin(np.pi * tt / dur) ** 2 * 0.6
-def aquarium(dur):  # filter hum + tiny bubbles
-    n = int(dur * SR); tt = np.arange(n) / SR
-    x = np.sin(2 * np.pi * 100 * tt) * 0.08 + lp(rng.standard_normal(n), 500) * 0.15
-    for k in range(int(dur * 6)):
-        t0 = rng.uniform(0, dur - 0.05); i = int(t0 * SR); m = int(0.04 * SR); u = np.arange(m) / SR
-        x[i:i + m] += np.sin(2 * np.pi * rng.uniform(600, 1400) * u) * np.exp(-u * 90) * 0.25
-    return x
-def shatter(dur=1.2):  # glass pane breaking + water gush
-    n = int(dur * SR); tt = np.arange(n) / SR
-    burst = hp(rng.standard_normal(n), 1800) * np.exp(-tt * 8) * 1.4
-    gush = lp(rng.standard_normal(n), 1200) * np.clip(tt / 0.1, 0, 1) * np.exp(-tt * 1.8) * 1.1
-    return burst + gush + thud(dur, 55) * 0.8
-put(sfx, aquarium(DUR), 0.0, 0.35)
-for k, th in enumerate(B["fast_strikes"]):
-    put(sfx, snap(0.3), th, 0.75 if k in (0, 5) else 0.5)
-put(sfx, crack(0.3), B["fast_strikes"][0] + 0.02, 0.35); put(sfx, crack(0.3), B["fast_strikes"][5] + 0.02, 0.35)
-put(sfx, whoosh(1.5, 200, 900), B["hit1"] - 1.5, 0.12)          # slow-motion approach
-put(sfx, thud(0.7, 50) + snap(0.7) * 0.4, B["hit1"], 0.6)       # slow-mo HIT 1 (pitched down)
-put(sfx, bloop(B["collapse"] - B["hit1"] - 0.05), B["hit1"] + 0.05, 0.35)
-put(sfx, snap(0.4), B["collapse"], 0.7); put(sfx, crack(0.25), B["collapse"], 0.3)   # HIT 2
-put(sfx, snap(0.3), B["final_strike"], 0.75); put(sfx, crack(0.35), B["final_strike"] + 0.05, 0.5)
-put(sfx, shatter(1.3), B["shatter"], 0.7); tinkles(B["shatter"] + 0.1, 0.9, 14)
-for t_cut in B["cuts"]:
-    put(sfx, whoosh(0.35, 1800, 500, False), t_cut - 0.15, 0.10)
+    return lp(rng.standard_normal(n), 900) * np.exp(-tt * 9) * 0.8 + thud(dur, 55) * 0.9
+def tick_track(t0, t1, every, g):  # stopwatch ticks
+    t = t0
+    while t < t1: put(sfx, tick(0.04), t, g); t += every
+B26 = B
+put(sfx, whoosh(0.30, 1500, 400, False), B26["slip"], 0.18)
+put(sfx, clack(0.4), B26["land_hook"], 0.85); put(sfx, crack(0.3), B26["land_hook"] + 0.01, 0.45)
+tick_track(B26["cuts"][0] + 0.15, B26["land_replay"], 0.25, 0.25)
+put(sfx, slowclack(0.9), B26["land_replay"], 0.7)
+tick_track(B26["cuts"][1] + 0.15, B26["react"], 0.25, 0.25)
+put(sfx, whoosh(0.4, 600, 2600), B26["react"] - 0.1, 0.25); put(sfx, beep(1500, 0.12), B26["react"], 0.35)
+put(sfx, whoosh(0.5, 400, 1500), B26["cuts"][2] + 0.05, 0.15)        # ruler slides in
+put(sfx, whoosh(0.6, 300, 1200), B26["cuts"][3] + 0.1, 0.15)         # hand lunges
+put(sfx, clack(0.4), B26["land_resume"], 0.8); put(sfx, crack(0.3), B26["land_resume"] + 0.01, 0.45)
+put(sfx, whoosh(0.25, 1200, 500, False), B26["ruler_drop"], 0.15)
+put(sfx, clink(2600, 0.25) * 0.5 + thud(0.25, 140) * 0.5, B26["ruler_catch"], 0.6)
+for t_cut in B26["cuts"]:
+    put(sfx, whoosh(0.35, 1800, 500, False), t_cut - 0.15, 0.08)
 put(sfx, thud(0.4, 60), CARD_START, 0.6); put(sfx, whoosh(0.3, 800, 3000), CARD_START - 0.25, 0.2)
 amb = lp(rng.standard_normal(N), 300) * 0.010
 

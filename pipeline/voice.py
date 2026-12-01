@@ -4,13 +4,12 @@ from kokoro_onnx import Kokoro
 from config import VOICE, VOICE_SPEED
 
 LINES = [
-    "This shrimp can crack your glass.",
-    "Its club strikes at about eighty kilometres an hour.",
-    "Fifty times faster than you blink.",
-    "And every punch hits twice.",
-    "The club, then a collapsing bubble that flashes.",
-    "The twist?",
-    "One smashed through its own tank.",
+    "Half a second to save it.",
+    "From waist height, your phone lands in about half a second.",
+    "Your brain needs about a quarter second just to react.",
+    "By then, it's fallen a ruler's length.",
+    "Can you catch it?",
+    "Test yourself with a ruler, not your phone.",
 ]
 
 k = Kokoro("models/kokoro-v1.0.onnx", "models/voices-v1.0.bin")
