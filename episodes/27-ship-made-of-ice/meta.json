@@ -1,0 +1,46 @@
+{
+ "episode_id": "TIL-27",
+ "status": "ready",
+ "qa_passed": true,
+ "width": 1080,
+ "height": 1920,
+ "duration_seconds": 15.0,
+ "title": "Why Britain planned a warship made of ice",
+ "video_url": "https://raw.githubusercontent.com/claudiotaboga/impossiblelab/main/episodes/27-ship-made-of-ice/video.mp4",
+ "caption": "Your freezer could build a warship. 🧊🚢\n\nIn WWII, Britain seriously planned an aircraft carrier made of pykrete: ice mixed with about 14 % wood pulp or sawdust. Frozen, the mix is roughly 4× harder to snap than plain ice (tensile strength ≈ 4.8 vs 1.1 MPa), and where a hammer or a bullet shatters plain ice, pykrete only craters. The plan, Project Habakkuk, was about 600 m long and 2.2 million tonnes. The catch: it had to be refrigerated to about −15 °C, and the steel for the cooling plant and reinforcement came to more than a conventional steel carrier needs (Perutz, 1948). A small test model was built on a lake in the Canadian Rockies; the real ship never was.\n\nSend this to the friend who never believes your WWII stories.\n\nA new impossible experiment every day — tomorrow: could you outrun an avalanche? 🔔 Follow @the.impossible.lab (or subscribe on YouTube) so you don't miss it.\n\n⚠️ Don't try this. Hitting ice with a hammer sends sharp shards flying, and no homemade ice boat is safe to ride.\n\n#pykrete #history #ww2 #science #physics #engineering #sciencefacts #theimpossiblelab",
+ "sources": [
+  "https://www.cambridge.org/core/journals/journal-of-glaciology/article/description-of-the-iceberg-aircraft-carrier-and-the-bearing-of-the-mechanical-properties-of-frozen-log-pulp-upon-some-problems-of-glacier-run/BE12BCCE68FE5D9C307299A2F1F2DFC6",
+  "https://en.wikipedia.org/wiki/Project_Habakkuk",
+  "https://en.wikipedia.org/wiki/Pykrete",
+  "https://en.wikipedia.org/wiki/Patricia_Lake_(Alberta)",
+  "https://www.chem.ucl.ac.uk/resources/history/people/goodeve_cf/habakkuk.html",
+  "https://www.chem.ucl.ac.uk/resources/history/people/goodeve_cf/pykrete.html"
+ ],
+ "qa": {
+  "duration_s": 15.0,
+  "resolution": "1080x1920",
+  "video": "H.264 High yuv420p, 24 fps, faststart",
+  "audio": "AAC LC 128k 48 kHz stereo",
+  "max_1s_video_mbps": 2.42,
+  "loudness_lufs": -14.1,
+  "true_peak_dbfs": -1.7,
+  "frames_inspected": [
+   "0.0 (hand from bottom edge holding the cube, ice warship, labels)",
+   "0.5 (splash ring, hand leaving)",
+   "2.6 (deck close-up + WWII chip)",
+   "4.6 (sawdust block turning tan + 4x chip)",
+   "6.6 (shatter + FOLLOW pill)",
+   "7.8 (dent + FOLLOW pill)",
+   "9.2 (600 m line + steel carrier + chip)",
+   "10.5 (frost puffs)",
+   "12.6 / 13.0 (steel pipes + STEEL TO KEEP IT FROZEN label, re-rendered higher)",
+   "13.6 (card + red disclaimer)",
+   "14.96 (end card + follow)"
+  ],
+  "disclaimer_caption": true,
+  "disclaimer_card": true,
+  "follow_invite": "pill 5.0-8.2 s + end card + caption",
+  "sha256": "c264d227fe7c9e9f6ef27669873a3b41887600226040b2c3876e3d0c23ac8a57",
+  "checked": "2026-12-02 EET"
+ }
+}

@@ -151,31 +151,20 @@ def tinkles(t0, dur, k=10):  # falling shards
 def pop(g=1.0, f=None):  # popcorn pop: short bright snap + small body
     n = int(0.09 * SR); tt = np.arange(n) / SR; f = f or rng.uniform(500, 1100)
     return (hp(rng.standard_normal(n), 1800) * np.exp(-tt * 90) * 0.9 + np.sin(2 * np.pi * f * tt) * np.exp(-tt * 60) * 0.6) * g
-# ---- episode 26 SFX: could you catch your phone? ----
-def clack(dur=0.35):  # phone hitting a wooden floor: hard plastic click + body knock
-    n = int(dur * SR); tt = np.arange(n) / SR
-    click = hp(rng.standard_normal(n), 3000) * np.exp(-tt * 140) * 1.6
-    knock = sum(np.sin(2 * np.pi * f * tt) * np.exp(-tt * d) for f, d in ((420, 35), (1150, 50), (2300, 70))) * 0.45
-    return click + knock + thud(dur, 110) * 0.5
-def slowclack(dur=0.8):  # same impact, slowed down
-    n = int(dur * SR); tt = np.arange(n) / SR
-    return lp(rng.standard_normal(n), 900) * np.exp(-tt * 9) * 0.8 + thud(dur, 55) * 0.9
-def tick_track(t0, t1, every, g):  # stopwatch ticks
-    t = t0
-    while t < t1: put(sfx, tick(0.04), t, g); t += every
-B26 = B
-put(sfx, whoosh(0.30, 1500, 400, False), B26["slip"], 0.18)
-put(sfx, clack(0.4), B26["land_hook"], 0.85); put(sfx, crack(0.3), B26["land_hook"] + 0.01, 0.45)
-tick_track(B26["cuts"][0] + 0.15, B26["land_replay"], 0.25, 0.25)
-put(sfx, slowclack(0.9), B26["land_replay"], 0.7)
-tick_track(B26["cuts"][1] + 0.15, B26["react"], 0.25, 0.25)
-put(sfx, whoosh(0.4, 600, 2600), B26["react"] - 0.1, 0.25); put(sfx, beep(1500, 0.12), B26["react"], 0.35)
-put(sfx, whoosh(0.5, 400, 1500), B26["cuts"][2] + 0.05, 0.15)        # ruler slides in
-put(sfx, whoosh(0.6, 300, 1200), B26["cuts"][3] + 0.1, 0.15)         # hand lunges
-put(sfx, clack(0.4), B26["land_resume"], 0.8); put(sfx, crack(0.3), B26["land_resume"] + 0.01, 0.45)
-put(sfx, whoosh(0.25, 1200, 500, False), B26["ruler_drop"], 0.15)
-put(sfx, clink(2600, 0.25) * 0.5 + thud(0.25, 140) * 0.5, B26["ruler_catch"], 0.6)
-for t_cut in B26["cuts"]:
+# ---- episode 27 SFX: a warship made of ice ----
+B27 = B
+for sp in B27["splash"]:
+    put(sfx, plink(900, 0.4), sp, 0.45); put(sfx, gloop(0.5), sp, 0.35)
+put(sfx, rain(1.0), B27["sawdust"], 0.10)                              # sawdust pouring
+put(sfx, whoosh(0.18, 800, 2400), B27["shatter"] - 0.14, 0.18)
+put(sfx, crack(0.35), B27["shatter"], 0.9); tinkles(B27["shatter"], 0.9, 14)
+put(sfx, whoosh(0.18, 800, 2400), B27["dent"] - 0.14, 0.18)
+put(sfx, thud(0.35, 120), B27["dent"], 0.8); put(sfx, clack(0.25) if "clack" in globals() else thud(0.2, 300), B27["dent"], 0.25)
+put(sfx, clang(0.6), B27["steel"] + 0.1, 0.18)                          # steel carrier appears
+put(sfx, shimmer(1.2), B27["frost"], 0.25)                              # cold puffs
+for k in range(10):                                                     # pipes clamp on
+    put(sfx, clink(rng.uniform(1800, 2600), 0.15) * 0.6 + thud(0.15, 200)[:int(0.15 * SR)] * 0.4, B27["pipes"] + 0.12 * k + 0.05, 0.22)
+for t_cut in B27["cuts"]:
     put(sfx, whoosh(0.35, 1800, 500, False), t_cut - 0.15, 0.08)
 put(sfx, thud(0.4, 60), CARD_START, 0.6); put(sfx, whoosh(0.3, 800, 3000), CARD_START - 0.25, 0.2)
 amb = lp(rng.standard_normal(N), 300) * 0.010

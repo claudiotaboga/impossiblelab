@@ -10,21 +10,21 @@ def font(w, s): return ImageFont.truetype(F + f"Inter-{w}.otf", s)
 AMBER = (255, 176, 46); WHITE = (255, 255, 255); INK = (18, 12, 6)
 
 # ---- per-episode content: the only block to change for a new episode ----
-EP_NUM = None   # EXPLORE reel (X3-a "Could you...?"; Playbook v3 rule 1: no #NN tag)
-TITLE = ["COULD YOU CATCH", "YOUR PHONE?"]
+EP_NUM = 27   # CORE V7 (lane D), E22 r2
+TITLE = ["A WARSHIP", "MADE OF ICE"]
 FACTS = [  # (start, end, text) — times match the narration lines
-    (2.10, 4.40, "1 M DROP ≈ 0.45 S"),
-    (5.00, 9.40, "YOUR REACTION ≈ 0.25 S = 30 CM FALLEN"),
-    (11.30, 12.85, "CAUGHT AT 20 CM = 0.20 S"),
+    (2.05, 3.30, "WWII BRITAIN · PROJECT HABAKKUK"),
+    (3.50, 5.95, "ICE + 14 % SAWDUST ≈ 4× TOUGHER"),
+    (8.30, 10.05, "PLANNED: 600 M · 2.2 MILLION TONNES"),
 ]
-CARD_SUB = "Free fall, g = 9.81 m/s² · ruler-drop reaction test"
-CARD = [("Fall from 1 m", "0.45 s", "lands at ≈ 4.4 m/s · t = √(2h/g)"),
-        ("Typical reaction", "0.15–0.30 s", "see → move · Scientific American"),
-        ("Ruler test", "20 cm = 0.20 s", "30 cm = 0.25 s · same formula"),
+CARD_SUB = "Pykrete & Project Habakkuk · Perutz, J. Glaciology 1948"
+CARD = [("Pykrete mix", "14 % wood pulp", "86 % water, frozen solid"),
+        ("Tensile strength", "4.8 vs 1.1 MPa", "pykrete vs plain ice (≈ 4.4×)"),
+        ("Planned ship", "600 m · 2.2 Mt", "kept at −15 °C · never built"),
        ]
-DISCLAIMER = "Safe to try: use a ruler, never your phone."   # E24 self-test line (Claudio, 29 Nov)
-DISC_COLOR = (110, 225, 120)   # green for E24 "Safe to try"; red (255, 120, 90) for "Don't try this."
-NEXT = "TOMORROW: A SHIP MADE OF ICE"   # series teaser end card (binding for TIL-27 = V7)
+DISCLAIMER = "Don't try this: hammered ice throws sharp shards."
+DISC_COLOR = (255, 120, 90)   # red "Don't try this." (E24 green only for harmless self-tests)
+NEXT = "TOMORROW: OUTRUN AN AVALANCHE?"   # binds TIL-28 = X2-a
 NEXT_START = 13.85
 
 # ---- follow invite (Claudio, 20 Nov 2026: "invite the viewer to subscribe to the channel") — house rule, every reel ----

@@ -4,12 +4,13 @@ from kokoro_onnx import Kokoro
 from config import VOICE, VOICE_SPEED
 
 LINES = [
-    "Half a second to save it.",
-    "From waist height, your phone lands in about half a second.",
-    "Your brain needs about a quarter second just to react.",
-    "By then, it's fallen a ruler's length.",
-    "Can you catch it?",
-    "Test yourself with a ruler, not your phone.",
+    "Your freezer could build a warship.",
+    "Britain really planned one.",
+    "Add sawdust, and ice gets four times tougher.",
+    "Plain ice shatters. This just dents.",
+    "The plan: six hundred metres long.",
+    "The catch?",
+    "Keeping it frozen needed more steel than a steel ship.",
 ]
 
 k = Kokoro("models/kokoro-v1.0.onnx", "models/voices-v1.0.bin")
