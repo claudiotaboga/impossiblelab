@@ -820,3 +820,23 @@ Other reels unchanged. Totals **47,709 views (IG 24,336 + YT 23,373)**; IG follo
 Other reels unchanged. Totals **48,973 views (IG 24,505 + YT 24,468)**; IG followers 6, YT subscribers 9. Medians TIL-01..24: IG views 884, IG reach 670, YT views 1,065; hook hold 62.5 %.
 - **Findings:** 1. **E22 r1 (TIL-25) landed in the low IG tier** (128 accounts at 24 h, 0.19× the reach median) with the **best hook hold of all 25 reels (72.6 %)** and a normal YouTube day (1,063). Hand-in-frame did not get it past Instagram's first-tier gate (low, n = 1; posted 6 min late via fallback, unlikely to matter). 2. **Hook hold no longer predicts the IG tier:** TIL-22 (62 %) and TIL-25 (72.6 %) sit at 128–138 accounts while TIL-21 (60.5 %) and TIL-24 (62.5 %) reached ~1.05–1.15 k. The tier is decided before retention can act — candidate drivers are topic/category signals (both low-tier reels: biology/animal close-ups) or the first-frame classifier, not the edit (low–medium, n = 4). 3. TIL-24's YouTube stays at 333 at 48 h vs ~1.0–1.2 k for its neighbours: YT under-delivers on the EXPLORE myth title "…: it's NOT the tyres" (low, n = 1).
 - **Adjustment applied:** none — NEXT BUILD INSTRUCTION (29 Nov, incl. Claudio's "1 ok 2 ok") followed: **TIL-27 = CORE V7 "A warship made of ice" (Project Habakkuk), E22 r2** (your hand drops a freezer ice cube beside a floating ice warship at 0.10 s; ICE vs ICE + SAWDUST hammer test as the normal-world control; steel carrier beside the 600 m ice ship; tag #27; ⚠️ disclaimer — E24 not applicable, a hammer is involved). One E22 reel in the low tier does not contradict the instruction (verdict 13 Dec). End card binds **TIL-28 = EXPLORE X2-a "Could you outrun an avalanche?"**. Experiment status: E19 EXPLORE 2 live (TIL-24, TIL-26); E22 r1 measured (fail at 24 h), r2 built; E24 r1 live (TIL-26, first read 3 Dec 16:00). **For the 6 Dec weekly check:** finding 2 suggests testing an IG-tier driver other than the opening (e.g. topic category or the cover/first frame).
+
+### Production run 4 Dec 2026 (16:07–17:50 EET, build task on the new Mon/Wed/Fri 16:07 schedule)
+- **Slot:** filled by the guard (TIL-27, 16:00:48, exec 80af8a53… SUCCESS; FB 9f3d33da…). No fallback.
+- **Snapshot (guard capture 4 Dec 15:01–15:02 CET; IG views / reach · hook hold · watch ratio · YT):**
+
+| Reel | Age | IG views / reach | Hook hold | Watch | YT |
+|---|---|---|---|---|---|
+| TIL-21 toast | 6.7 d | 1,663 / 1,146 | 60.5 % | 55 % | 1,038 |
+| TIL-22 bacteria | 6.0 d | 187 / 138 | 61.6 % | 59 % | 1,017 |
+| TIL-23 ship push | 5.0 d | 1,658 / 1,168 | 66.8 % | 64 % | 1,190 |
+| TIL-24 lightning (EXPLORE) | 4.0 d | 1,410 / 1,048 | 62.5 % | 56 % | 332 |
+| TIL-25 mantis (E22 r1) | 71.9 h | 165 / 128 | 72.6 % | 58 % | 1,396 |
+| TIL-26 phone (EXPLORE, E24) | 47.0 h | 243 / 188 | 59.0 % | 49 % | 1,211 |
+| TIL-27 ice warship (E22 r2) | 1 h | 0 / 0 | – | – | 0 |
+
+Totals 50,789 views (IG 24,748 + YT 26,041) · IG followers 6 · YT subs 9 · 0 shares ever · 0 breakouts (max 3,285 = 3.7× the 884 median).
+- **Findings:** (1) IG tier fixed within ~20–30 h, bimodal (upper ≈ 1.0–1.2 k reach vs low ≤ 190), unrelated to hook hold (TIL-25 best hold, low tier) — medium confidence; (2) E24 self-test r1 landed low (n = 1, low confidence); (3) YT steady and IG-independent; conversion still 0.
+- **Adjustment applied:** none — NEXT BUILD INSTRUCTION (29 Nov + Claudio "1 ok 2 ok") followed: **TIL-28 = EXPLORE X2-a "Could you outrun an avalanche?"** (binding; tag without #NN; hook "Never run downhill from this." over a slab cracking above a hiker; HUD 0 → 100 km/h in 5 s; chase cam fastest human 45 km/h vs 100+ km/h; "go sideways" rule; twist ≈ 90 % triggered by the victim or their party; ⚠️ disclaimer). End card binds **TIL-29 = CORE V6 your heart vs a hummingbird (E22 r3)**.
+- **Experiment status:** E19 EXPLORE 3 built (24 upper, 26 low, 28 in READY); E22 r1 fail at 24 h, r2 live 4 Dec (24 h read at the 7 Dec capture ≈ 72 h — no capture on Sat/Sun), r3 next; E24 r1 low tier at 47 h.
+- **For the 6 Dec weekly check:** with posts Mon/Wed/Fri the guard capture never lands at ~24 h for Wed/Fri posts (next capture is 48–72 h later); the checkpoint grid should switch to "first capture after ≥ 44 h" or add one cheap capture — Make-credit trade-off for Claudio.
