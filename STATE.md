@@ -32,7 +32,7 @@ Totals 48,973 views (IG 24,505 + YT 24,468) · IG followers 6 · YT subs 9 · 0 
 TIL-26 24 h → 4 Dec run (≈ 48 h, nearest) · TIL-25 72 h (4 Dec) · TIL-24 7 d (7 Dec, weekly) · TIL-23 7 d (6 Dec, weekly) · TIL-20/21/22 7 d already past → fill from the nearest capture.
 
 ## Pending Claudio decisions (2 Dec)
-- Move the build task to 16:07 + make it read STATE.md (edit refused by the permission guard — Claudio to approve).
+- ✅ Applied 4 Dec (Claudio "1 approve"): build task now Mon/Wed/Fri 16:07, runs from STATE.md (rules A–E in the task prompt).
 - Higgsfield A/B test of an AI-generated hook shot (needs an API key at open.higgsfield.ai if automated).
 
 ## Build tips (full notes: README.md, last 20 lines)
