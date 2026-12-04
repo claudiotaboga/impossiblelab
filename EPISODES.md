@@ -29,13 +29,13 @@
 | 24 | TIL-24 | 30 Nov 2026 16:00:37 (on time; webhook 16:00:07; from READY) | Lightning hits your car — it's not the tyres | The tyres won't save you. | 15.0 s | 52af9d7a22be4df488598853e94717ab · FB 5dfba8ccd2ff47508618ff10a11f5261 | [DgXkcXUhIf6](https://www.instagram.com/reel/DgXkcXUhIf6/) | [sE305v6GP-o](https://youtube.com/shorts/sE305v6GP-o) |
 | 25 | TIL-25 | 1 Dec 2026 16:06:47 (16:00 slot, ~6 min late — fallback by the 13:12 build run: the guard task did not fire (its schedule was changed on 1 Dec 15:56 EET to Mon/Wed/Fri); webhook 16:05:52; from READY) | A mantis shrimp punch vs your aquarium glass | This shrimp can crack your glass. | 15.0 s | 8474f074b1c14c0480b558a1f8cb6bca · FB d7977836e5324e0f926074a68c38a4e5 | [DgaJ4zku1e6](https://www.instagram.com/reel/DgaJ4zku1e6/) | [pZabcxTicqw](https://youtube.com/shorts/pZabcxTicqw) |
 | 26 | TIL-26 | 2 Dec 2026 16:00:40 (on time; webhook 16:00:06; from READY) | Could you catch your phone before it hits the floor? | Half a second to save it. | 15.0 s | 672357de90724c9d9aeb95fd4ef977a3 · FB 9f6faa293bf24adc92898532ce430504 | [DgcuBw_xicS](https://www.instagram.com/reel/DgcuBw_xicS/) | [LRY3lwXAj2I](https://youtube.com/shorts/LRY3lwXAj2I) |
+| 27 | TIL-27 | 4 Dec 2026 16:00:48 (on time; webhook 16:00:08; from READY) | A warship made of ice — Project Habakkuk | Your freezer could build a warship. | 15.0 s | 80af8a53bffc43fa89d1eb7aac206eeb · FB 9f3d33da408a4150aa6aca3f23e3548b | [Dgh3nr3zas_](https://www.instagram.com/reel/Dgh3nr3zas_/) | [wQcXTa8wyt0](https://youtube.com/shorts/wQcXTa8wyt0) |
 
 ## READY TO PUBLISH
 Buffer: the daily run publishes the first entry here at 16:00 EET (its `meta.json` is final and its video is already hosted), moves it to the register, then builds the next episode into this section.
 
 | Episode ID | Folder | Premise | Hook line | Length | SHA-256 | Built |
 |---|---|---|---|---|---|---|
-| TIL-27 | episodes/27-ship-made-of-ice | A warship made of ice — Project Habakkuk (V7, **CORE**, lane D, **E22 r2**: your hand drops a freezer ice cube beside a floating ice warship at 0.10 s → splash, cube floats ~92 % under; deck close-up; ICE vs ICE + SAWDUST blocks, hammer shatters ice 6.48 s / only dents pykrete 7.38 s; 600 m line + steel carrier; steel pipes + fridges cover the ice hull; ⚠️ disclaimer; tag #27; end card binds **TIL-28 = X2-a "Could you outrun an avalanche?"**) | Your freezer could build a warship. | 15.0 s | c264d227fe7c9e9f6ef27669873a3b41887600226040b2c3876e3d0c23ac8a57 | 2 Dec 2026 |
 
 ## Topic queue
 Take the first item that is not in the register. Every premise must be buildable from Blender primitives, safe to show, and its science checkable. Verify every number before use; the notes are starting points, not facts.
