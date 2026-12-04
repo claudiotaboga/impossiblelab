@@ -36,7 +36,7 @@ Buffer: the daily run publishes the first entry here at 16:00 EET (its `meta.jso
 
 | Episode ID | Folder | Premise | Hook line | Length | SHA-256 | Built |
 |---|---|---|---|---|---|---|
-| TIL-28 | episodes/28-outrun-an-avalanche | Could you outrun an avalanche? (EXPLORE X2-a) | Never run downhill from this. | 15.0 s | 434ae760bb0531533ed3bb87a89a814dd1bbc485efbe30e58bf44c5800f83eba | 4 Dec 2026 17:45 EET |
+| TIL-28 | episodes/28-outrun-an-avalanche | Could you outrun an avalanche? (EXPLORE X2-a) | Never run downhill from this. | 15.0 s | 434ae760bb0531533ed3bb87a89a814dd1bbc485efbe30e58bf44c5800f83eba | 4 Dec 2026 17:25 EET |
 
 ## Topic queue
 Take the first item that is not in the register. Every premise must be buildable from Blender primitives, safe to show, and its science checkable. Verify every number before use; the notes are starting points, not facts.

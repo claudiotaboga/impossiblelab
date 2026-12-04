@@ -1,5 +1,5 @@
 # STATE — read this first (compact; the build run rewrites it at the end of every run, ≤ 6 KB)
-Updated: 4 Dec 2026 17:55 EET (production run). Full history stays in CAMPAIGN_LOG.md / STRATEGY.md / EPISODES.md (append-only; do not read them in full).
+Updated: 4 Dec 2026 17:35 EET (production run). Full history stays in CAMPAIGN_LOG.md / STRATEGY.md / EPISODES.md (append-only; do not read them in full).
 
 ## Cadence and publishing
 - Posts Mon/Wed/Fri 16:00 EET via the guard task (15:54). Build task Mon/Wed/Fri **16:07**: checks the slot first (fallback publish if empty), reads the guard's post-publish stats capture (store 250779), then builds one reel into READY.
