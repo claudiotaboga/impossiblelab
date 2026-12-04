@@ -10,21 +10,21 @@ def font(w, s): return ImageFont.truetype(F + f"Inter-{w}.otf", s)
 AMBER = (255, 176, 46); WHITE = (255, 255, 255); INK = (18, 12, 6)
 
 # ---- per-episode content: the only block to change for a new episode ----
-EP_NUM = 27   # CORE V7 (lane D), E22 r2
-TITLE = ["A WARSHIP", "MADE OF ICE"]
+EP_NUM = None   # EXPLORE X2-a (lane E): tag without #NN (Playbook v3 rule 1)
+TITLE = ["COULD YOU OUTRUN", "AN AVALANCHE?"]
 FACTS = [  # (start, end, text) — times match the narration lines
-    (2.05, 3.30, "WWII BRITAIN · PROJECT HABAKKUK"),
-    (3.50, 5.95, "ICE + 14 % SAWDUST ≈ 4× TOUGHER"),
-    (8.30, 10.05, "PLANNED: 600 M · 2.2 MILLION TONNES"),
+    (1.85, 4.00, "DRY SLAB: ≈ 100–130 KM/H WITHIN ~5 S"),
+    (4.25, 7.20, "FASTEST HUMAN EVER: 44.7 KM/H"),
+    (11.65, 13.55, "9 IN 10: VICTIM'S OWN GROUP TRIGGERS IT"),
 ]
-CARD_SUB = "Pykrete & Project Habakkuk · Perutz, J. Glaciology 1948"
-CARD = [("Pykrete mix", "14 % wood pulp", "86 % water, frozen solid"),
-        ("Tensile strength", "4.8 vs 1.1 MPa", "pykrete vs plain ice (≈ 4.4×)"),
-        ("Planned ship", "600 m · 2.2 Mt", "kept at −15 °C · never built"),
+CARD_SUB = "Utah Avalanche Center · Avalanche.org · 100 m WR splits"
+CARD = [("Dry slab avalanche", "60–80 mph", "≈ 97–129 km/h, reached ~5 s after release"),
+        ("Fastest human", "44.7 km/h", "12.42 m/s · 60–80 m split, 9.58 s 100 m WR"),
+        ("Who triggers it", "≈ 90 %", "the victim or someone in their party"),
        ]
-DISCLAIMER = "Don't try this: hammered ice throws sharp shards."
+DISCLAIMER = "Don't try this: avalanche terrain needs training + gear."
 DISC_COLOR = (255, 120, 90)   # red "Don't try this." (E24 green only for harmless self-tests)
-NEXT = "TOMORROW: OUTRUN AN AVALANCHE?"   # binds TIL-28 = X2-a
+NEXT = "TOMORROW: YOUR HEART VS A HUMMINGBIRD"   # binds TIL-29 = V6
 NEXT_START = 13.85
 
 # ---- follow invite (Claudio, 20 Nov 2026: "invite the viewer to subscribe to the channel") — house rule, every reel ----

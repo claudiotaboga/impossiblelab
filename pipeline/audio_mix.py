@@ -151,20 +151,24 @@ def tinkles(t0, dur, k=10):  # falling shards
 def pop(g=1.0, f=None):  # popcorn pop: short bright snap + small body
     n = int(0.09 * SR); tt = np.arange(n) / SR; f = f or rng.uniform(500, 1100)
     return (hp(rng.standard_normal(n), 1800) * np.exp(-tt * 90) * 0.9 + np.sin(2 * np.pi * f * tt) * np.exp(-tt * 60) * 0.6) * g
-# ---- episode 27 SFX: a warship made of ice ----
-B27 = B
-for sp in B27["splash"]:
-    put(sfx, plink(900, 0.4), sp, 0.45); put(sfx, gloop(0.5), sp, 0.35)
-put(sfx, rain(1.0), B27["sawdust"], 0.10)                              # sawdust pouring
-put(sfx, whoosh(0.18, 800, 2400), B27["shatter"] - 0.14, 0.18)
-put(sfx, crack(0.35), B27["shatter"], 0.9); tinkles(B27["shatter"], 0.9, 14)
-put(sfx, whoosh(0.18, 800, 2400), B27["dent"] - 0.14, 0.18)
-put(sfx, thud(0.35, 120), B27["dent"], 0.8); put(sfx, clack(0.25) if "clack" in globals() else thud(0.2, 300), B27["dent"], 0.25)
-put(sfx, clang(0.6), B27["steel"] + 0.1, 0.18)                          # steel carrier appears
-put(sfx, shimmer(1.2), B27["frost"], 0.25)                              # cold puffs
-for k in range(10):                                                     # pipes clamp on
-    put(sfx, clink(rng.uniform(1800, 2600), 0.15) * 0.6 + thud(0.15, 200)[:int(0.15 * SR)] * 0.4, B27["pipes"] + 0.12 * k + 0.05, 0.22)
-for t_cut in B27["cuts"]:
+# ---- episode 28 SFX: could you outrun an avalanche? ----
+B28 = B
+def whumpf(dur=0.6):  # snowpack collapsing: low thump + soft noise
+    n = int(dur * SR); tt = np.arange(n) / SR
+    return thud(dur, 45) * 1.2 + lp(rng.standard_normal(n), 400) * np.exp(-tt * 7) * 0.8
+c = B28["cuts"]
+put(sfx, crack(0.35), B28["release_a"], 0.7); put(sfx, whumpf(0.6), B28["release_a"] + 0.02, 0.6)
+put(sfx, rumble(c[0] - B28["release_a"] + 0.2), B28["release_a"] + 0.1, 0.35)       # slide builds (A)
+put(sfx, whumpf(0.6), B28["release_b"], 0.45)
+put(sfx, rumble(B28["speed_end"] - B28["release_b"] + 0.3), B28["release_b"], 0.40)  # replay roar (B)
+counter(B28["release_b"] + 0.1, B28["speed_end"], 14, 900, 1900, 0.10)             # speedometer ticks
+put(sfx, rumble(c[2] - c[1]), c[1], 0.55); put(sfx, wind(c[2] - c[1], 0.9), c[1], 0.30)  # chase (C)
+put(sfx, beep(1500, 0.08), B28["bar_h"], 0.18); put(sfx, beep(2100, 0.08), B28["bar_a"], 0.20)
+put(sfx, rumble(c[3] - c[2]), c[2], 0.35); put(sfx, whoosh(0.5, 400, 2500), B28["sideways"], 0.15)
+put(sfx, whoosh(0.9, 2500, 300, False), B28["pass_d"] - 0.3, 0.25)                 # slide passes beside him
+put(sfx, wind(c[4] - c[3], 0.4), c[3], 0.25)                                       # quiet crown (E)
+put(sfx, crack(0.35), B28["crack_e"], 0.85); put(sfx, whumpf(0.7), B28["crack_e"] + 0.03, 0.7)
+for t_cut in c:
     put(sfx, whoosh(0.35, 1800, 500, False), t_cut - 0.15, 0.08)
 put(sfx, thud(0.4, 60), CARD_START, 0.6); put(sfx, whoosh(0.3, 800, 3000), CARD_START - 0.25, 0.2)
 amb = lp(rng.standard_normal(N), 300) * 0.010

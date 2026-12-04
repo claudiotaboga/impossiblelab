@@ -1,0 +1,44 @@
+{
+ "episode_id": "TIL-28",
+ "status": "ready",
+ "qa_passed": true,
+ "width": 1080,
+ "height": 1920,
+ "duration_seconds": 15.0,
+ "title": "Could you outrun an avalanche? (Don't run downhill)",
+ "video_url": "https://raw.githubusercontent.com/claudiotaboga/impossiblelab/main/episodes/28-outrun-an-avalanche/video.mp4",
+ "caption": "An avalanche can hit highway speed in about five seconds. 🏔️💨\n\nDry slab avalanches typically travel 60–80 mph (about 100–130 km/h) and reach that speed within roughly five seconds of breaking loose. The fastest human ever clocked about 44.7 km/h — for a few metres, on a flat track. So running straight downhill loses: avalanche educators advise angling off to the side, out of the moving slab's path. The scary part: in about 90 % of avalanche accidents, the slide is triggered by the victim or someone in their own group.\n\nSend this to the friend who always wants to ski off-piste.\n\nA new impossible experiment every day — tomorrow: your heart vs a hummingbird's. 🔔 Follow @the.impossible.lab (or subscribe on YouTube) so you don't miss it.\n\n⚠️ Don't try this. Avalanche terrain needs training, a forecast check and rescue gear — the real fix is never getting caught.\n\n#avalanche #skiing #snow #science #physics #outdoors #sciencefacts #theimpossiblelab",
+ "sources": [
+  "https://utahavalanchecenter.org/education/faq",
+  "https://avalanche.org/avalanche-encyclopedia/avalanche/trigger/artificial-trigger/human-trigger/",
+  "https://www.topendsports.com/resources/records/speed.htm",
+  "https://www.britannica.com/story/how-fast-is-the-worlds-fastest-human"
+ ],
+ "qa": {
+  "duration_s": 15.0,
+  "resolution": "1080x1920",
+  "video": "H.264 High yuv420p, 24 fps, faststart",
+  "audio": "AAC LC 128k 48 kHz stereo",
+  "max_1s_video_mbps": 2.13,
+  "loudness_lufs": -14.5,
+  "true_peak_dbfs": -2.0,
+  "frames_inspected": [
+   "0.0 (hiker below slab, red crack, title)",
+   "0.5 (slab starts sliding)",
+   "3.0 (wide replay + 53 KM/H HUD + chip 1)",
+   "4.2 (chase start, empty bar plate)",
+   "5.4 (45 KM/H bar + chip 2 + FOLLOW pill)",
+   "7.9-8.7 (avalanche bar, MORE THAN 2x, FOLLOW pill; powder >= ~9 m behind runner, no contact)",
+   "8.8-10.4 (GO SIDEWAYS, hiker escapes to the side, slide passes)",
+   "10.9 (group crossing slab)",
+   "12.1 (red crack under group + chip 3)",
+   "14.2 (card + red disclaimer + TOMORROW + FOLLOW)",
+   "14.96 (end card)"
+  ],
+  "disclaimer_caption": true,
+  "disclaimer_card": true,
+  "follow_invite": "pill 5.0-8.2 s + end card + caption",
+  "sha256": "434ae760bb0531533ed3bb87a89a814dd1bbc485efbe30e58bf44c5800f83eba",
+  "checked": "2026-12-04 EET"
+ }
+}

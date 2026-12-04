@@ -4,13 +4,13 @@ from kokoro_onnx import Kokoro
 from config import VOICE, VOICE_SPEED
 
 LINES = [
-    "Your freezer could build a warship.",
-    "Britain really planned one.",
-    "Add sawdust, and ice gets four times tougher.",
-    "Plain ice shatters. This just dents.",
-    "The plan: six hundred metres long.",
-    "The catch?",
-    "Keeping it frozen needed more steel than a steel ship.",
+    "Never run downhill from this.",
+    "In five seconds, it hits highway speed.",
+    "The fastest human: about forty-five kilometres an hour.",
+    "This is over twice that.",
+    "So go sideways, off its path.",
+    "The scary part?",
+    "Victims' own group triggers nine in ten.",
 ]
 
 k = Kokoro("models/kokoro-v1.0.onnx", "models/voices-v1.0.bin")

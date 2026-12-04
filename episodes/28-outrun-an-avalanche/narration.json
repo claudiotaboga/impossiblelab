@@ -1,0 +1,55 @@
+{
+ "voice": "af_heart",
+ "speed": 1.1,
+ "lines": [
+  {
+   "i": 1,
+   "text": "Never run downhill from this.",
+   "dur": 1.417,
+   "start": 0.2,
+   "end": 1.617
+  },
+  {
+   "i": 2,
+   "text": "In five seconds, it hits highway speed.",
+   "dur": 2.186,
+   "start": 1.817,
+   "end": 4.003
+  },
+  {
+   "i": 3,
+   "text": "The fastest human: about forty-five kilometres an hour.",
+   "dur": 3.035,
+   "start": 4.203,
+   "end": 7.238
+  },
+  {
+   "i": 4,
+   "text": "This is over twice that.",
+   "dur": 1.189,
+   "start": 7.438,
+   "end": 8.627
+  },
+  {
+   "i": 5,
+   "text": "So go sideways, off its path.",
+   "dur": 1.528,
+   "start": 8.827,
+   "end": 10.355
+  },
+  {
+   "i": 6,
+   "text": "The scary part?",
+   "dur": 0.852,
+   "start": 10.555,
+   "end": 11.407
+  },
+  {
+   "i": 7,
+   "text": "Victims' own group triggers nine in ten.",
+   "dur": 1.964,
+   "start": 11.607,
+   "end": 13.571
+  }
+ ]
+}
