@@ -1,41 +1,41 @@
 # STATE — read this first (compact; the build run rewrites it at the end of every run, ≤ 6 KB)
-Updated: 4 Dec 2026 17:35 EET (production run). Full history stays in CAMPAIGN_LOG.md / STRATEGY.md / EPISODES.md (append-only; do not read them in full).
+Updated: 5 Dec 2026 19:55 EET (manual production run). Full history stays in CAMPAIGN_LOG.md / STRATEGY.md / EPISODES.md (append-only; do not read them in full).
 
 ## Cadence and publishing
-- **DAILY again from Sun 6 Dec** (TIL-28 went out early as an extra post on Sat 5 Dec 18:23 at Claudio's request; READY must hold TIL-29 for 6 Dec 16:00) (Claudio, 5 Dec: "run everyday"; supersedes the 2 Dec Mon/Wed/Fri rhythm). Posts every day 16:00 EET via the guard task (15:54, cron daily). Build task every day **16:07**: checks the slot first (fallback publish if empty), reads the guard's post-publish stats capture (store 250779), then builds one reel into READY.
-- READY now: **TIL-28** "Could you outrun an avalanche?" (episodes/28-outrun-an-avalanche, SHA 434ae760…) → next guard slot **Mon 7 Dec 16:00**.
-- Next build: **TIL-29 = CORE V6 "Your heart at a hummingbird's pace"** (binding: TIL-28 end card "TOMORROW: YOUR HEART VS A HUMMINGBIRD"; lane A; **E22 r3**: your hand on your chest in the first 0.5 s beside a racing hummingbird heart). Then TIL-30 = CORE V5 sound at walking speed (E, E22 hand constant) — unless the 6 Dec weekly check changes it. From TIL-31 EXPLORE rotation X1 → X3 → X2, **X1 next = X1-d microwave myth** (kitchen, winner family).
-- Store 250779 was pruned 4 Dec (46 stale snapshots deleted, newest per media kept; 54 records left). Prune again when the listing returns ≥ 90.
+- **DAILY from Sun 6 Dec** (Claudio, 5 Dec: "run everyday"). Guard task posts 16:00 EET (fires 15:54, daily) and captures stats; build task 16:07 daily: checks the slot (fallback publish only if empty after 16:05), reads the guard capture (store 250779), builds one reel into READY.
+- TIL-28 went out as an extra Saturday post 5 Dec 18:23:54 (exec 46a2792a…, IG Dgks3QlhCk2, YT 05a7tVp57yU, FB 418a458a…).
+- READY now: **TIL-29** "Your heart vs a hummingbird's" (episodes/29-heart-vs-hummingbird, SHA cba66654…) → guard slot **Sun 6 Dec 16:00**.
+- Next build (6 Dec): **TIL-30 = CORE V5 "If sound travelled at walking speed"** (binding: TIL-29 end card "TOMORROW: SOUND AT WALKING SPEED"; lane E; E22 hand kept as constant; everyday kitchen scene). Then **TIL-31 = EXPLORE X1-d microwave myth in the E27 frame** (same bowl, one change). TIL-33 = X4-b, TIL-35 = X4-c. Weekly check Sun 6 Dec 11:07 may override.
+- Store 250779 pruned 5 Dec (35 stale snapshots deleted; newest per media kept). Prune again when the listing returns ≥ 90.
 
 ## Standing rules (Claudio) — unchanged
-15 s / Kokoro af_heart 1.10 (pipeline/config.py) · verified science, sources in meta.json · "⚠️ Don't try this." on caption + card (E24 "✅ Safe to try" only for harmless self-tests) · FOLLOW pill 5.0–8.2 s + end-card follow + caption follow line · caption v2 (share line + series line, no bait, ≤ 8 hashtags) · safe content (mannequins, no burial/graphic harm) · no planets/space (25 Nov) · lane rotation A/B/C/D/E never twice in a row · Playbook v3: 3 of 7 EXPLORE, send test in every brief, breakout protocol · never resend locked/registered episodes, never clear locks, webhook URL never in the repo · "TOMORROW" on the end card = the next post.
+15 s / Kokoro af_heart 1.10 (pipeline/config.py) · verified science, sources in meta.json · "⚠️ Don't try this." on caption + card (E24 "✅ Safe to try" only for harmless self-tests) · FOLLOW pill 5.0–8.2 s + end-card follow + caption follow line · caption v2 (share line + series line, no bait, ≤ 8 hashtags) · safe content (mannequins, no graphic harm) · no planets/space (25 Nov) · lane rotation A/B/C/D/E never twice in a row · Playbook v3: 3 of 7 EXPLORE, send test in every brief, breakout protocol · never resend locked/registered episodes, never clear locks, webhook URL never in the repo · "TOMORROW" on the end card = the next post (daily = literal).
 
 ## Active experiments
-- NEXT BUILD INSTRUCTION in force: STRATEGY.md "from 5 Dec 2026 weekly check" (TIL-29..31): keep current, finish E22; TIL-29 hook/frame about YOU + your hand; TIL-30 = V5; TIL-31 = X1-d. E22 r1 fail (128), r2 pass (1,198 at 23.8 h); verdict 13 Dec. E25 (built-in recipient) queued, not before 13 Dec.
-- E22 POV hand (CORE TIL-25/27/29, TIL-30 constant): r1 TIL-25 = 128 IG reach at 24 h (FAIL vs 1,000) despite best hook hold 72.6 %; r2 TIL-27 live 4 Dec; verdict 13 Dec.
-- E19 portfolio: EXPLORE TIL-24 upper tier (1,048), TIL-26 low (188 at 47 h), TIL-28 in READY.
-- E24 self-test r1 = TIL-26: low tier at 47 h, 0 shares, watch 49 % (n = 1).
+- NEXT BUILD INSTRUCTION in force: STRATEGY.md "from 5 Dec 2026 weekly check" + "5 Dec Claudio-approved addendum" (E27 on TIL-31/33/35). TIL-30 unchanged (V5, hand constant).
+- E22 POV hand (CORE): r1 TIL-25 = 128 reach (FAIL), r2 TIL-27 = 1,198 at 26 h (PASS), r3 TIL-29 posts 6 Dec (read 7 Dec capture ≈ 24 h). Verdict 13 Dec: pass = ≥ 2 of 3 ≥ 1,000 IG reach. Topic confound pre-registered (V6 is animal-adjacent).
+- E27 "same ___, one change" (EXPLORE TIL-31/33/35): primary IG shares per 1,000 reach (baseline 0); review ≈ 19 Dec.
+- E19 portfolio: CORE median reach 1,169 vs EXPLORE 619. E24 r1 TIL-26 low (189 at 74 h, 0 shares). E25 waits for 13 Dec.
 
-## Winner family (topic gate from 2 Dec, Claudio "more successful")
-Top IG reels: olive-oil pool 3,285 · mercury pool 1,779 · coffee/Earth stops 1,731 · toast 1,663 · egg on Everest 1,661 · push a ship 1,658. Low tier (≤ 600 accounts): space premises, bacteria (TIL-22), mantis (TIL-25), phone self-test (TIL-26). Rule: within the assigned slot pick the item that best matches **YOU/your body + a kitchen or everyday object/liquid + an outcome that sounds wrong**; deprioritise animal/biology close-ups and history unless the weekly check says otherwise.
+## Winner family (topic gate from 2 Dec)
+Top IG reels: olive-oil pool 3,285 · mercury pool 1,779 · ice warship 1,736 · coffee 1,731 · toast 1,663 · egg 1,661 · push a ship 1,659. Low tier (≤ 600 reach): space premises, bacteria, mantis, phone self-test. Rule: within the assigned slot pick YOU/your body + a kitchen or everyday object/liquid + an outcome that sounds wrong; deprioritise animal/biology close-ups and history.
 
-## Latest numbers (guard capture 4 Dec 15:01–15:02 CET = 16:01–16:02 EET)
-Totals 50,789 views (IG 24,748 + YT 26,041) · IG followers 6 · YT subs 9 · 0 shares ever · 0 breakouts. Medians TIL-01..24: IG views 884, reach 670, YT 1,065, hook hold 62.5 %.
+## Latest numbers (guard capture 5 Dec 17:26 CET = 18:26 EET)
+Totals 52,708 views (IG 26,487 + YT 26,221) · IG followers 6 · YT subs 10 · 0 shares ever · 0 breakouts (max ÷ median 4.1×). Medians TIL-01..27: IG views 800, reach 590, hook hold 62.4 %, watch 9.0 s, YT 1,091.
 | Reel | Age | IG views / reach | Hook hold | YT |
 |---|---|---|---|---|
-| TIL-23 push a ship | 5.0 d | 1,658 / 1,168 | 66.8 % | 1,190 |
-| TIL-24 lightning (EXPLORE) | 4.0 d | 1,410 / 1,048 | 62.5 % | 332 |
-| TIL-25 mantis (E22 r1) | 71.9 h | 165 / 128 | 72.6 % | 1,396 |
-| TIL-26 phone (EXPLORE, E24) | 47.0 h | 243 / 188 | 59.0 % | 1,211 |
-| TIL-27 ice warship (E22 r2) | 1 h | 0 / 0 | – | 0 |
-Findings 4 Dec: IG tier fixed within ~20–30 h and bimodal (upper ≈ 1.0–1.2 k vs low ≤ 190), unrelated to hook hold; YT steady ≈ 1.0–1.4 k and IG-independent; conversion still 0.
+| TIL-24 lightning (EXPLORE) | 5.1 d | 1,410 / 1,048 | 62.5 % | 332 |
+| TIL-25 mantis (E22 r1) | 98 h | 165 / 128 | 72.6 % | 1,408 |
+| TIL-26 phone (EXPLORE, E24) | 74 h | 245 / 189 | 59.3 % | 1,211 |
+| TIL-27 ice warship (E22 r2) | 26 h | 1,736 / 1,198 | 61.7 % | 157 |
+| TIL-28 avalanche (EXPLORE) | 0 h | 0 / 0 | – | 0 |
+Findings 5 Dec: E22 r2 pass; IG tier fixed in day 1 and bimodal (≈ 1.0–1.2 k vs ≤ 190 reach); conversion still 0.
 
-## Checkpoints due next (7 Dec run reads the 7 Dec 16:00 capture)
-TIL-27 24 h → nearest = 7 Dec (≈ 72 h; fill both 24 h "nearest" and 72 h) · TIL-26 72 h → 7 Dec (≈ 120 h, nearest) · TIL-23 7 d (6 Dec) → 7 Dec capture (≈ 8 d) · TIL-24 7 d (7 Dec) · TIL-25 7 d (8 Dec) → 7 Dec (≈ 6 d, nearest) · TIL-28 24 h → 9 Dec capture (≈ 48 h). TIL-20/21/22 7 d filled 4 Dec.
+## Checkpoints due next
+6 Dec capture: TIL-28 24 h (≈ 21.6 h, post was 18:23) · TIL-23 7 d (≈ 7.0 d). 7 Dec: TIL-29 24 h · TIL-24 7 d. 8 Dec: TIL-28 72 h (≈ 69.6 h) · TIL-25 7 d. 9 Dec: TIL-26 7 d · TIL-29 72 h. 11 Dec: TIL-27 7 d. TIL-26/27 24 h + 72 h already filled.
 
 ## Pending Claudio decisions
 - Higgsfield A/B test of an AI-generated hook shot (needs an API key at open.higgsfield.ai if automated).
-- (Resolved by daily posting from 6 Dec: the guard capture lands at ~24 h again.) Was: with Mon/Wed/Fri posts the guard capture never lands at ~24 h for Wed/Fri reels — switch the 24 h checkpoint to "first capture ≥ 44 h" or add one cheap capture (Make-credit trade-off).
 
 ## Build tips (full notes: README.md, last 20 lines)
-Install bpy wheel via proxy (~1 min, background at run start). Render ≈ 7 frames/min with 2 processes (≈ 55 min for 360; big powder spheres ≈ 20 s/frame). Max 2 rounds of test stills; targeted partial re-renders (`scene.py a b --force` + `overlay.py a b`) for fixes. Chase cams: keep the camera low (≈ 1.7 m above the slope) so the pursuer shows between the HUD and the subject; keep big soft spheres ≥ 1 radius away from the camera and subject.
+Install bpy wheel via proxy (~1 min, background at run start). Render ≈ 5–7 frames/min with 2 processes (transparent bodies + many small objects ≈ 75 min for 360) — start the full render as early as possible. Max 2 rounds of test stills; targeted partial re-renders (`scene.py a b --force` + `overlay.py a b`) for fixes. Keep camera-facing labels between 27 % and 65 % of frame height (chips at 470 px, captions from ~1250 px).
