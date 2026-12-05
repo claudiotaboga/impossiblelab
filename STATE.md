@@ -2,7 +2,7 @@
 Updated: 4 Dec 2026 17:35 EET (production run). Full history stays in CAMPAIGN_LOG.md / STRATEGY.md / EPISODES.md (append-only; do not read them in full).
 
 ## Cadence and publishing
-- Posts Mon/Wed/Fri 16:00 EET via the guard task (15:54). Build task Mon/Wed/Fri **16:07**: checks the slot first (fallback publish if empty), reads the guard's post-publish stats capture (store 250779), then builds one reel into READY.
+- **DAILY again from Sun 6 Dec** (Claudio, 5 Dec: "run everyday"; supersedes the 2 Dec Mon/Wed/Fri rhythm). Posts every day 16:00 EET via the guard task (15:54, cron daily). Build task every day **16:07**: checks the slot first (fallback publish if empty), reads the guard's post-publish stats capture (store 250779), then builds one reel into READY.
 - READY now: **TIL-28** "Could you outrun an avalanche?" (episodes/28-outrun-an-avalanche, SHA 434ae760…) → next guard slot **Mon 7 Dec 16:00**.
 - Next build: **TIL-29 = CORE V6 "Your heart at a hummingbird's pace"** (binding: TIL-28 end card "TOMORROW: YOUR HEART VS A HUMMINGBIRD"; lane A; **E22 r3**: your hand on your chest in the first 0.5 s beside a racing hummingbird heart). Then TIL-30 = CORE V5 sound at walking speed (E, E22 hand constant) — unless the 6 Dec weekly check changes it. From TIL-31 EXPLORE rotation X1 → X3 → X2, **X1 next = X1-d microwave myth** (kitchen, winner family).
 - Store 250779 was pruned 4 Dec (46 stale snapshots deleted, newest per media kept; 54 records left). Prune again when the listing returns ≥ 90.
@@ -35,7 +35,7 @@ TIL-27 24 h → nearest = 7 Dec (≈ 72 h; fill both 24 h "nearest" and 72 h) ·
 
 ## Pending Claudio decisions
 - Higgsfield A/B test of an AI-generated hook shot (needs an API key at open.higgsfield.ai if automated).
-- Proposed for the 6 Dec weekly check: with Mon/Wed/Fri posts the guard capture never lands at ~24 h for Wed/Fri reels — switch the 24 h checkpoint to "first capture ≥ 44 h" or add one cheap capture (Make-credit trade-off).
+- (Resolved by daily posting from 6 Dec: the guard capture lands at ~24 h again.) Was: with Mon/Wed/Fri posts the guard capture never lands at ~24 h for Wed/Fri reels — switch the 24 h checkpoint to "first capture ≥ 44 h" or add one cheap capture (Make-credit trade-off).
 
 ## Build tips (full notes: README.md, last 20 lines)
 Install bpy wheel via proxy (~1 min, background at run start). Render ≈ 7 frames/min with 2 processes (≈ 55 min for 360; big powder spheres ≈ 20 s/frame). Max 2 rounds of test stills; targeted partial re-renders (`scene.py a b --force` + `overlay.py a b`) for fixes. Chase cams: keep the camera low (≈ 1.7 m above the slope) so the pursuer shows between the HUD and the subject; keep big soft spheres ≥ 1 radius away from the camera and subject.
