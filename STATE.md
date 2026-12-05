@@ -2,7 +2,7 @@
 Updated: 4 Dec 2026 17:35 EET (production run). Full history stays in CAMPAIGN_LOG.md / STRATEGY.md / EPISODES.md (append-only; do not read them in full).
 
 ## Cadence and publishing
-- **DAILY again from Sun 6 Dec** (Claudio, 5 Dec: "run everyday"; supersedes the 2 Dec Mon/Wed/Fri rhythm). Posts every day 16:00 EET via the guard task (15:54, cron daily). Build task every day **16:07**: checks the slot first (fallback publish if empty), reads the guard's post-publish stats capture (store 250779), then builds one reel into READY.
+- **DAILY again from Sun 6 Dec** (TIL-28 went out early as an extra post on Sat 5 Dec 18:23 at Claudio's request; READY must hold TIL-29 for 6 Dec 16:00) (Claudio, 5 Dec: "run everyday"; supersedes the 2 Dec Mon/Wed/Fri rhythm). Posts every day 16:00 EET via the guard task (15:54, cron daily). Build task every day **16:07**: checks the slot first (fallback publish if empty), reads the guard's post-publish stats capture (store 250779), then builds one reel into READY.
 - READY now: **TIL-28** "Could you outrun an avalanche?" (episodes/28-outrun-an-avalanche, SHA 434ae760…) → next guard slot **Mon 7 Dec 16:00**.
 - Next build: **TIL-29 = CORE V6 "Your heart at a hummingbird's pace"** (binding: TIL-28 end card "TOMORROW: YOUR HEART VS A HUMMINGBIRD"; lane A; **E22 r3**: your hand on your chest in the first 0.5 s beside a racing hummingbird heart). Then TIL-30 = CORE V5 sound at walking speed (E, E22 hand constant) — unless the 6 Dec weekly check changes it. From TIL-31 EXPLORE rotation X1 → X3 → X2, **X1 next = X1-d microwave myth** (kitchen, winner family).
 - Store 250779 was pruned 4 Dec (46 stale snapshots deleted, newest per media kept; 54 records left). Prune again when the listing returns ≥ 90.

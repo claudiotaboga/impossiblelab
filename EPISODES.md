@@ -30,13 +30,13 @@
 | 25 | TIL-25 | 1 Dec 2026 16:06:47 (16:00 slot, ~6 min late — fallback by the 13:12 build run: the guard task did not fire (its schedule was changed on 1 Dec 15:56 EET to Mon/Wed/Fri); webhook 16:05:52; from READY) | A mantis shrimp punch vs your aquarium glass | This shrimp can crack your glass. | 15.0 s | 8474f074b1c14c0480b558a1f8cb6bca · FB d7977836e5324e0f926074a68c38a4e5 | [DgaJ4zku1e6](https://www.instagram.com/reel/DgaJ4zku1e6/) | [pZabcxTicqw](https://youtube.com/shorts/pZabcxTicqw) |
 | 26 | TIL-26 | 2 Dec 2026 16:00:40 (on time; webhook 16:00:06; from READY) | Could you catch your phone before it hits the floor? | Half a second to save it. | 15.0 s | 672357de90724c9d9aeb95fd4ef977a3 · FB 9f6faa293bf24adc92898532ce430504 | [DgcuBw_xicS](https://www.instagram.com/reel/DgcuBw_xicS/) | [LRY3lwXAj2I](https://youtube.com/shorts/LRY3lwXAj2I) |
 | 27 | TIL-27 | 4 Dec 2026 16:00:48 (on time; webhook 16:00:08; from READY) | A warship made of ice — Project Habakkuk | Your freezer could build a warship. | 15.0 s | 80af8a53bffc43fa89d1eb7aac206eeb · FB 9f3d33da408a4150aa6aca3f23e3548b | [Dgh3nr3zas_](https://www.instagram.com/reel/Dgh3nr3zas_/) | [wQcXTa8wyt0](https://youtube.com/shorts/wQcXTa8wyt0) |
+| 28 | TIL-28 | 5 Dec 2026 18:23:54 (extra Saturday post on Claudio's "run todays episode now"; from READY) | Could you outrun an avalanche? (EXPLORE X2-a) | Never run downhill from this. | 15.0 s | 46a2792a23f945b4912d6f5d7d7d51d5 · FB 418a458a9baf485ea3b1be6cea3c8e77 | [Dgks3QlhCk2](https://www.instagram.com/reel/Dgks3QlhCk2/) | [05a7tVp57yU](https://youtube.com/shorts/05a7tVp57yU) |
 
 ## READY TO PUBLISH
 Buffer: the daily run publishes the first entry here at 16:00 EET (its `meta.json` is final and its video is already hosted), moves it to the register, then builds the next episode into this section.
 
 | Episode ID | Folder | Premise | Hook line | Length | SHA-256 | Built |
 |---|---|---|---|---|---|---|
-| TIL-28 | episodes/28-outrun-an-avalanche | Could you outrun an avalanche? (EXPLORE X2-a) | Never run downhill from this. | 15.0 s | 434ae760bb0531533ed3bb87a89a814dd1bbc485efbe30e58bf44c5800f83eba | 4 Dec 2026 17:25 EET |
 
 ## Topic queue
 Take the first item that is not in the register. Every premise must be buildable from Blender primitives, safe to show, and its science checkable. Verify every number before use; the notes are starting points, not facts.
