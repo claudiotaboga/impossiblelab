@@ -11,7 +11,7 @@ Updated: 4 Dec 2026 17:35 EET (production run). Full history stays in CAMPAIGN_L
 15 s / Kokoro af_heart 1.10 (pipeline/config.py) · verified science, sources in meta.json · "⚠️ Don't try this." on caption + card (E24 "✅ Safe to try" only for harmless self-tests) · FOLLOW pill 5.0–8.2 s + end-card follow + caption follow line · caption v2 (share line + series line, no bait, ≤ 8 hashtags) · safe content (mannequins, no burial/graphic harm) · no planets/space (25 Nov) · lane rotation A/B/C/D/E never twice in a row · Playbook v3: 3 of 7 EXPLORE, send test in every brief, breakout protocol · never resend locked/registered episodes, never clear locks, webhook URL never in the repo · "TOMORROW" on the end card = the next post.
 
 ## Active experiments
-- NEXT BUILD INSTRUCTION in force: STRATEGY.md "from 29 Nov 2026" + Claudio "1 ok 2 ok" (to 5 Dec). **Weekly check Sun 6 Dec 11:07 writes the next one** — the 7 Dec build must grep for it.
+- NEXT BUILD INSTRUCTION in force: STRATEGY.md "from 5 Dec 2026 weekly check" (TIL-29..31): keep current, finish E22; TIL-29 hook/frame about YOU + your hand; TIL-30 = V5; TIL-31 = X1-d. E22 r1 fail (128), r2 pass (1,198 at 23.8 h); verdict 13 Dec. E25 (built-in recipient) queued, not before 13 Dec.
 - E22 POV hand (CORE TIL-25/27/29, TIL-30 constant): r1 TIL-25 = 128 IG reach at 24 h (FAIL vs 1,000) despite best hook hold 72.6 %; r2 TIL-27 live 4 Dec; verdict 13 Dec.
 - E19 portfolio: EXPLORE TIL-24 upper tier (1,048), TIL-26 low (188 at 47 h), TIL-28 in READY.
 - E24 self-test r1 = TIL-26: low tier at 47 h, 0 shares, watch 49 % (n = 1).

@@ -840,3 +840,45 @@ Totals 50,789 views (IG 24,748 + YT 26,041) · IG followers 6 · YT subs 9 · 0 
 - **Adjustment applied:** none — NEXT BUILD INSTRUCTION (29 Nov + Claudio "1 ok 2 ok") followed: **TIL-28 = EXPLORE X2-a "Could you outrun an avalanche?"** (binding; tag without #NN; hook "Never run downhill from this." over a slab cracking above a hiker; HUD 0 → 100 km/h in 5 s; chase cam fastest human 45 km/h vs 100+ km/h; "go sideways" rule; twist ≈ 90 % triggered by the victim or their party; ⚠️ disclaimer). End card binds **TIL-29 = CORE V6 your heart vs a hummingbird (E22 r3)**.
 - **Experiment status:** E19 EXPLORE 3 built (24 upper, 26 low, 28 in READY); E22 r1 fail at 24 h, r2 live 4 Dec (24 h read at the 7 Dec capture ≈ 72 h — no capture on Sat/Sun), r3 next; E24 r1 low tier at 47 h.
 - **For the 6 Dec weekly check:** with posts Mon/Wed/Fri the guard capture never lands at ~24 h for Wed/Fri posts (next capture is 48–72 h later); the checkpoint grid should switch to "first capture after ≥ 44 h" or add one cheap capture — Make-credit trade-off for Claudio.
+
+### Weekly check 5 Dec 2026 (ran Saturday 15:51 EET, one day before the usual Sunday slot; covers 29 Nov 11:08 → 5 Dec 15:51)
+- Make 8451991 exec 942f209d… and 8451995 exec c09ca647… (status 1; capture 14:51 CET = 15:51 EET); competitor 8550000 exec 53411069… (status 1). Store 250779: 52 superseded rows and 8 comp-* rows deleted. IG scenario returns the newest 25 media (and ≤ 30 days): TIL-01 / TIL-02 IG rows are the 1 / 2 Dec captures.
+- **Growth KPIs first (v3 rule 4):** breakouts **0 of the last 14**; max ÷ median on lifetime views (TIL-01..27) IG 4.1× (3,285 vs 800), YT 1.6× (1,741 vs 1,091). Shares **0** (27 reels). Follows: IG 6 → 6, YT subs 9 → 10 = **0.27 per 1,000 IG reach** (1 on 3,732 accounts reached by TIL-23..27; target ≥ 1). TIL-27 at 23.8 h = 1,736 IG views (> 1,000 in 24 h; 1.6× the ≈ 1.1 k same-age median of TIL-13..26; not a v3 ≥ 5× breakout).
+- **Totals 52,666 views (IG 26,487 + YT 26,179), +9,588 vs 29 Nov 11:08 (43,078), +22 %** (IG +5,217, YT +4,371). Daily path: 29 Nov 16:02 43,100 · 30 Nov 45,934 · 2 Dec 48,973 · 4 Dec 50,789 · 5 Dec 52,666. IG followers 6 · YT subs 10.
+
+| Reel | Age | IG views / reach | Hook hold | Avg watch (ratio) | Shares / saves / comments | IG likes per 1k reach | YT views / likes |
+|---|---|---|---|---|---|---|---|
+| TIL-16 egg on Everest | 310 h | 1,661 / 1,157 | 62.4 % | 8.65 s (58 %) | 0/0/0 | 5.2 | 396 / 4 |
+| TIL-17 popcorn on Mars | 283 h | 800 / 590 | 62.4 % | 8.49 s (57 %) | 0/0/0 | 6.8 | 687 / 7 |
+| TIL-18 water on the Moon | 264 h | 166 / 125 | 56.0 % | 8.03 s (54 %) | 0/0/0 | 24.0 | 460 / 3 |
+| TIL-19 balloon on Mars | 240 h | 565 / 419 | 63.7 % | 8.29 s (55 %) | 0/0/0 | 2.4 | 981 / 3 |
+| TIL-20 candle in space | 216 h | 1,583 / 1,083 | 70.3 % | 10.46 s (70 %) | 0/1/0 | 7.4 | 1,139 / 14 |
+| TIL-21 toast | 185 h | 1,663 / 1,146 | 60.5 % | 8.22 s (55 %) | 0/0/0 | 4.4 | 1,038 / 15 |
+| TIL-22 bacteria | 168 h | 187 / 138 | 61.6 % | 8.79 s (59 %) | 0/0/0 | 7.2 | 1,017 / 5 |
+| TIL-23 push a ship (CORE) | 144 h | 1,659 / 1,169 | 66.8 % | 9.61 s (64 %) | 0/0/0 | 5.1 | 1,190 / 15 |
+| TIL-24 lightning vs car (EXPLORE) | 120 h | 1,410 / 1,048 | 62.5 % | 8.38 s (56 %) | 0/0/0 | 6.7 | 332 / 0 |
+| TIL-25 mantis (CORE, E22 r1) | 96 h | 165 / 128 | 72.6 % | 8.69 s (58 %) | 0/0/0 | 7.8 | 1,404 / 1 |
+| TIL-26 phone (EXPLORE, E24) | 72 h | 245 / 189 | 59.3 % | 7.35 s (49 %) | 0/0/0 | 5.3 | 1,211 / 5 |
+| TIL-27 ice warship (CORE, E22 r2) | 23.8 h | 1,736 / 1,198 | 61.7 % | 9.22 s (61 %) | 0/0/0 | 4.2 | 119 / 6 |
+
+- **CORE vs EXPLORE (since TIL-23; n = 3 vs 2):** median IG reach 1,169 vs 619; max IG views 1,736 vs 1,410; median YT 1,190 vs 772; breakouts 0 vs 0; shares 0 vs 0; follows not attributable per reel. E19 first read: no signal for EXPLORE yet.
+- **E16 / follows per reel:** IG followers flat on every daily capture; the one new YT sub appeared between 4 Dec 16:02 and 5 Dec 15:51 (TIL-27's first day, but TIL-27 has only 119 YT views: not attributed).
+- **Missing:** per-reel follows and profile visits (rejected by the IG API for Reels), retention curves, 24 h captures for Wed/Fri posts under the Mon/Wed/Fri capture rhythm.
+- **Findings (≥ 48 h except TIL-27):**
+  1. **Conversion is the failing dated target** (high): 0 shares on 27 reels, 0 IG follows since 17 Nov, 0.27 follows+subs per 1,000 reach this week. "Shares > 0 by 13 Dec" is likely to be missed: only TIL-28..30 publish before then and the caption share line has never produced one.
+  2. **IG tier stays two-level** (medium): this week upper = ship 1,169, lightning car 1,048, ice warship 1,198; low = mantis 128, phone 189. Hook hold does not predict it (72.6 % landed low). A history premise tied to a freezer ice cube reached the upper tier (n = 1), so history is not a reason to reject a topic that passes the hook gate.
+  3. **Peer's largest hits name a second person** (low–medium, one account): @what.if.explainer "your lips never touch" 1.93 M (515× its median), "part of you never left your mom" 334 k (young); followers 3,913 → 5,903 since 29 Nov.
+- **Experiment status:** E22 first read — r1 128 (fail), r2 1,198 (pass, 23.8 h): 1 of 2, r3 = TIL-29 decides; verdict 13 Dec. E19 first read — no verdict (above). E24 r1 final at 72 h: 189 reach, watch 49 %, 0 shares — weak, n = 1, no rule. No experiment verdict this week.
+- **Three ideas from finding 1:** (a) **E25 built-in recipient:** premise + spoken hook concern the viewer AND one specific other person they know (you and your mum, whoever shares your kitchen); (b) E26 argument-settling last line (a verdict worth forwarding, no added CTA); (c) E23 follow invite tied to the series promise. **Selected variable for this week: E22, finished** (one major variable at a time). **E25 queued next** (CORE, from TIL-32, if the 13 Dec check confirms).
+- **E25 record (pre-registered, not started):** observation 0 shares in 27 reels; peer pattern above → hypothesis: a named recipient inside the premise gives a reason to send → variable: premise/hook includes the second person → metric: shares per 1,000 IG reach → baseline 0 → review after 3 CORE reels at ≥ 48 h.
+
+NEXT BUILD INSTRUCTION (from 5 Dec 2026 weekly check; holds for the builds 7 Dec → 13 Dec, i.e. TIL-29, TIL-30, TIL-31, until the next weekly check writes a new line): **keep current — finish E22, no new variable.** **TIL-29 = CORE V6 your heart at a hummingbird's pace** (binding: TIL-28 end card; E22 r3: your hand on your chest in the first 0.5 s beside the racing hummingbird heart). Read-out rule set in advance: V6 sits close to the low-tier animal/biology family, so keep the frame and hook about YOU and your hand (hummingbird as the comparison, not the subject); if it still lands low, the 13 Dec verdict treats topic as a confound. **TIL-30 = CORE V5 sound at walking speed** (E22 hand kept as constant; everyday kitchen scene). **TIL-31 = EXPLORE X1-d microwave myth** (not part of E22). Constants: 15 s / Kokoro 1.10, hook gate + send test, E13 opening on CORE, caption v2 + follow line, FOLLOW pill 5.0–8.2 s + end card, ⚠️ "Don't try this." (E24 line only for harmless self-tests), lane rotation, no planets, verified science, safe content, 16:00 guard Mon/Wed/Fri. E22 verdict 13 Dec (pass = ≥ 2 of 3 reels ≥ 1,000 IG reach at the nearest capture; TIL-29's will be ≈ 48 h, 11 Dec). E25 does not start before that check.
+
+### Week 4 (29 Nov – 5 Dec 2026), written 5 Dec
+- **Output:** 5 reels (TIL-23..27) on the new Mon/Wed/Fri rhythm from 1 Dec; none missed; 4 on time, TIL-25 +6 min (fallback after the guard schedule change). TIL-28 in READY for Mon 7 Dec 16:00.
+- **Worked:** guard + READY buffer; 3 of 5 reels in the upper IG tier; YouTube ≈ 1.2–1.4 k on TIL-25/26.
+- **Did not:** shares and follows; mantis and phone self-test in the low IG tier; YouTube low on TIL-24 (332) and so far on TIL-27 (119 at 23.8 h).
+- **Bottlenecks:** (1) no reason to send; (2) no outlier; (3) IG first-tier gate; (4) 24 h read-outs missing for Wed/Fri posts.
+- **Next week:** TIL-28 (7 Dec), TIL-29 (9), TIL-30 (11); E22 verdict and E19 mid gate 13 Dec. **No new playbook version** (v3 + recovery plan stand).
+- **Retain:** E22, E19, 16:00 guard, hook gate. **Stop:** nothing new. **Retest:** E24 only if a weekly check asks.
+- **Decisions for Claudio:** checkpoint for Wed/Fri posts — recommended: use the first capture at ≥ 44 h (free) instead of adding a capture (Make credits).
