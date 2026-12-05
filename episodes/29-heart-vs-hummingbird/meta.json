@@ -1,0 +1,42 @@
+{
+ "episode_id": "TIL-29",
+ "status": "ready",
+ "qa_passed": true,
+ "width": 1080,
+ "height": 1920,
+ "duration_seconds": 15.0,
+ "title": "Your heart vs a hummingbird's heart",
+ "video_url": "https://raw.githubusercontent.com/claudiotaboga/impossiblelab/main/episodes/29-heart-vs-hummingbird/video.mp4",
+ "caption": "Your heart beats about 17× slower than a hummingbird's. ❤️🐦\n\nAn excited hummingbird's heart has been measured at about 1,200 beats a minute; a resting adult heart beats about 60–100 (call it 70). At the hummingbird's pace, a whole day of your heartbeats (≈ 100,800) is done in about 84 minutes. Tiny bodies lose heat fast, so they burn fuel nonstop. The twist: on cold nights they drop into torpor, and the heart can slow to about 48 beats a minute — slower than yours.\n\nSend this to the friend who brags about their resting heart rate.\n\nA new impossible experiment every day — tomorrow: what if sound travelled at walking speed? 🔔 Follow @the.impossible.lab (or subscribe on YouTube) so you don't miss it.\n\n⚠️ Don't try this. Wild hummingbirds are protected — never catch or handle one; watch them from a distance.\n\n#hummingbird #heart #heartrate #science #biology #birds #sciencefacts #theimpossiblelab",
+ "sources": [
+  "Lasiewski R.C. 1964, Body temperatures, heart and breathing rate, and evaporative water loss in hummingbirds, Physiological Zoology 37(2):212-223 — max 1,200 beats/min (struggling/excited birds); torpid 48 beats/min at Ta 7 °C; https://cdn.hackaday.io/files/1842617883422624/Lasiewski -- Body temerpatures, heart and breathing rate, and evaporative water loss in hummingbirds.pdf",
+  "https://www.mayoclinic.org/healthy-lifestyle/fitness/expert-answers/heart-rate/faq-20057979 — normal adult resting heart rate 60-100 beats/min",
+  "https://www.audubon.org/news/hummingbird-hearts-beat-10-times-faster-yours — active hummingbird heart 1,200 beats/min (BirdNote)",
+  "Arithmetic: 70 beats/min x 1,440 min = 100,800 beats/day; 100,800 / 1,200 = 84 min; 1,200 / 70 = 17.1"
+ ],
+ "qa": {
+  "duration_s": 15.0,
+  "resolution": "1080x1920",
+  "video": "H.264 High yuv420p, 24 fps, faststart",
+  "audio": "AAC LC 128k 48 kHz stereo",
+  "max_1s_video_mbps": 2.56,
+  "loudness_lufs": -14.1,
+  "true_peak_dbfs": -2.0,
+  "frames_inspected": [
+   "0.5 (hand on chest + strobing bird heart, labels YOU/HUMMINGBIRD, title)",
+   "3.0 (bird close-up + chip 1)",
+   "5.2 (chest close-up + FOLLOW pill)",
+   "7.4 (tubes SAME 100,800 BEATS, IT 84 MIN full, YOU 24 H barely started + chip 2 + FOLLOW pill)",
+   "9.5 (flower + heat sparks + label)",
+   "11.2 (night, bird perched, frost)",
+   "13.0 (night wide, IT ≈ 50 vs YOU ≈ 70 + chip 3)",
+   "14.4 (card + red disclaimer + TOMORROW + FOLLOW)",
+   "14.96 (end card)"
+  ],
+  "disclaimer_caption": true,
+  "disclaimer_card": true,
+  "follow_invite": "pill 5.0-8.2 s + end card + caption",
+  "sha256": "cba66654b74c6178b0201a2383911b88604716827462fa6461d4b2b3b7d05f9b",
+  "checked": "2026-12-05 EET"
+ }
+}

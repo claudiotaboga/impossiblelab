@@ -10,21 +10,21 @@ def font(w, s): return ImageFont.truetype(F + f"Inter-{w}.otf", s)
 AMBER = (255, 176, 46); WHITE = (255, 255, 255); INK = (18, 12, 6)
 
 # ---- per-episode content: the only block to change for a new episode ----
-EP_NUM = None   # EXPLORE X2-a (lane E): tag without #NN (Playbook v3 rule 1)
-TITLE = ["COULD YOU OUTRUN", "AN AVALANCHE?"]
+EP_NUM = 29   # CORE V6 (lane A), E22 r3
+TITLE = ["YOUR HEART VS", "A HUMMINGBIRD'S"]
 FACTS = [  # (start, end, text) — times match the narration lines
-    (1.85, 4.00, "DRY SLAB: ≈ 100–130 KM/H WITHIN ~5 S"),
-    (4.25, 7.20, "FASTEST HUMAN EVER: 44.7 KM/H"),
-    (11.65, 13.55, "9 IN 10: VICTIM'S OWN GROUP TRIGGERS IT"),
+    (2.25, 4.05, "HUMMINGBIRD: UP TO ≈ 1,200 BEATS/MIN"),
+    (6.30, 8.05, "SAME 100,800 BEATS: YOU 24 H · IT 84 MIN"),
+    (11.85, 13.75, "TORPOR: AS LOW AS ≈ 50 BEATS/MIN"),
 ]
-CARD_SUB = "Utah Avalanche Center · Avalanche.org · 100 m WR splits"
-CARD = [("Dry slab avalanche", "60–80 mph", "≈ 97–129 km/h, reached ~5 s after release"),
-        ("Fastest human", "44.7 km/h", "12.42 m/s · 60–80 m split, 9.58 s 100 m WR"),
-        ("Who triggers it", "≈ 90 %", "the victim or someone in their party"),
+CARD_SUB = "Lasiewski 1964, Physiol. Zool. 37:212 · Mayo Clinic"
+CARD = [("Hummingbird (max)", "1,200 /min", "excited bird, highest rate recorded"),
+        ("Your resting heart", "60–100 /min", "normal adult · 70/min = 100,800 a day"),
+        ("Torpid hummingbird", "48 /min", "at 7 °C air, on a cold night"),
        ]
-DISCLAIMER = "Don't try this: avalanche terrain needs training + gear."
+DISCLAIMER = "Don't try this: never catch or handle a wild hummingbird."
 DISC_COLOR = (255, 120, 90)   # red "Don't try this." (E24 green only for harmless self-tests)
-NEXT = "TOMORROW: YOUR HEART VS A HUMMINGBIRD"   # binds TIL-29 = V6
+NEXT = "TOMORROW: SOUND AT WALKING SPEED"   # binds TIL-30 = V5
 NEXT_START = 13.85
 
 # ---- follow invite (Claudio, 20 Nov 2026: "invite the viewer to subscribe to the channel") — house rule, every reel ----

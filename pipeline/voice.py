@@ -4,13 +4,13 @@ from kokoro_onnx import Kokoro
 from config import VOICE, VOICE_SPEED
 
 LINES = [
-    "Never run downhill from this.",
-    "In five seconds, it hits highway speed.",
-    "The fastest human: about forty-five kilometres an hour.",
-    "This is over twice that.",
-    "So go sideways, off its path.",
-    "The scary part?",
-    "Victims' own group triggers nine in ten.",
+    "Your heart is seventeen times slower.",
+    "A hummingbird's can hit twelve hundred a minute.",
+    "Yours: about seventy, at rest.",
+    "A day of yours? Under ninety minutes.",
+    "Tiny bodies lose heat, so it never idles.",
+    "The twist?",
+    "On cold nights, it drops below yours.",
 ]
 
 k = Kokoro("models/kokoro-v1.0.onnx", "models/voices-v1.0.bin")

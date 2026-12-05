@@ -1,0 +1,54 @@
+[
+ {
+  "i": 1,
+  "text": "Your heart is seventeen times slower.",
+  "dur": 1.721,
+  "start": 0.2,
+  "end": 1.921
+ },
+ {
+  "i": 2,
+  "text": "A hummingbird's can hit twelve hundred a minute.",
+  "dur": 1.988,
+  "start": 2.121,
+  "end": 4.109
+ },
+ {
+  "i": 3,
+  "text": "Yours: about seventy, at rest.",
+  "dur": 1.703,
+  "start": 4.309,
+  "end": 6.012
+ },
+ {
+  "i": 4,
+  "text": "A day of yours? Under ninety minutes.",
+  "dur": 1.873,
+  "start": 6.212,
+  "end": 8.085
+ },
+ {
+  "i": 5,
+  "text": "Tiny bodies lose heat, so it never idles.",
+  "dur": 2.427,
+  "start": 8.285,
+  "end": 10.712
+ },
+ {
+  "i": 6,
+  "text": "The twist?",
+  "dur": 0.586,
+  "start": 10.912,
+  "end": 11.498
+ },
+ {
+  "i": 7,
+  "text": "On cold nights, it drops below yours.",
+  "dur": 2.091,
+  "start": 11.698,
+  "end": 13.789
+ },
+ {
+  "card_start": 13.839
+ }
+]
