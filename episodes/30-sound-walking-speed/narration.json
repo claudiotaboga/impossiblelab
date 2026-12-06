@@ -1,43 +1,44 @@
-{
- "voice": "af_heart",
- "speed": 1.1,
- "lines": [
-  {
-   "i": 1,
-   "text": "Your hello: nearly four seconds late.",
-   "start": 0.2,
-   "end": 2.158
-  },
-  {
-   "i": 2,
-   "text": "Sound now moves at walking speed.",
-   "start": 2.358,
-   "end": 3.992
-  },
-  {
-   "i": 3,
-   "text": "Five metres? Almost four seconds.",
-   "start": 4.192,
-   "end": 6.152
-  },
-  {
-   "i": 4,
-   "text": "Outside, a passing car beats its own horn.",
-   "start": 6.352,
-   "end": 8.563
-  },
-  {
-   "i": 5,
-   "text": "The weirdest part?",
-   "start": 8.763,
-   "end": 9.65
-  },
-  {
-   "i": 6,
-   "text": "Walk toward them: you arrive with your words.",
-   "start": 9.85,
-   "end": 11.988
-  }
- ],
- "card_start": 12.038
-}
+[
+ {
+  "i": 1,
+  "text": "Your hello: nearly four seconds late.",
+  "dur": 1.958,
+  "start": 0.2,
+  "end": 2.158
+ },
+ {
+  "i": 2,
+  "text": "Sound now moves at walking speed.",
+  "dur": 1.634,
+  "start": 2.358,
+  "end": 3.992
+ },
+ {
+  "i": 3,
+  "text": "Five metres? Almost four seconds.",
+  "dur": 1.96,
+  "start": 4.192,
+  "end": 6.152
+ },
+ {
+  "i": 4,
+  "text": "Outside, a passing car beats its own horn.",
+  "dur": 2.211,
+  "start": 6.352,
+  "end": 8.563
+ },
+ {
+  "i": 5,
+  "text": "The weirdest part?",
+  "dur": 0.887,
+  "start": 8.763,
+  "end": 9.65
+ },
+ {
+  "i": 6,
+  "text": "Walk toward them: you arrive with your words.",
+  "dur": 2.138,
+  "start": 9.85,
+  "end": 11.988
+ }
+]

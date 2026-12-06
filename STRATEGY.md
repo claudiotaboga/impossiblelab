@@ -922,3 +922,21 @@ NEXT BUILD INSTRUCTION (from 6 Dec 2026 weekly check): **keep current** — the 
 - **E22:** r1 129 (fail), r2 1,199 (pass), r3 = TIL-29 posts 6 Dec 16:00; verdict 13 Dec. No experiment verdict this week.
 - **Competitors (6 Dec):** small peers lead views ÷ followers: what.if.explainer 0.62 (6.2 k followers, median 3.8 k), simloop.lab 0.45 (15.1 k, median 6.8 k); big accounts 0.03–0.33. Over-performers: simloop.lab same 1 L bottle / same car / same wall 3.42 M (504×), dead-blow hammers 282 k (42×, young); what.if.explainer lips never touch 1.97 M (517×), dogs vs cats drinking 2.24 M (588×), "part of you never left your mum" 417 k (110×), grandma held you twice 33 k (8.6×, young). Supports E27 and E25. NEXT BUILD INSTRUCTION unchanged: **keep current**.
 - **Report:** infographic published (artifact "Impossible Lab Weekly Report") and saved as reports/weekly-2026-12-06.html; standing rule from Claudio (6 Dec): every weekly run produces one.
+
+### Production run 6 Dec 2026 (16:07 EET, daily)
+- Slot: filled by the guard (TIL-29 16:00:47, exec 92b529d4…, FB c65503fa…). Nothing sent by this run.
+- Snapshot (guard capture 6 Dec 15:01 CET; IG views / reach · hook hold · watch · YT):
+| Reel | Age | IG | Hook hold | Watch | YT |
+|---|---|---|---|---|---|
+| TIL-23 ship (CORE) | 7.0 d | 1,661 / 1,173 | 66.7 % | 9.6 s (64 %) | 1,190 |
+| TIL-24 lightning (EXPLORE) | 6.0 d | 1,410 / 1,048 | 62.5 % | 8.4 s (56 %) | 332 |
+| TIL-25 mantis (E22 r1) | 5.0 d | 166 / 129 | 72.8 % | 8.7 s (58 %) | 1,407 |
+| TIL-26 phone (EXPLORE, E24) | 4.0 d | 245 / 189 | 59.3 % | 7.3 s (49 %) | 1,212 |
+| TIL-27 ice warship (E22 r2) | 49 h | 1,738 / 1,199 | 61.6 % | 9.2 s (61 %) | 258 |
+| TIL-28 avalanche (EXPLORE) | 21.6 h | 1,403 / 1,033 | 61.9 % | 8.7 s (58 %) | 1,233 |
+| TIL-29 heart (E22 r3) | 0 h | 0 / 0 | – | – | 0 |
+- Totals 55,465 views (IG 27,896 + YT 27,569); IG followers 7; YT subs 9; shares 0; breakouts 0 (max ÷ median 3,285 / 758 = 4.3×). Medians TIL-01..26: IG views 758, reach 556, hook hold 62.5 %, watch 8.9 s.
+- Findings: E19 CORE vs EXPLORE now ≈ 1.17 k vs 1.03 k median reach (gap closing); IG tier fixed after day 1 (TIL-23/27 flat); conversion still 0.
+- Adjustment applied: none (NEXT BUILD INSTRUCTION "keep current"). Built TIL-30 = CORE V5 sound at walking speed, E22 POV hand constant, kitchen scene; end card binds TIL-31 = X1-d microwave myth (E27 r1).
+- Experiment status: E22 r3 TIL-29 live (24 h read 7 Dec), verdict 13 Dec; E27 starts TIL-31 (8 Dec post); E19 mid gate 13 Dec.
+
