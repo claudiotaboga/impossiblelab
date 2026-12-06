@@ -31,13 +31,13 @@
 | 26 | TIL-26 | 2 Dec 2026 16:00:40 (on time; webhook 16:00:06; from READY) | Could you catch your phone before it hits the floor? | Half a second to save it. | 15.0 s | 672357de90724c9d9aeb95fd4ef977a3 · FB 9f6faa293bf24adc92898532ce430504 | [DgcuBw_xicS](https://www.instagram.com/reel/DgcuBw_xicS/) | [LRY3lwXAj2I](https://youtube.com/shorts/LRY3lwXAj2I) |
 | 27 | TIL-27 | 4 Dec 2026 16:00:48 (on time; webhook 16:00:08; from READY) | A warship made of ice — Project Habakkuk | Your freezer could build a warship. | 15.0 s | 80af8a53bffc43fa89d1eb7aac206eeb · FB 9f3d33da408a4150aa6aca3f23e3548b | [Dgh3nr3zas_](https://www.instagram.com/reel/Dgh3nr3zas_/) | [wQcXTa8wyt0](https://youtube.com/shorts/wQcXTa8wyt0) |
 | 28 | TIL-28 | 5 Dec 2026 18:23:54 (extra Saturday post on Claudio's "run todays episode now"; from READY) | Could you outrun an avalanche? (EXPLORE X2-a) | Never run downhill from this. | 15.0 s | 46a2792a23f945b4912d6f5d7d7d51d5 · FB 418a458a9baf485ea3b1be6cea3c8e77 | [Dgks3QlhCk2](https://www.instagram.com/reel/Dgks3QlhCk2/) | [05a7tVp57yU](https://youtube.com/shorts/05a7tVp57yU) |
+| 29 | TIL-29 | 6 Dec 2026 16:00:47 (on time; webhook 16:00:06; publish-only run; from READY) | Your heart vs a hummingbird's | Your heart is seventeen times slower. | 15.0 s | 92b529d45ff5492dbb5de8ce06fb3561 · FB c65503fa0e294a4abcfe73e23a26421d | [DgnBNMUBG9n](https://www.instagram.com/reel/DgnBNMUBG9n/) | [QjFKLXNJkjE](https://youtube.com/shorts/QjFKLXNJkjE) |
 
 ## READY TO PUBLISH
 Buffer: the daily run publishes the first entry here at 16:00 EET (its `meta.json` is final and its video is already hosted), moves it to the register, then builds the next episode into this section.
 
 | Episode ID | Folder | Premise | Hook line | Length | SHA-256 | Built |
 |---|---|---|---|---|---|---|
-| TIL-29 | episodes/29-heart-vs-hummingbird | Your heart vs a hummingbird's (CORE V6, lane A, E22 r3) | Your heart is seventeen times slower. | 15.0 s | cba66654b74c6178b0201a2383911b88604716827462fa6461d4b2b3b7d05f9b | 5 Dec 2026 (manual run ~18:30 EET) |
 
 ## Topic queue
 Take the first item that is not in the register. Every premise must be buildable from Blender primitives, safe to show, and its science checkable. Verify every number before use; the notes are starting points, not facts.
