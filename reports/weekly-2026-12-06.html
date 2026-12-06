@@ -1,0 +1,221 @@
+<title>Impossible Lab Weekly Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  /* Layout: a vertical infographic. Verdict strip, five annotated charts, each with a "so what" caption, then decisions. */
+  --bg:#f3f5f7; --card:#ffffff; --fg:#14202b; --muted:#5b6b7a; --line:#d9e0e6;
+  --ig:#e0603a; --yt:#c8323c; --core:#1f6f8b; --explore:#8a5cc2; --low:#b9c3cc; --good:#1c8c5e; --warn:#c98a00; --bad:#c43d3d;
+  --f-d:"Space Grotesk",system-ui,sans-serif; --f-b:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f161d; --card:#17212b; --fg:#e8eef3; --muted:#93a3b3; --line:#2a3744;
+  --ig:#f08a62; --yt:#ef6a73; --core:#4fb0cf; --explore:#b690ea; --low:#4a5967; --good:#4cc790; --warn:#e7b43b; --bad:#ea7777; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f161d; --card:#17212b; --fg:#e8eef3; --muted:#93a3b3; --line:#2a3744;
+  --ig:#f08a62; --yt:#ef6a73; --core:#4fb0cf; --explore:#b690ea; --low:#4a5967; --good:#4cc790; --warn:#e7b43b; --bad:#ea7777; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-b);line-height:1.5;
+  padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+h1,h2,h3{font-family:var(--f-d);margin:0;text-wrap:balance}
+h1{font-size:clamp(1.6rem,4.5vw,2.4rem);line-height:1.1}
+h2{font-size:1.2rem}
+.eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sub{color:var(--muted);margin:6px 0 0}
+.banner{border-left:5px solid var(--bad);background:var(--card);padding:12px 16px;border-radius:6px}
+.banner b{color:var(--bad)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:var(--card);border-radius:10px;padding:14px 16px;min-width:0}
+.kpi .n{font-family:var(--f-d);font-size:1.9rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.kpi .l{font-size:.78rem;color:var(--muted);margin-top:2px}
+.kpi .d{font-size:.8rem;margin-top:4px}
+.good{color:var(--good)} .bad{color:var(--bad)} .warn{color:var(--warn)}
+.panel{background:var(--card);border-radius:12px;padding:18px 18px 14px;min-width:0}
+.panel p.so{margin:10px 0 0;font-size:.92rem}
+.panel p.so b{font-family:var(--f-d)}
+.chart{width:100%;height:auto;display:block;margin-top:8px}
+.chart text{fill:var(--muted);font-family:var(--f-b);font-size:11px}
+.chart text.strong{fill:var(--fg);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.8rem;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.funnel{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.fr{display:grid;grid-template-columns:minmax(90px,150px) 1fr auto;gap:10px;align-items:center;font-size:.85rem}
+.fr .bar{height:22px;border-radius:4px;background:var(--ig);min-width:2px}
+.fr .v{font-variant-numeric:tabular-nums;font-weight:600}
+.status{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.st{background:var(--card);border-radius:10px;padding:12px 14px;border-top:4px solid var(--line);min-width:0}
+.st h3{font-size:.95rem}
+.st p{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.dec{background:var(--card);border-radius:12px;padding:16px 18px}
+.dec ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.foot{font-size:.78rem;color:var(--muted)}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">The Impossible Lab · weekly check · Sun 6 Dec 2026 11:07 EET</div>
+    <h1>Reach is healthy. Conversion is zero. Instagram data went dark today.</h1>
+    <p class="sub">Covers 5 Dec 15:51 → 6 Dec 11:07 (19 h; the previous check ran a day early). Reel set: TIL-01 to TIL-28.</p>
+  </header>
+
+  <div class="banner"><b>Data gap.</b> The Instagram insights and competitor scenarios in Make returned success but zero rows today. Instagram figures below are from 5 Dec 17:27 CET (≈ 17 h old). YouTube is fresh (6 Dec 10:07 CET). Action for Claudio: reauthorize the Facebook/Instagram connection in Make; the 16:00 publish is at risk.</div>
+
+  <section class="kpis" aria-label="Key figures">
+    <div class="kpi"><div class="n">53,972</div><div class="l">total views (IG 26,487 + YT 27,485)</div><div class="d good">+1,306 since 5 Dec, all YouTube</div></div>
+    <div class="kpi"><div class="n">9 + 6</div><div class="l">YT subscribers + IG followers</div><div class="d bad">subs −1 vs 5 Dec · IG flat since 17 Nov</div></div>
+    <div class="kpi"><div class="n">0</div><div class="l">shares, ever (28 reels)</div><div class="d bad">target ≥ 1 per 1,000 reach by 27 Dec</div></div>
+    <div class="kpi"><div class="n">0</div><div class="l">breakouts (≥ 5× median)</div><div class="d warn">best ratio 4.1× (olive oil)</div></div>
+  </section>
+
+  <section class="panel">
+    <h2>1 · Every reel lands in one of two Instagram tiers</h2>
+    <p class="sub">Accounts reached per reel, lifetime. Median of TIL-01 to TIL-27 = 590.</p>
+    <svg id="c1" class="chart" role="img" aria-label="Bar chart of Instagram accounts reached per reel"></svg>
+    <div class="legend"><span><i style="background:var(--core)"></i>Upper tier (≥ 1,000)</span><span><i style="background:var(--low)"></i>Low tier (&lt; 1,000)</span><span>Dashed line: median 590</span></div>
+    <p class="so"><b>So what:</b> reach is set in the first day and then freezes. 12 of 27 reels cleared 1,000; the rest stalled at 110–750. Topic family decides the tier, not hook hold (the mantis reel had the best hold, 72.6 %, and still landed at 128). TIL-28 is not shown: its 24 h read was due after this run.</p>
+  </section>
+
+  <section class="panel">
+    <h2>2 · YouTube is steadier, and the avalanche reel opened well</h2>
+    <p class="sub">YouTube views per Short, 6 Dec 10:07 CET. Median 1,091 (TIL-01 to TIL-27).</p>
+    <svg id="c2" class="chart" role="img" aria-label="Bar chart of YouTube views per Short"></svg>
+    <p class="so"><b>So what:</b> TIL-28 (avalanche, EXPLORE) reached 1,174 views in 17.7 h, about the median. TIL-24 lightning (332) and TIL-27 ice warship (233, still young) are the weak ones. YouTube and Instagram do not rank reels the same way.</p>
+  </section>
+
+  <section class="panel">
+    <h2>3 · Total views: a steady climb, about 1.5–3 k a day</h2>
+    <p class="sub">Combined IG + YT views at the recorded snapshots.</p>
+    <svg id="c3" class="chart" role="img" aria-label="Line chart of total views over time"></svg>
+    <p class="so"><b>So what:</b> daily gain ran 1.9–3.0 k from 29 Nov to 5 Dec. The 6 Dec point adds only YouTube (+1.3 k in 19 h), so the true figure is higher once Instagram reconnects.</p>
+  </section>
+
+  <section class="panel">
+    <h2>4 · Core vs explore reels (E19, first read)</h2>
+    <p class="sub">Median Instagram reach, reels since TIL-23. Core n = 3, explore n = 2.</p>
+    <svg id="c4" class="chart" role="img" aria-label="Bar chart comparing median reach of core and explore reels"></svg>
+    <p class="so"><b>So what:</b> no signal that explore reels beat core. Neither group has produced a breakout or a share. The 13 Dec mid gate reads this again with TIL-28 to TIL-30 added.</p>
+  </section>
+
+  <section class="panel">
+    <h2>5 · The funnel breaks after reach</h2>
+    <p class="sub">Instagram, TIL-01 to TIL-27, lifetime, as of 5 Dec 17:27 CET.</p>
+    <div class="funnel" id="funnel"></div>
+    <p class="so"><b>So what:</b> people watch (about 9 s of 15 s) and like, but nobody sends or follows. The missing piece is a reason to send and a reason to follow. E22 (viewer's hand in frame) is testing the opening; E25 (a named second person) and E27 (same scene, one change) target the share.</p>
+  </section>
+
+  <section>
+    <div class="status">
+      <div class="st" style="border-top-color:var(--core)"><h3>E22 hand in frame</h3><p>1 fail (128), 1 pass (1,198). TIL-29 posts today 16:00. Verdict 13 Dec.</p></div>
+      <div class="st" style="border-top-color:var(--explore)"><h3>E27 same scene, one change</h3><p>Starts with TIL-31 (microwave) on 8 Dec. Metric: shares per 1,000 reach.</p></div>
+      <div class="st" style="border-top-color:var(--warn)"><h3>E19 core vs explore</h3><p>No difference yet. Mid gate 13 Dec.</p></div>
+      <div class="st" style="border-top-color:var(--line)"><h3>Next build</h3><p>Keep current. No new evidence in 19 h and no Instagram data.</p></div>
+    </div>
+  </section>
+
+  <section class="dec">
+    <h2>Decisions for Claudio</h2>
+    <ol>
+      <li><b>Reauthorize the Facebook/Instagram connection in Make</b> (id 12324496). Without it there is no Instagram data and today's 16:00 publish may fail.</li>
+      <li><b>Make the insights scenario fail loudly</b> when it returns zero media (remove the ignore handler on the first module). Cheap, and it stops silent gaps like this one.</li>
+    </ol>
+  </section>
+
+  <p class="foot">Sources: Make store 250779 (IG capture 5 Dec 17:26–17:27 CET; YT capture 6 Dec 10:07 CET), STRATEGY.md snapshots 29 Nov–5 Dec, CAMPAIGN_LOG.md. Competitor data: none this week (last table 5 Dec). Reach counts the per-reel lifetime value at the latest capture; TIL-01 to TIL-03 IG values are from 1, 2 and 5 Dec captures. Growth statements are hypotheses.</p>
+</div>
+
+<script>
+(function(){
+  var NS="http://www.w3.org/2000/svg";
+  function el(p,n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;p.appendChild(e);return e}
+  function fmt(n){return n.toLocaleString("en-US")}
+  var reach=[139,1150,113,115,521,120,127,1093,2149,1081,124,749,1127,329,1212,1157,590,125,419,1083,1146,138,1169,1048,128,189,1198];
+  var yt=[1741,1245,1162,520,1383,14,1214,1708,1552,1126,552,933,1091,1315,660,396,687,460,983,1139,1039,1017,1190,332,1407,1212,233,1174];
+
+  function bars(id,vals,opt){
+    var svg=document.getElementById(id),W=900,H=300,L=44,R=10,T=18,B=34;
+    svg.setAttribute("viewBox","0 0 "+W+" "+H);
+    var max=opt.max,pw=(W-L-R)/vals.length,bw=pw*0.7;
+    function y(v){return T+(H-T-B)*(1-v/max)}
+    opt.ticks.forEach(function(t){
+      el(svg,"line",{x1:L,x2:W-R,y1:y(t),y2:y(t),stroke:"var(--line)","stroke-width":1});
+      el(svg,"text",{x:L-6,y:y(t)+4,"text-anchor":"end"},fmt(t));
+    });
+    vals.forEach(function(v,i){
+      var x=L+i*pw+(pw-bw)/2,yy=y(v);
+      el(svg,"rect",{x:x,y:yy,width:bw,height:Math.max(1,H-B-yy),rx:2,fill:opt.color(v,i)});
+      if((i+1)%3===1||i===vals.length-1) el(svg,"text",{x:x+bw/2,y:H-B+14,"text-anchor":"middle"},String(i+1));
+    });
+    el(svg,"text",{x:L+(W-L-R)/2,y:H-4,"text-anchor":"middle"},"TIL reel number");
+    if(opt.median){
+      el(svg,"line",{x1:L,x2:W-R,y1:y(opt.median),y2:y(opt.median),stroke:"var(--fg)","stroke-width":1.5,"stroke-dasharray":"5 4"});
+      el(svg,"text",{x:W-R-2,y:y(opt.median)-5,"text-anchor":"end",class:"strong"},"median "+fmt(opt.median));
+    }
+    (opt.notes||[]).forEach(function(n){
+      var x=L+n.i*pw+pw/2,yy=y(vals[n.i]);
+      el(svg,"text",{x:Math.min(Math.max(x,L+60),W-R-60),y:yy-6,"text-anchor":"middle",class:"strong"},n.t);
+    });
+  }
+  bars("c1",reach,{max:2400,ticks:[0,600,1200,1800,2400],median:590,
+    color:function(v){return v>=1000?"var(--core)":"var(--low)"},
+    notes:[{i:8,t:"TIL-09 olive oil 2,149"},{i:24,t:"TIL-25 mantis 128"}]});
+  bars("c2",yt,{max:2000,ticks:[0,500,1000,1500,2000],median:1091,
+    color:function(v,i){return i===27?"var(--yt)":"color-mix(in srgb, var(--yt) 45%, var(--card))"},
+    notes:[{i:27,t:"TIL-28 1,174 (17.7 h)"}]});
+
+  // chart 3: line
+  (function(){
+    var svg=document.getElementById("c3"),W=900,H=280,L=56,R=24,T=24,B=40;
+    svg.setAttribute("viewBox","0 0 "+W+" "+H);
+    var pts=[["29 Nov",43078],["30 Nov",45934],["2 Dec",48973],["4 Dec",50789],["5 Dec",52666],["6 Dec*",53972]];
+    var min=42000,max=55000;
+    function x(i){return L+i*(W-L-R)/(pts.length-1)}
+    function y(v){return T+(H-T-B)*(1-(v-min)/(max-min))}
+    [42000,46000,50000,54000].forEach(function(t){
+      el(svg,"line",{x1:L,x2:W-R,y1:y(t),y2:y(t),stroke:"var(--line)"});
+      el(svg,"text",{x:L-6,y:y(t)+4,"text-anchor":"end"},fmt(t));
+    });
+    var d=pts.map(function(p,i){return (i?"L":"M")+x(i)+" "+y(p[1])}).join(" ");
+    el(svg,"path",{d:d,fill:"none",stroke:"var(--core)","stroke-width":3,"stroke-linejoin":"round"});
+    pts.forEach(function(p,i){
+      el(svg,"circle",{cx:x(i),cy:y(p[1]),r:5,fill:i===pts.length-1?"var(--card)":"var(--core)",stroke:"var(--core)","stroke-width":2});
+      el(svg,"text",{x:x(i),y:y(p[1])-12,"text-anchor":"middle",class:"strong"},fmt(p[1]));
+      el(svg,"text",{x:x(i),y:H-B+18,"text-anchor":"middle"},p[0]);
+    });
+    el(svg,"text",{x:L,y:H-4},"* 6 Dec: Instagram not refreshed, YouTube fresh. The open circle marks the mixed capture.");
+  })();
+
+  // chart 4
+  (function(){
+    var svg=document.getElementById("c4"),W=900,H=190,L=110,R=60;
+    svg.setAttribute("viewBox","0 0 "+W+" "+H);
+    var rows=[["Core (3 reels)",1169,"var(--core)"],["Explore (2 reels)",619,"var(--explore)"]];
+    var max=1400;
+    rows.forEach(function(r,i){
+      var y=30+i*70,w=(W-L-R)*r[1]/max;
+      el(svg,"text",{x:L-10,y:y+24,"text-anchor":"end",class:"strong"},r[0]);
+      el(svg,"rect",{x:L,y:y,width:w,height:36,rx:4,fill:r[2]});
+      el(svg,"text",{x:L+w+8,y:y+24,class:"strong"},fmt(r[1]));
+    });
+    el(svg,"text",{x:L,y:H-6},"Median accounts reached, TIL-23 to TIL-27. Breakouts: 0 vs 0. Shares: 0 vs 0.");
+  })();
+
+  // funnel
+  (function(){
+    var f=document.getElementById("funnel");
+    var likes=[1,12,0,1,4,2,2,8,10,5,0,3,5,0,11,6,4,3,1,8,5,1,6,7,1,1,5].reduce(function(a,b){return a+b},0);
+    var reached=reach.reduce(function(a,b){return a+b},0);
+    var data=[["IG views",26487],["Accounts reached (sum per reel)",reached],["Likes",likes],["Saves",2],["Shares",0],["New IG followers since 17 Nov",0]];
+    data.forEach(function(r){
+      var row=document.createElement("div");row.className="fr";
+      var a=document.createElement("span");a.textContent=r[0];
+      var bw=document.createElement("div");
+      var b=document.createElement("div");b.className="bar";
+      b.style.width=Math.max(0.4,r[1]/26487*100)+"%";
+      if(r[1]===0)b.style.background="var(--bad)";
+      bw.appendChild(b);
+      var v=document.createElement("span");v.className="v";v.textContent=fmt(r[1]);
+      row.appendChild(a);row.appendChild(bw);row.appendChild(v);f.appendChild(row);
+    });
+  })();
+})();
+</script>
