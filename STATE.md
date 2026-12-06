@@ -1,5 +1,5 @@
 # STATE — read this first (compact; the build run rewrites it at the end of every run, ≤ 6 KB)
-Updated: 5 Dec 2026 19:55 EET (manual production run). Full history stays in CAMPAIGN_LOG.md / STRATEGY.md / EPISODES.md (append-only; do not read them in full).
+Updated: 6 Dec 2026 11:20 EET (weekly check; production state as of 5 Dec 19:55). Full history stays in CAMPAIGN_LOG.md / STRATEGY.md / EPISODES.md (append-only; do not read them in full).
 
 ## Cadence and publishing
 - **DAILY from Sun 6 Dec** (Claudio, 5 Dec: "run everyday"). Guard task posts 16:00 EET (fires 15:54, daily) and captures stats; build task 16:07 daily: checks the slot (fallback publish only if empty after 16:05), reads the guard capture (store 250779), builds one reel into READY.
@@ -35,6 +35,7 @@ Findings 5 Dec: E22 r2 pass; IG tier fixed in day 1 and bimodal (≈ 1.0–1.2 k
 6 Dec capture: TIL-28 24 h (≈ 21.6 h, post was 18:23) · TIL-23 7 d (≈ 7.0 d). 7 Dec: TIL-29 24 h · TIL-24 7 d. 8 Dec: TIL-28 72 h (≈ 69.6 h) · TIL-25 7 d. 9 Dec: TIL-26 7 d · TIL-29 72 h. 11 Dec: TIL-27 7 d. TIL-26/27 24 h + 72 h already filled.
 
 ## Pending Claudio decisions
+- **6 Dec weekly check: IG insights + competitor scenarios return SUCCESS with 0 rows** (IG connection 12324496 likely needs reauthorizing; 16:00 publish at risk). Latest IG data = 5 Dec 17:27 CET; YT fresh 6 Dec 10:07 CET (totals 53,972; YT subs 9). Builds continue; NEXT BUILD = keep current.
 - Higgsfield A/B test of an AI-generated hook shot (needs an API key at open.higgsfield.ai if automated).
 
 ## Build tips (full notes: README.md, last 20 lines)
