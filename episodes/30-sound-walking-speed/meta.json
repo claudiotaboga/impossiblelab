@@ -1,0 +1,42 @@
+{
+ "episode_id": "TIL-30",
+ "status": "ready",
+ "qa_passed": true,
+ "width": 1080,
+ "height": 1920,
+ "duration_seconds": 15.0,
+ "title": "What if sound travelled at walking speed?",
+ "video_url": "https://raw.githubusercontent.com/claudiotaboga/impossiblelab/main/episodes/30-sound-walking-speed/video.mp4",
+ "caption": "Your \"hello\" would take nearly 4 seconds to cross your kitchen. 🗣️🐢\n\nReal sound moves at about 343 m/s (in air at 20 °C). Slow it to walking pace, about 1.4 m/s, and 5 metres takes about 3.6 s instead of 0.015 s. A car at 50 km/h moves about 10× faster than that, so it would pass you before its own horn did. The twist: walk toward someone while you talk and you'd arrive together with your words.\n\nSend this to the friend who always replies three seconds late.\n\nA new impossible experiment every day — tomorrow: the microwave myth. 🔔 Follow @the.impossible.lab (or subscribe on YouTube) so you don't miss it.\n\n⚠️ Don't try this. Never step into a road to \"race\" a car — and remember quiet cars can reach you before you hear them.\n\n#physics #sound #science #whatif #sciencefacts #stem #theimpossiblelab",
+ "sources": [
+  "http://hyperphysics.phy-astr.gsu.edu/hbase/Sound/souspe3.html — speed of sound in dry air at 20 °C = 343 m/s",
+  "https://en.wikipedia.org/wiki/Preferred_walking_speed — typical walking speed ≈ 1.4 m/s (5.0 km/h; UK Design Manual for Roads and Bridges); preferred range 1.10–1.65 m/s",
+  "Arithmetic: 5 m / 343 m/s = 0.0146 s; 5 m / 1.4 m/s = 3.57 s; 343 / 1.4 = 245; 50 km/h = 13.9 m/s ≈ 9.9× 1.4 m/s; 343 m/s × 3.6 = 1,235 km/h"
+ ],
+ "qa": {
+  "duration_s": 15.0,
+  "resolution": "1080x1920",
+  "video": "H.264 High yuv420p, 24 fps, faststart",
+  "audio": "AAC LC 128k 48 kHz stereo",
+  "max_1s_video_mbps": 2.62,
+  "loudness_lufs": -14.1,
+  "true_peak_dbfs": -2.0,
+  "frames_inspected": [
+   "0.5 (POV hand waving, friend 5 m away, timer 0.0 s, title)",
+   "3.0 (raised view, HELLO 1.4 m/s mid-way + chip 1)",
+   "5.2 (friend waves back, timer frozen 3.6 s, chip 2, FOLLOW pill)",
+   "6.9 (street: car passing pedestrian, HONK ring behind, chip 3, FOLLOW pill)",
+   "7.9 (car gone, HONK still crawling, FOLLOW pill)",
+   "9.2 (twist setup, raised kitchen view)",
+   "11.5 (you walking with HI in front of your face)",
+   "13.0 (card + red disclaimer)",
+   "14.4 (card + TOMORROW + FOLLOW)",
+   "14.96 (end card, loop to POV hand)"
+  ],
+  "disclaimer_caption": true,
+  "disclaimer_card": true,
+  "follow_invite": "pill 5.0-8.2 s + end card + caption",
+  "sha256": "1c9a14f631fb8cbb66793989de15cc9c8a1163e197b7a3add6a79af101785ee8",
+  "checked": "2026-12-06 EET"
+ }
+}

@@ -151,30 +151,32 @@ def tinkles(t0, dur, k=10):  # falling shards
 def pop(g=1.0, f=None):  # popcorn pop: short bright snap + small body
     n = int(0.09 * SR); tt = np.arange(n) / SR; f = f or rng.uniform(500, 1100)
     return (hp(rng.standard_normal(n), 1800) * np.exp(-tt * 90) * 0.9 + np.sin(2 * np.pi * f * tt) * np.exp(-tt * 60) * 0.6) * g
-# ---- episode 29 SFX: your heart vs a hummingbird's ----
-B29 = B
-c = B29["cuts"]   # [L2, L3, L4, L5, night, loop]
-import math as _m
-def nb(t0, bpm, off=0.0):  # next visual beat (scene.py thump phase) at or after t0
-    p = 60 / bpm; return _m.ceil((t0 + off) / p - 1e-6) * p - off
-def hum(dur, f0=42, g=1.0):  # hovering wing hum
+# ---- episode 30 SFX: if sound travelled at walking speed ----
+c = B["cuts"]   # [L2 high, L3 close, street, twist, loop]
+def chime(f=880, dur=0.6):  # the word leaving / arriving: soft bell
     n = int(dur * SR); tt = np.arange(n) / SR
-    x = sum(np.sin(2 * np.pi * f0 * h * tt) / h for h in (1, 2, 3, 4)) + bp(rng.standard_normal(n), 150, 900) * 0.6
-    return x * np.clip(tt / 0.1, 0, 1) * np.clip((dur - tt) / 0.1, 0, 1) * g
-def flutter(t0, t1, rate=20, g=0.10):  # the bird's heart: tiny fast ticks
-    t = t0
-    while t < t1: put(sfx, thud(0.04, 180), t, g); t += 1 / rate
-heartbeat(nb(0.0, 70), c[0], 70, 70)                       # your heart at the hook
-put(sfx, hum(c[0] - 0.05, 42, 0.10), 0.05)
-put(sfx, hum(c[1] - c[0], 42, 0.20), c[0]); flutter(c[0], c[1], 20, 0.12)      # L2 close on the bird
-heartbeat(nb(c[1], 70), c[2], 70, 70)                        # L3 your chest
-counter(B29["fill0"], B29["fill1"], 18, 900, 2100, 0.12)                      # L4 tube fills
-put(sfx, beep(2400, 0.10), B29["fill1"], 0.18)
-put(sfx, hum(c[3] - c[2], 42, 0.18), c[2]); put(sfx, sizzle(c[3] - c[2]), c[2], 0.10)   # L5 heat leaving
-put(sfx, wind(c[5] - c[4], 0.5), c[4], 0.25); put(sfx, shimmer(0.8), c[4], 0.25)        # night falls
-heartbeat(nb(B29["slow_bird"], 48, 0.4), c[5] - 0.1, 48, 48)     # its heart now slower than yours
-put(sfx, hum(DUR - c[5], 42, 0.10), c[5]); heartbeat(nb(c[5], 70), DUR, 70, 70)
-for t_cut in c[:5]:
+    return (np.sin(2 * np.pi * f * tt) + 0.4 * np.sin(2 * np.pi * 2 * f * tt)) * np.exp(-tt * 6)
+def horn(dur=0.5, g=1.0):  # car horn: two detuned square-ish tones, muffled
+    n = int(dur * SR); tt = np.arange(n) / SR
+    x = np.tanh(3 * np.sin(2 * np.pi * 420 * tt)) + np.tanh(3 * np.sin(2 * np.pi * 500 * tt))
+    return lp(x, 2500) * np.clip(tt / 0.02, 0, 1) * np.clip((dur - tt) / 0.05, 0, 1) * g
+def engine(dur):  # pass-by: rising then falling low noise
+    n = int(dur * SR); tt = np.arange(n) / SR
+    return lp(rng.standard_normal(n), 400) * 2.0 * np.exp(-((tt - dur * 0.45) / (dur * 0.22)) ** 2)
+def step(g=1.0):
+    n = int(0.12 * SR); tt = np.arange(n) / SR
+    return (lp(rng.standard_normal(n), 900) * np.exp(-tt * 45) + np.sin(2 * np.pi * 90 * tt) * np.exp(-tt * 35)) * g
+put(sfx, chime(880), B["hello"], 0.20)                              # HELLO leaves you
+for k in range(int((B["arrive"] - B["hello"]) / 0.5) + 1):        # timer ticks while it crawls
+    put(sfx, tick(), B["hello"] + 0.5 * k, 0.10)
+put(sfx, chime(1320, 0.8), B["arrive"], 0.28)                      # ... and finally arrives
+put(sfx, engine(1.6), B["car_pass"] - 0.75, 0.35)                  # car passes first
+put(sfx, horn(0.45, 0.35), c[3] - 0.30)                            # its honk only now, too late
+t = B["walk"]
+while t < B["walk_end"]:
+    put(sfx, step(0.35), t); t += 0.55
+put(sfx, chime(1320, 0.8), B["walk_end"], 0.25)                    # you + HI arrive together
+for t_cut in c[:4]:
     put(sfx, whoosh(0.35, 1800, 500, False), t_cut - 0.15, 0.08)
 put(sfx, thud(0.4, 60), CARD_START, 0.6); put(sfx, whoosh(0.3, 800, 3000), CARD_START - 0.25, 0.2)
 amb = lp(rng.standard_normal(N), 300) * 0.010

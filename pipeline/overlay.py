@@ -10,21 +10,21 @@ def font(w, s): return ImageFont.truetype(F + f"Inter-{w}.otf", s)
 AMBER = (255, 176, 46); WHITE = (255, 255, 255); INK = (18, 12, 6)
 
 # ---- per-episode content: the only block to change for a new episode ----
-EP_NUM = 29   # CORE V6 (lane A), E22 r3
-TITLE = ["YOUR HEART VS", "A HUMMINGBIRD'S"]
+EP_NUM = 30   # CORE V5 (lane E), E22 hand constant
+TITLE = ["IF SOUND MOVED", "AT WALKING SPEED"]
 FACTS = [  # (start, end, text) — times match the narration lines
-    (2.25, 4.05, "HUMMINGBIRD: UP TO ≈ 1,200 BEATS/MIN"),
-    (6.30, 8.05, "SAME 100,800 BEATS: YOU 24 H · IT 84 MIN"),
-    (11.85, 13.75, "TORPOR: AS LOW AS ≈ 50 BEATS/MIN"),
+    (2.40, 4.05, "SOUND: 343 m/s → 1.4 m/s (WALKING)"),
+    (4.25, 6.10, "5 m ÷ 1.4 m/s ≈ 3.6 s"),
+    (6.40, 8.55, "CAR AT 50 km/h ≈ 10× WALKING SPEED"),
 ]
-CARD_SUB = "Lasiewski 1964, Physiol. Zool. 37:212 · Mayo Clinic"
-CARD = [("Hummingbird (max)", "1,200 /min", "excited bird, highest rate recorded"),
-        ("Your resting heart", "60–100 /min", "normal adult · 70/min = 100,800 a day"),
-        ("Torpid hummingbird", "48 /min", "at 7 °C air, on a cold night"),
+CARD_SUB = "HyperPhysics (GSU) · UK DMRB walking speed"
+CARD = [("Speed of sound", "343 m/s", "dry air at 20 °C · ≈ 1,235 km/h"),
+        ("Walking speed", "≈ 1.4 m/s", "typical adult · ≈ 5 km/h"),
+        ("Across 5 m", "0.015 s → 3.6 s", "real sound vs walking-speed sound"),
        ]
-DISCLAIMER = "Don't try this: never catch or handle a wild hummingbird."
-DISC_COLOR = (255, 120, 90)   # red "Don't try this." (E24 green only for harmless self-tests)
-NEXT = "TOMORROW: SOUND AT WALKING SPEED"   # binds TIL-30 = V5
+DISCLAIMER = "Don't try this: never step into a road to race a car."
+DISC_COLOR = (255, 120, 90)   # red "Don't try this."
+NEXT = "TOMORROW: THE MICROWAVE MYTH"   # binds TIL-31 = X1-d (E27)
 NEXT_START = 13.85
 
 # ---- follow invite (Claudio, 20 Nov 2026: "invite the viewer to subscribe to the channel") — house rule, every reel ----

@@ -1,11 +1,11 @@
-"""The Impossible Lab #29 - your heart at a hummingbird's pace (CORE V6, lane A, E22 r3).
+"""The Impossible Lab TIL-26 - could you catch your phone before it hits the floor? (EXPLORE X3-a, lane A, E24 self-test).
 Usage: python3 scene.py [start end [step]] | [f1,f2,...] | [f]  [--force]   (no args = all frames)
 """
 import bpy, addon_utils, math, random, sys, os, json, time
 from mathutils import Vector
 from config import FPS, FRAMES as N, DUR
 
-random.seed(29)
+random.seed(26)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 addon_utils.enable("cycles", default_set=True)
 S = bpy.context.scene
@@ -138,263 +138,244 @@ def open_cyl(loc, r, d, m, name, thick=0.006, verts=40):
     bpy.ops.object.mode_set(mode="OBJECT")
     if thick > 0.0045:
         sol = o.modifiers.new("shell", "SOLIDIFY"); sol.thickness = thick
-    return o
 
 
-def pane_mat(name):
-    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree
-    for n in list(nt.nodes):
-        if n.type != "OUTPUT_MATERIAL": nt.nodes.remove(n)
-    out = next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL")
-    tr = nt.nodes.new("ShaderNodeBsdfTransparent"); tr.inputs[0].default_value = (0.95, 0.98, 0.99, 1)
-    gl = nt.nodes.new("ShaderNodeBsdfGlossy"); gl.inputs["Roughness"].default_value = 0.05; gl.inputs["Color"].default_value = (0.8, 0.85, 0.9, 1)
-    fr = nt.nodes.new("ShaderNodeLayerWeight"); fr.inputs["Blend"].default_value = 0.2
-    pw = nt.nodes.new("ShaderNodeMath"); pw.operation = "POWER"; pw.inputs[1].default_value = 4.0
-    ml = nt.nodes.new("ShaderNodeMath"); ml.operation = "MULTIPLY"; ml.inputs[1].default_value = 0.35
-    nt.links.new(fr.outputs["Facing"], pw.inputs[0]); nt.links.new(pw.outputs[0], ml.inputs[0])
-    mx = nt.nodes.new("ShaderNodeMixShader"); nt.links.new(ml.outputs[0], mx.inputs[0])
-    nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(gl.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs[0])
-    return m
-
-# ================= episode 29: your heart vs a hummingbird's (CORE V6, lane A, E22 r3 hand on chest) =================
-# Hook (t = 0): a see-through anatomy bust on a lab counter, YOUR hand flat on its chest over a slowly thumping red heart;
-# a hummingbird hovers beside it, its tiny heart strobing. L2 close on the bird (1,200/min). L3 close on your chest (70).
-# L4 set B: two tubes of the same 100,800 beats: the bird's fills in 1.5 s ("84 MIN"), yours barely starts ("24 H").
-# L5 close on the bird at a flower, orange heat sparks leaving its body. L6 night falls (blue), bird perches on a twig,
-# frost. L7 wide: its heart now thumps slower than yours (≈ 50 vs 70). After the card: day hook framing again (loop).
-M_WALL = mat("wall", (0.10, 0.12, 0.15), 0.9)
-M_FLOOR = noise_mat("floor", (0.05, 0.05, 0.06), (0.09, 0.09, 0.10), 3.0, 0.6)
-M_CTR = noise_mat("counter", (0.05, 0.05, 0.055), (0.11, 0.11, 0.12), 40.0, 0.35)
-M_CAB = mat("cab", (0.10, 0.16, 0.20), 0.5)
-M_STAND = mat("stand", (0.03, 0.03, 0.035), 0.3, 0.6)
-def body_mat(name):
-    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree
-    for n in list(nt.nodes):
-        if n.type != "OUTPUT_MATERIAL": nt.nodes.remove(n)
-    out = next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL")
-    tr = nt.nodes.new("ShaderNodeBsdfTransparent"); tr.inputs[0].default_value = (0.90, 0.95, 1.0, 1)
-    em = nt.nodes.new("ShaderNodeEmission"); em.inputs[0].default_value = (0.55, 0.80, 1.0, 1); em.inputs[1].default_value = 1.2
-    fr = nt.nodes.new("ShaderNodeLayerWeight"); fr.inputs["Blend"].default_value = 0.3
-    pw = nt.nodes.new("ShaderNodeMath"); pw.operation = "POWER"; pw.inputs[1].default_value = 2.5
-    ml = nt.nodes.new("ShaderNodeMath"); ml.operation = "MULTIPLY"; ml.inputs[1].default_value = 0.75
-    nt.links.new(fr.outputs["Facing"], pw.inputs[0]); nt.links.new(pw.outputs[0], ml.inputs[0])
-    mx = nt.nodes.new("ShaderNodeMixShader"); nt.links.new(ml.outputs[0], mx.inputs[0])
-    nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(em.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs[0])
-    return m
-M_BODY = body_mat("body")
-M_PANE = pane_mat("pane")
-M_SKIN = mat("skin", (0.55, 0.36, 0.25), 0.55)
-M_NAIL = mat("nail", (0.85, 0.70, 0.64), 0.3)
-M_HEART = mat("heart", (0.8, 0.02, 0.03), 0.4, 0, (1.0, 0.05, 0.04), 3.0)
-M_HEARTB = mat("heartb", (0.8, 0.02, 0.03), 0.4, 0, (1.0, 0.05, 0.04), 3.0)
-HEM, HEMB = bsdf(M_HEART).inputs["Emission Strength"], bsdf(M_HEARTB).inputs["Emission Strength"]
-M_GREEN = mat("bgreen", (0.05, 0.45, 0.22), 0.25, 0.55)
-M_BELLY = mat("bbelly", (0.80, 0.80, 0.76), 0.6)
-M_THROAT = mat("throat", (0.75, 0.04, 0.20), 0.2, 0.6)
-M_BEAK = mat("beak", (0.03, 0.03, 0.03), 0.4)
-M_WING = mat("wing", (0.10, 0.18, 0.14), 0.5)
-M_WINGB = liquid("wingblur", (0.92, 0.96, 0.94), (0.3, 0.4, 0.35), 0.06)
-M_EYE = mat("eye", (0.01, 0.01, 0.01), 0.1)
-M_PETAL = mat("petal", (0.85, 0.10, 0.45), 0.5)
-M_STEM = mat("stem", (0.10, 0.35, 0.10), 0.6)
-M_TWIG = mat("twig", (0.25, 0.15, 0.08), 0.8)
-M_FIRE = mat("spark", (1.0, 0.45, 0.05), 0.5, 0, (1.0, 0.45, 0.05), 6.0)
-M_FROST = mat("frostp", (0.9, 0.95, 1.0), 0.3, 0, (0.8, 0.9, 1.0), 2.0)
-M_RED = mat("redfill", (0.7, 0.02, 0.03), 0.3, 0, (1.0, 0.05, 0.04), 1.6)
+# ================= TIL-30: if sound travelled at walking speed (CORE V5, lane E, E22 POV hand constant) =================
+# Hook (t = 0): POV in a kitchen, YOUR hand waves at a friend 5 m away; an amber "HELLO" leaves you and crawls across the
+# floor at 1.4 m/s (floor rings = the wavefront), a camera-locked timer counts. L2: raised 3/4 view from behind you:
+# the word is barely 2 m out. L3: it reaches the friend at 3.6 s, she waves back, timer freezes. L4: street set: a car
+# honks, drives past a pedestrian (you) and is gone while "HONK" is still crawling 3 m away. L5/L6: back in the kitchen,
+# you walk toward the friend while saying "HI": the word rides in front of your face and arrives with you. Loop: POV hook.
+SOUND = 1.4
+M_WALL = mat("wall", (0.62, 0.58, 0.50), 0.9)
+M_FLOOR = noise_mat("floor", (0.42, 0.30, 0.19), (0.56, 0.42, 0.28), 3.0, 0.5)
+M_CAB = mat("cab", (0.16, 0.30, 0.30), 0.6)
+M_TOP = mat("top", (0.85, 0.83, 0.78), 0.35)
+M_FRIDGE = mat("fridge", (0.80, 0.82, 0.84), 0.3, 0.3)
+M_SKIN = mat("skin", (0.42, 0.26, 0.17), 0.55)
+M_SKIN2 = mat("skin2", (0.62, 0.42, 0.30), 0.55)
+M_SLEEVE = mat("sleeve", (0.08, 0.16, 0.32), 0.8)
+M_SLEEVE2 = mat("sleeve2", (0.55, 0.12, 0.12), 0.8)
+M_PANTS = mat("pants", (0.10, 0.10, 0.12), 0.8)
+M_RING = mat("ring", (1.0, 0.55, 0.08), 0.4, 0, (1.0, 0.55, 0.08), 6.0)
+M_AMB = mat("lbla", (1.0, 0.55, 0.08), 0.4, 0, (1.0, 0.5, 0.06), 4.0)
 M_WHITE = mat("lblw", (1, 1, 1), 0.4, 0, (1, 1, 1), 3.0)
-M_AMB = mat("lbla", (1.0, 0.55, 0.08), 0.4, 0, (1.0, 0.5, 0.06), 3.0)
-M_CYAN = mat("lblc", (0.4, 0.8, 1.0), 0.4, 0, (0.4, 0.8, 1.0), 3.0)
+M_PLATE = mat("lplate", (0.02, 0.02, 0.03), 0.6)
+M_TAPE = mat("tape", (1, 1, 1), 0.5, 0, (1, 1, 1), 1.2)
+M_ROAD = noise_mat("road", (0.07, 0.07, 0.08), (0.12, 0.12, 0.13), 6.0, 0.8)
+M_WALK = mat("walk", (0.45, 0.44, 0.42), 0.8)
+M_GRASS = noise_mat("grass", (0.10, 0.25, 0.06), (0.18, 0.36, 0.10), 3.0, 0.9)
+M_CAR = mat("car", (0.85, 0.12, 0.08), 0.3, 0.4)
+M_GLASS = mat("glass", (0.05, 0.08, 0.12), 0.1)
+M_TYRE = mat("tyre", (0.02, 0.02, 0.02), 0.8)
+M_LINE = mat("rline", (0.9, 0.9, 0.85), 0.6)
+M_TABLE = mat("table", (0.45, 0.30, 0.18), 0.5)
 
 world = bpy.data.worlds.new("w"); S.world = world; world.use_nodes = True
-WBG = world.node_tree.nodes["Background"]; WBG.inputs[0].default_value = (0.20, 0.22, 0.26, 1); WBG.inputs[1].default_value = 0.5
+WBG = world.node_tree.nodes["Background"]; WBG.inputs[0].default_value = (0.55, 0.65, 0.80, 1); WBG.inputs[1].default_value = 0.6
 S.view_settings.exposure = -0.3
 
-# ---------- timing ----------
-t2, t3, t4, t5, t6, t7 = (L[i]["start"] for i in range(2, 8))
+t2, t3, t4, t5, t6 = (L[i]["start"] for i in range(2, 7))
 tc = CARD_START
-T_LOOP = tc + 0.25
+T_LOOP = 14.0
+T_HELLO = 0.55                      # the word leaves you
+D = 5.0                             # you -> friend
+T_ARR = T_HELLO + D / SOUND         # 4.12 s
 def clamp01(x): return max(0.0, min(1.0, x))
-def night(t): return t6 - 0.05 <= t < T_LOOP
 
-# ---------- set A: lab counter, bust, bird ----------
-bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, 0)); g = bpy.context.object; g.scale = (30, 30, 1); link(g, M_FLOOR)
-box((1.5, 0.85, 1.5), (9, 0.05, 3), M_WALL, "wall")
-box((0, 0.15, 0.45), (1.6, 0.9, 0.86), M_CAB, "cabA")
-box((0, 0.15, 0.88), (1.66, 0.94, 0.04), M_CTR, "ctrA")
-TC = V((-0.22, 0.0, 1.28))                                   # torso centre
-cyl((TC.x, 0, 0.94), 0.10, 0.04, M_STAND, "base")
-cyl((TC.x, 0, 0.99), 0.025, 0.10, M_STAND, "post")
-tor = sphere(TC, 1.0, M_BODY, "torso", seg=40); tor.scale = (0.19, 0.115, 0.29); noshadow(tor)
-for sx in (-1, 1):
-    sh = sphere(TC + V((sx * 0.17, 0, 0.21)), 0.075, M_BODY, "shoulder", seg=24); noshadow(sh)
-nk = cyl(TC + V((0, 0, 0.33)), 0.05, 0.10, M_BODY, "neck"); noshadow(nk)
-hd = sphere(TC + V((0, 0, 0.47)), 1.0, M_BODY, "head", seg=32); hd.scale = (0.085, 0.095, 0.11); noshadow(hd)
-def heart_obj(name, m, size):
-    e = empty(name)
-    for sx in (-1, 1):
-        sphere((sx * 0.28, 0, 0.18), 0.36, m, name + "_lobe", e, 20)
-    bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=0.62, radius2=0.02, depth=0.85, location=(0, 0, -0.25), rotation=(math.pi, 0, 0))
-    c = bpy.context.object; bpy.ops.object.shade_smooth(); link(c, m, e)
-    e["size"] = size
-    return e
-HEART = heart_obj("hheart", M_HEART, 0.075); HEART.location = TC + V((0.065, -0.01, 0.06)); HEART.rotation_euler = (0, math.radians(-15), 0)
-# your hand flat on the chest, just above-left of the heart (person's right hand crossing over)
-HAND = empty("hand")
-PALM = TC + V((0.025, -0.118, 0.15))
-pm = sphere(PALM, 1.0, M_SKIN, "palm", HAND, 20); pm.scale = (0.048, 0.016, 0.055); pm.rotation_euler = (0, math.radians(-35), 0)
-for k, (dx, dz, ln) in enumerate(((-0.030, 0.045, 0.060), (-0.010, 0.055, 0.070), (0.012, 0.058, 0.068), (0.032, 0.050, 0.055))):
-    a = PALM + V((dx, -0.004, dz)); b = a + V((0.40, 0, 0.92)).normalized() * ln
-    cyl_between(a, b, 0.0085, M_SKIN, HAND, "finger", True, 10)
-    nl = sphere(b + V((0, -0.006, -0.004)), 1.0, M_NAIL, "nail", HAND, 8); nl.scale = (0.006, 0.002, 0.007)
-cyl_between(PALM + V((-0.035, -0.006, -0.035)), PALM + V((-0.005, -0.012, 0.0)), 0.010, M_SKIN, HAND, "thumb", True, 10)
-WRIST = PALM + V((-0.06, -0.012, -0.05))
-cyl_between(PALM + V((-0.02, -0.006, -0.02)), WRIST, 0.024, M_SKIN, HAND, "wrist", True, 14)
-ELB = TC + V((-0.27, -0.12, -0.10))
-cyl_between(WRIST, ELB, 0.033, M_SKIN, HAND, "forearm", True, 16)
-cyl_between(ELB, TC + V((-0.19, -0.01, 0.20)), 0.040, M_SKIN, HAND, "upperarm", True, 16)
-# hummingbird (~1.5x life size for readability)
-B0 = V((0.17, -0.08, 1.40))
-BIRD = empty("bird", B0); BIRD.scale = (1.6, 1.6, 1.6)
-bd = sphere((0, 0, 0), 1.0, M_GREEN, "bbody", BIRD, 24); bd.scale = (0.050, 0.026, 0.026); bd.rotation_euler = (0, math.radians(30), 0)
-bl = sphere((-0.002, -0.010, -0.010), 1.0, M_BELLY, "belly", BIRD, 16); bl.scale = (0.036, 0.018, 0.016); bl.rotation_euler = (0, math.radians(30), 0)
-hb = sphere((-0.045, 0, 0.032), 0.022, M_GREEN, "bhead", BIRD, 20)
-th = sphere((-0.040, -0.010, 0.018), 1.0, M_THROAT, "throat", BIRD, 12); th.scale = (0.016, 0.012, 0.010)
-for sy in (-1, 1): sphere((-0.055, sy * 0.016, 0.040), 0.0045, M_EYE, "eye", BIRD, 8)
-cyl_between((-0.065, 0, 0.032), (-0.135, 0, 0.022), 0.0025, M_BEAK, BIRD, "beak", False, 8)
-tl = box((0.058, 0, -0.032), (0.040, 0.020, 0.004), M_GREEN, "tail", BIRD); tl.parent = BIRD; tl.rotation_euler = (0, math.radians(35), 0)
-WINGS = []
-for sy in (-1, 1):
-    piv = empty("wpiv", (0.005, sy * 0.022, 0.020), BIRD)
-    w = sphere((0, 0, 0.045), 1.0, M_WING, "wing", piv, 12); w.scale = (0.018, 0.003, 0.048)
-    wb = sphere((0, 0, 0.040), 1.0, M_WINGB, "wingblur", piv, 12); wb.scale = (0.045, 0.002, 0.042); noshadow(wb)
-    WINGS.append((piv, sy, w, wb))
-BHEART = heart_obj("bheart", M_HEARTB, 0.018); BHEART.parent = BIRD; BHEART.location = (-0.015, -0.040, 0.002)
-# flower (L5) and twig (night)
-FLW = empty("flower", B0 + V((-0.245, 0.0, 0.02)))
-bpy.ops.mesh.primitive_cone_add(vertices=24, radius1=0.022, radius2=0.004, depth=0.06, location=(0, 0, 0), rotation=(0, math.radians(-90), 0))
-fc = bpy.context.object; bpy.ops.object.shade_smooth(); link(fc, M_PETAL, FLW)
-cyl_between((0.02, 0, -0.01), (0.06, 0.02, -0.40), 0.004, M_STEM, FLW, "stem", False, 8)
-TWIG = empty("twig")
-cyl_between(B0 + V((0.50, 0.03, -0.075)), B0 + V((-0.06, 0.01, -0.052)), 0.007, M_TWIG, TWIG, "twig", True, 10)
-cyl_between(B0 + V((0.24, 0.02, -0.065)), B0 + V((0.30, 0.02, 0.05)), 0.005, M_TWIG, TWIG, "twig2", True, 8)
-SPARKS = []
-for k in range(16):
-    s_ = sphere((0, 0, 0), 1.0, M_FIRE, "spark", seg=8); noshadow(s_)
-    a = random.uniform(0, 2 * math.pi); e_ = random.uniform(-0.6, 0.9)
-    SPARKS.append((s_, V((math.cos(a) * math.cos(e_), -abs(math.sin(a)) * 0.5 * math.cos(e_), math.sin(e_))) * 1.6, random.uniform(0, 0.8)))
-FROST = []
-for k in range(40):
-    p = sphere((0, 0, 0), random.uniform(0.0015, 0.003), M_FROST, "frost", seg=6); noshadow(p)
-    FROST.append((p, V((random.uniform(-0.45, 0.45), random.uniform(-0.25, 0.10), random.uniform(1.15, 1.70))), random.uniform(0, 3)))
+# ---------- kitchen (you at y = 0, friend at y = 5) ----------
+bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 2.5, 0)); g = bpy.context.object; g.scale = (6, 12, 1); link(g, M_FLOOR)
+box((0, 7.0, 1.5), (6, 0.1, 3), M_WALL, "wallB")
+box((-2.3, 2.5, 1.5), (0.1, 12, 3), M_WALL, "wallL")
+box((2.3, 2.5, 1.5), (0.1, 12, 3), M_WALL, "wallR")
+for k in range(6):
+    box((-1.95, 0.6 + k * 0.95, 0.45), (0.6, 0.9, 0.9), M_CAB, "cab")
+box((-1.93, 3.0, 0.915), (0.66, 5.8, 0.04), M_TOP, "worktop")
+box((-1.95, 6.4, 0.95), (0.7, 0.7, 1.9), M_FRIDGE, "fridge")
+for k in range(4):
+    box((-2.2, 0.8 + k * 1.3, 1.85), (0.15, 1.15, 0.6), M_CAB, "wallcab")
+box((1.7, 3.0, 0.38), (0.8, 1.6, 0.04), M_TABLE, "tabletop"); box((1.7, 3.0, 0.18), (0.08, 0.08, 0.36), M_TABLE, "tleg")
+# 5 m tape on the floor
+TAPE = [box((0.35, D / 2, 0.003), (0.03, D, 0.004), M_TAPE, "tape")]
+for k in range(6):
+    TAPE.append(box((0.35, k * 1.0, 0.003), (0.16, 0.03, 0.004), M_TAPE, "tapetick"))
+L_5M = label("5 m", (0.55, 2.5, 0.02), 0.22, M_WHITE, "LEFT", rot=(0, 0, math.radians(90)))
 
-# ---------- set B: same 100,800 beats in two tubes (x = 3) ----------
-BX = 3.0
-box((BX, 0.15, 0.45), (1.2, 0.9, 0.86), M_CAB, "cabB")
-box((BX, 0.15, 0.88), (1.26, 0.94, 0.04), M_CTR, "ctrB")
-TUB_H, TUB_R, TZ0 = 0.30, 0.05, 0.92
-XY, XB = BX - 0.13, BX + 0.13
-FILLS = []
-for x in (XY, XB):
-    o = open_cyl((x, 0, TZ0 + TUB_H / 2), TUB_R, TUB_H, M_PANE, "tube", 0.0); o.visible_shadow = False
-    cyl((x, 0, TZ0 - 0.005), TUB_R + 0.01, 0.01, M_STAND, "tbase")
-    cyl((x, 0, TZ0 + TUB_H + 0.002), TUB_R + 0.004, 0.004, M_WHITE, "fullmark")
-    fl = cyl((x, 0, TZ0), TUB_R - 0.006, 1.0, M_RED, "fill"); fl.data.transform(__import__("mathutils").Matrix.Translation((0, 0, 0.5)))
-    FILLS.append(fl)
-HY = heart_obj("tubeheartY", M_HEART, 0.030); HY.location = (XY, -0.02, TZ0 + TUB_H + 0.045)
-HB = heart_obj("tubeheartB", M_HEARTB, 0.030); HB.location = (XB, -0.02, TZ0 + TUB_H + 0.045)
-T_FILL0, T_FILL1 = t4 + 0.25, t4 + 1.55            # the bird's tube: 84 min of beats
-def fill_frac(t, who):
-    u = clamp01((t - T_FILL0) / (T_FILL1 - T_FILL0))
-    return u if who == "B" else u * 84 / 1440        # yours: same clock time, 5.8 % of a day
-# ---------- labels ----------
-L_YOU = label("YOU ≈ 70/MIN", (-0.13, -0.16, 1.62), 0.030, M_WHITE)
-L_BIRD = label("HUMMINGBIRD ≈ 1,200/MIN", (0.14, -0.12, 1.30), 0.020, M_AMB)
-L_SAME = label("SAME 100,800 BEATS", (BX, -0.02, TZ0 + TUB_H + 0.11), 0.026, M_WHITE)
-L_TY = label("YOU: 24 H", (XY, -0.08, TZ0 + 0.14), 0.022, M_WHITE)
-L_TB = label("IT: 84 MIN", (XB, -0.08, TZ0 + 0.14), 0.022, M_AMB)
-L_HEAT = label("TINY BODY = LOSES HEAT FAST", (0.06, -0.14, 1.53), 0.014, M_AMB)
-L_BN = label("IT ≈ 50/MIN", (0.16, -0.12, 1.30), 0.030, M_CYAN)
-L_YN = label("YOU ≈ 70/MIN", (-0.13, -0.16, 1.62), 0.030, M_WHITE)
-TRACKED = ((L_YOU, 12), (L_BIRD, 22), (L_SAME, 18), (L_TY, 9), (L_TB, 10), (L_HEAT, 27), (L_BN, 11), (L_YN, 12))
+# ---------- people ----------
+def person(name, mskin, mshirt, face=1):
+    root = empty(name)
+    torso = cyl((0, 0, 1.10), 0.17, 0.62, mshirt, name + "torso", parent=root); torso.scale = (1.0, 0.65, 1.0)
+    sphere((0, 0, 1.56), 0.115, mskin, name + "head", root)
+    sphere((0, 0, 1.41), 0.05, mskin, name + "neck", root)
+    legs, arms = [], []
+    for sx in (-0.08, 0.08):
+        hp_ = empty(name + "hip", (sx, 0, 0.80), root)
+        cyl_between((0, 0, 0), (0, 0, -0.78), 0.065, M_PANTS, hp_, name + "leg", verts=10)
+        legs.append(hp_)
+    for sx in (-0.21, 0.21):
+        sh = empty(name + "sh", (sx, 0, 1.36), root)
+        cyl_between((0, 0, 0), (0, 0, -0.55), 0.05, mshirt, sh, name + "arm", verts=10)
+        sphere((0, 0, -0.60), 0.055, mskin, name + "hand", sh)
+        arms.append(sh)
+    return root, legs, arms
+FR, FR_LEGS, FR_ARMS = person("friend", M_SKIN2, M_SLEEVE2)
+FR.location = (0, D, 0); FR.rotation_euler = (0, 0, math.pi)
+ME, ME_LEGS, ME_ARMS = person("me", M_SKIN, M_SLEEVE)
+
+# ---------- POV hand (E22) ----------
+def make_hand(name, mskin, msleeve):
+    root = empty(name)
+    palm = sphere((-0.045, 0, 0), 1.0, mskin, name + "palm", root, 18); palm.scale = (0.050, 0.022, 0.042)
+    for k, dz in enumerate((0.030, 0.010, -0.010, -0.028)):
+        ln = 0.075 if k in (1, 2) else 0.062
+        cyl_between((-0.088, 0, dz), (-0.088 - ln, 0, dz * 1.3), 0.0085, mskin, root, name + "finger", verts=10)
+    cyl_between((-0.04, -0.01, -0.035), (-0.075, -0.012, -0.075), 0.0095, mskin, root, name + "thumb", verts=10)
+    cyl_between((0.0, 0, 0), (0.42, 0.0, 0.0), 0.036, msleeve, root, name + "arm", verts=16)
+    return root
+HAND = make_hand("hand", M_SKIN, M_SLEEVE)
+
+# ---------- sound: floor rings + the word ----------
+def torus(name, r_minor, m):
+    bpy.ops.mesh.primitive_torus_add(major_radius=1.0, minor_radius=r_minor, major_segments=96, minor_segments=8)
+    o = bpy.context.object; o.name = name; link(o, m); noshadow(o); return o
+RINGS = [torus("ring", 0.012, M_RING) for _ in range(3)]
+HELLO = label("HELLO", (0, 0, 0), 0.30, M_AMB)
+HI = label("HI", (0, 0, 0), 0.26, M_AMB)
+L_ARR = label("3.6 s", (0, 0, 0), 0.30, M_AMB)
+L_SAME = label("1.4 m/s", (0, 0, 0), 0.20, M_WHITE)
+L_WALK = label("1.4 m/s", (0, 0, 0), 0.20, M_WHITE)
+
+# ---------- street set (x offset 40) ----------
+X0 = 40.0
+bpy.ops.mesh.primitive_plane_add(size=1, location=(X0, 0, 0.0)); o = bpy.context.object; o.scale = (40, 7, 1); link(o, M_ROAD)
+bpy.ops.mesh.primitive_plane_add(size=1, location=(X0, 5.0, 0.06)); o = bpy.context.object; o.scale = (40, 3, 1); link(o, M_WALK)
+bpy.ops.mesh.primitive_plane_add(size=1, location=(X0, 12.0, 0.02)); o = bpy.context.object; o.scale = (40, 11, 1); link(o, M_GRASS)
+bpy.ops.mesh.primitive_plane_add(size=1, location=(X0, -5.0, 0.06)); o = bpy.context.object; o.scale = (40, 3, 1); link(o, M_WALK)
+bpy.ops.mesh.primitive_plane_add(size=1, location=(X0, -14.0, 0.02)); o = bpy.context.object; o.scale = (40, 15, 1); link(o, M_GRASS)
+for k in range(-6, 7):
+    box((X0 + k * 3.0, 0.0, 0.005), (1.5, 0.12, 0.01), M_LINE, "dash")
+for k in range(-4, 5):
+    box((X0 + k * 4.0 + 1, 9.5, 1.0), (2.6, 2.0, 2.0), M_CAB if k % 2 else M_WALL, "house")
+CAR = empty("car")
+box((0, 0, 0.55), (4.2, 1.8, 0.7), M_CAR, "carbody", CAR)
+box((-0.2, 0, 1.15), (2.2, 1.6, 0.6), M_GLASS, "carcab", CAR)
+for sx in (-1.35, 1.35):
+    for sy in (-0.9, 0.9):
+        cyl((sx, sy, 0.34), 0.34, 0.25, M_TYRE, "tyre", rot=(math.pi / 2, 0, 0), parent=CAR)
+CAR.rotation_euler = (0, 0, 0)
+PED, PED_LEGS, PED_ARMS = person("ped", M_SKIN, M_SLEEVE)
+PED.location = (X0, -4.4, 0.06); PED.rotation_euler = (0, 0, 0)
+HONK = label("HONK", (0, 0, 0), 0.9, M_AMB)
+SRINGS = [torus("sring", 0.06, M_RING) for _ in range(3)]
+V_CAR = 13.9                        # 50 km/h
+X_HONK = -6.0; T_HONK = t4 + 0.15
+def car_x(t): return X_HONK + V_CAR * (t - T_HONK)
+
 # ---------- lights ----------
-key = bpy.data.objects.new("key", bpy.data.lights.new("key", "AREA")); key.data.energy = 200; key.data.size = 1.5
-key.data.color = (1.0, 0.95, 0.88); key.location = (0.8, -1.4, 2.3); key.rotation_euler = (math.radians(40), 0, math.radians(30)); S.collection.objects.link(key)
-fill = bpy.data.objects.new("fill", bpy.data.lights.new("fill", "AREA")); fill.data.energy = 80; fill.data.size = 2.0
-fill.data.color = (0.80, 0.88, 1.0); fill.location = (-1.0, -1.2, 1.8); fill.rotation_euler = (math.radians(55), 0, math.radians(-40)); S.collection.objects.link(fill)
-moon = bpy.data.objects.new("moon", bpy.data.lights.new("moon", "AREA")); moon.data.energy = 0; moon.data.size = 2.0
-moon.data.color = (0.45, 0.60, 1.0); moon.location = (0.6, -1.3, 2.2); moon.rotation_euler = (math.radians(40), 0, math.radians(20)); S.collection.objects.link(moon)
-keyB = bpy.data.objects.new("keyB", bpy.data.lights.new("keyB", "AREA")); keyB.data.energy = 150; keyB.data.size = 1.2
-keyB.data.color = (1.0, 0.95, 0.88); keyB.location = (BX + 0.5, -1.0, 2.0); keyB.rotation_euler = (math.radians(35), 0, math.radians(25)); S.collection.objects.link(keyB)
+def area(name, e, size, col, loc, rot):
+    o = bpy.data.objects.new(name, bpy.data.lights.new(name, "AREA")); o.data.energy = e; o.data.size = size
+    o.data.color = col; o.location = loc; o.rotation_euler = rot; S.collection.objects.link(o); return o
+area("k1", 260, 2.0, (1.0, 0.92, 0.80), (0.0, 1.0, 2.9), (0, 0, 0))
+area("k2", 260, 2.0, (1.0, 0.92, 0.80), (0.0, 4.0, 2.9), (0, 0, 0))
+area("kf", 90, 2.5, (0.8, 0.88, 1.0), (1.5, -1.5, 2.0), (math.radians(60), 0, math.radians(30)))
+sun = bpy.data.objects.new("sun", bpy.data.lights.new("sun", "SUN")); sun.data.energy = 3.5; sun.data.angle = 0.1
+sun.rotation_euler = (math.radians(40), math.radians(15), math.radians(30)); S.collection.objects.link(sun)
 
-def thump(t, bpm):
-    ph = (t * bpm / 60.0) % 1.0
-    return 1 + 0.22 * math.exp(-ph * 9) + 0.10 * math.exp(-max(ph - 0.18, 0) * 12) * (ph > 0.18)
+# ---------- animation ----------
+def walk(legs, arms, ph, amp=1.0):
+    s_ = math.sin(ph) * 0.45 * amp
+    for k, o in enumerate(legs): o.rotation_euler = (s_ if k else -s_, 0, 0)
+    for k, o in enumerate(arms): o.rotation_euler = (-s_ * 0.8 if k else s_ * 0.8, 0, 0)
+def key_rot(objs, f):
+    for o in objs: o.keyframe_insert("rotation_euler", frame=f)
+TW = t6 + 0.10                      # twist: you start walking + say HI
+Y_W0 = 1.4                          # where you start the walk
+TIMES = {}
 for f in range(0, N + 1):
-    t = f / FPS; nt_ = night(t)
-    # hearts
-    sY = thump(t, 70); HEART.scale = (HEART["size"] * sY,) * 3; HEART.keyframe_insert("scale", frame=f)
-    HEM.default_value = 2.0 + 6.0 * (sY - 1); HEM.keyframe_insert("default_value", frame=f)
-    if nt_ and t >= t6 + 0.30: sB = thump(t + 0.4, 48)
-    else: sB = 1.32 if f % 2 else 1.0                            # 1,200/min = 20 Hz -> strobe at the frame limit
-    BHEART.scale = (BHEART["size"] * sB,) * 3; BHEART.keyframe_insert("scale", frame=f)
-    HEMB.default_value = 2.0 + 6.0 * (sB - 1); HEMB.keyframe_insert("default_value", frame=f)
-    HY.scale = (HY["size"] * sY,) * 3; HY.keyframe_insert("scale", frame=f)
-    HB.scale = (HB["size"] * (1.32 if f % 2 else 1.0),) * 3; HB.keyframe_insert("scale", frame=f)
-    # bird: hover bob + wing blur by day, perched + folded at night
-    perched = nt_ and t >= t6 + 0.15
-    bob = 0 if perched else 0.004 * math.sin(2 * math.pi * 1.6 * t)
-    BIRD.location = B0 + V((0, 0, bob)); BIRD.keyframe_insert("location", frame=f)
-    for piv, sy, w, wb in WINGS:
-        if perched:
-            piv.rotation_euler = (math.radians(sy * 8), math.radians(78), 0); vis(w, True, f, (0.018, 0.003, 0.048)); vis(wb, False, f)
-        else:
-            piv.rotation_euler = (math.radians(sy * 20), math.radians(50 if f % 2 else -40), 0)
-            vis(w, True, f, (0.018, 0.003, 0.048)); vis(wb, True, f, (0.045, 0.002, 0.042))
-        piv.keyframe_insert("rotation_euler", frame=f)
-    vis(FLW, t5 - 0.05 <= t < t6 - 0.05, f)
-    vis(TWIG, nt_, f)
-    for s_, d, d0 in SPARKS:
-        s = ((t - t5 - d0) % 0.8)
-        on = t5 + d0 <= t < t6 - 0.05
-        s_.location = B0 + V((0, -0.01, 0.005)) + d * (0.03 + 0.12 * s); r = 0.004 * (1 - s / 0.8)
-        vis(s_, on, f, (r, r, r)); s_.keyframe_insert("location", frame=f)
-    for p, p0, d0 in FROST:
-        z = p0.z - ((t + d0) * 0.05) % 0.55
-        p.location = (p0.x, p0.y, z); vis(p, nt_ and t >= t6 + 0.2, f); p.keyframe_insert("location", frame=f)
-    for fl, who in zip(FILLS, "YB"):
-        fr_ = max(fill_frac(t, who), 0.0005); fl.scale = (1, 1, TUB_H * fr_); fl.keyframe_insert("scale", frame=f)
-    # labels
-    day_hook = t < t2 - 0.05 or t >= T_LOOP
-    vis(L_YOU, day_hook, f); vis(L_BIRD, day_hook, f)
-    vis(L_SAME, t4 - 0.05 <= t < t5 - 0.05, f); vis(L_TY, t4 + 0.20 <= t < t5 - 0.05, f); vis(L_TB, t4 + 0.20 <= t < t5 - 0.05, f)
-    vis(L_HEAT, t5 + 0.30 <= t < t6 - 0.05, f)
-    vis(L_BN, t7 + 0.40 <= t < T_LOOP, f); vis(L_YN, t7 + 0.40 <= t < T_LOOP, f)
-    # lights
-    setB = t4 - 0.05 <= t < t5 - 0.05
-    key.data.energy = 0 if (nt_ or setB) else 200; key.data.keyframe_insert("energy", frame=f)
-    fill.data.energy = 0 if (nt_ or setB) else 80; fill.data.keyframe_insert("energy", frame=f)
-    moon.data.energy = 120 if nt_ else 0; moon.data.keyframe_insert("energy", frame=f)
-    keyB.data.energy = 150 if setB else 0; keyB.data.keyframe_insert("energy", frame=f)
-    WBG.inputs[1].default_value = 0.12 if nt_ else 0.5; WBG.inputs[1].keyframe_insert("default_value", frame=f)
-    WBG.inputs[0].default_value = (0.05, 0.08, 0.20, 1) if nt_ else (0.20, 0.22, 0.26, 1); WBG.inputs[0].keyframe_insert("default_value", frame=f)
+    t = f / FPS
+    kitchen = not (t4 - 0.05 <= t < t5 - 0.05)
+    twist = t5 - 0.05 <= t < T_LOOP
+    # you (third person, visible in non-POV kitchen shots) and the POV hand
+    pov = t < t2 - 0.05 or t >= T_LOOP
+    if twist:
+        y_me = Y_W0 + SOUND * clamp01((t - TW) / ((D - 0.55 - Y_W0) / SOUND)) * ((D - 0.55 - Y_W0) / SOUND) if t >= TW else Y_W0
+        moving = TW <= t < TW + (D - 0.55 - Y_W0) / SOUND
+    else:
+        y_me = 0.0; moving = False
+    ME.location = (0, y_me, 0); ME.keyframe_insert("location", frame=f)
+    walk(ME_LEGS, ME_ARMS, (t - TW) * 2 * math.pi * 0.9 if moving else 0.0)
+    if not twist and t < t4:   # waving right arm in L1-L3
+        ME_ARMS[1].rotation_euler = (0, math.radians(-150 + 15 * math.sin(t * 9)), 0)
+    key_rot(ME_LEGS + ME_ARMS, f)
+    vis(ME, kitchen and not pov, f)
+    # POV hand: raised, waving, palm toward the friend
+    HAND.location = V((0.20, 0.62, 1.40)); HAND.keyframe_insert("location", frame=f)
+    HAND.rotation_euler = (math.radians(-35), math.radians(90 + 14 * math.sin(t * 8.5)), math.radians(-12)); HAND.keyframe_insert("rotation_euler", frame=f)
+    vis(HAND, pov, f)
+    # the HELLO wavefront (L1-L3); after arrival it fades on the friend
+    r = SOUND * (t - T_HELLO)
+    hello_on = kitchen and not twist and T_HELLO <= t < min(T_ARR + 0.9, t4 - 0.05) and t < T_LOOP
+    for k, o in enumerate(RINGS):
+        rk = r - 0.18 * k
+        o.location = (0, 0, 0.012); o.keyframe_insert("location", frame=f)
+        vis(o, hello_on and 0.05 < rk < D + 0.2, f, base=(max(rk, 0.01), max(rk, 0.01), 1))
+    yh = min(r, D - 0.35)
+    HELLO.location = V((0, yh, (1.45 if pov else 0.75) + 0.08 * clamp01((t - T_ARR) / 0.3))); HELLO.keyframe_insert("location", frame=f)
+    vis(HELLO, hello_on, f, base=(0.5,) * 3 if pov else (1, 1, 1))
+    L_SAME.location = V((0, yh, 0.35)); L_SAME.keyframe_insert("location", frame=f)
+    vis(L_SAME, hello_on and t < T_ARR and not pov, f)
+    vis(L_ARR, False, f)
+    L_ARR.location = V((0, D - 0.2, 2.12)); L_ARR.keyframe_insert("location", frame=f)
+    TIMES[f] = None if not (kitchen and not twist and t < t4) else max(0.0, min(t - T_HELLO, D / SOUND))
+    # friend waves back on arrival (and when you arrive in the twist)
+    wave_f = (T_ARR <= t < t4) or (twist and t >= TW + (D - 0.55 - Y_W0) / SOUND)
+    FR_ARMS[0].rotation_euler = (0, math.radians(150 - 15 * math.sin(t * 9)) if wave_f else 0, 0)
+    key_rot(FR_ARMS, f)
+    vis(FR, kitchen, f)
+    # twist: HI rides in front of your face at your speed
+    hi_on = twist and t >= TW
+    HI.location = V((0, y_me + 0.45, 1.80)); HI.keyframe_insert("location", frame=f); vis(HI, hi_on, f)
+    L_WALK.location = V((0, y_me + 0.45, 1.25)); L_WALK.keyframe_insert("location", frame=f); vis(L_WALK, hi_on and moving, f)
+    for o in TAPE + [L_5M]: vis(o, kitchen, f)
+    # street (L4)
+    street = not kitchen
+    CAR.location = V((X0 + car_x(t), -1.6, 0.0)); CAR.keyframe_insert("location", frame=f); vis(CAR, street, f)
+    vis(PED, street, f)
+    PED_ARMS[0].rotation_euler = (0, 0, 0); key_rot(PED_ARMS, f)
+    rs = SOUND * (t - T_HONK)
+    for k, o in enumerate(SRINGS):
+        rk = rs - 0.35 * k
+        o.location = (X0 + X_HONK, -1.6, 0.07); o.keyframe_insert("location", frame=f)
+        vis(o, street and rk > 0.05, f, base=(max(rk, 0.01), max(rk, 0.01), 1))
+    HONK.location = V((X0 + X_HONK + max(rs, 0.0) + 0.9, -1.6, 1.6)); HONK.keyframe_insert("location", frame=f)
+    vis(HONK, street and t >= T_HONK, f)
+
+HUD = empty("hud")
+TIMER = text("0.0 s", (-0.28, 0.30, 0), (0, 0, 0), 0.13, M_AMB, "CENTER", HUD); TIMER.data.font = FNT; noshadow(TIMER)
+TIMER_PL = box((-0.28, 0.315, -0.003), (0.40, 0.22, 0.002), M_PLATE, "timerbg", HUD); noshadow(TIMER_PL)
+TIMER_LB = text("SINCE YOU SAID IT", (-0.28, 0.385, 0), (0, 0, 0), 0.036, M_WHITE, "CENTER", HUD); TIMER_LB.data.font = FNT; noshadow(TIMER_LB)
+def upd(scene, depsgraph=None):
+    v = TIMES.get(scene.frame_current)
+    TIMER.data.body = "0.0 s" if v is None else f"{v:.1f} s"
+bpy.app.handlers.frame_change_pre.append(upd)
 
 # ---------- camera ----------
 cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); S.collection.objects.link(cam); S.camera = cam
-cam.data.sensor_fit = "VERTICAL"; cam.data.sensor_height = 24; cam.data.clip_end = 100; cam.data.clip_start = 0.01
+cam.data.sensor_fit = "VERTICAL"; cam.data.sensor_height = 24; cam.data.clip_end = 200; cam.data.clip_start = 0.02
 tgt = empty("tgt"); c = cam.constraints.new("TRACK_TO"); c.target = tgt
 c.track_axis = "TRACK_NEGATIVE_Z"; c.up_axis = "UP_Y"
 def fixed(pa, ta, pb=None, tb=None):
     pb = pb or pa; tb = tb or ta
     return (V(pa), V(ta), V(pb), V(tb))
-HOOK = fixed((0.0, -1.66, 1.44), (0.0, 0, 1.42), (0.0, -1.58, 1.44), (0.0, 0, 1.42))
+HOOK = fixed((0.0, -0.05, 1.62), (0.0, 5.0, 0.95), (0.0, 0.05, 1.62), (0.0, 5.0, 0.95))
+HIGH = fixed((1.7, -1.6, 5.4), (0.0, 2.9, 0.0), (1.6, -1.4, 5.3), (0.0, 3.0, 0.0))
 SEG = [
-    (0.0, t2 - 0.05, HOOK, 35, 35),
-    (t2 - 0.05, t3 - 0.05, fixed((0.16, -0.86, 1.46), (0.12, -0.08, 1.41), (0.15, -0.80, 1.46), (0.12, -0.08, 1.41)), 30, 30),
-    (t3 - 0.05, t4 - 0.05, fixed((-0.21, -1.00, 1.44), (-0.20, 0, 1.42), (-0.21, -0.90, 1.44), (-0.20, 0, 1.42)), 35, 35),
-    (t4 - 0.05, t5 - 0.05, fixed((BX, -1.75, 1.10), (BX, 0, 1.08), (BX, -1.66, 1.10), (BX, 0, 1.08)), 35, 35),
-    (t5 - 0.05, t6 - 0.05, fixed((0.08, -0.84, 1.46), (0.07, -0.08, 1.41), (0.08, -0.78, 1.46), (0.07, -0.08, 1.41)), 30, 30),
-    (t6 - 0.05, T_LOOP, fixed((0.0, -1.60, 1.44), (0.0, 0, 1.42), (0.0, -1.70, 1.44), (0.0, 0, 1.42)), 35, 35),
-    (T_LOOP, DUR + 0.01, HOOK, 35, 35),
+    (0.0, t2 - 0.05, HOOK, 20, 20),
+    (t2 - 0.05, t3 - 0.05, HIGH, 15, 15),
+    (t3 - 0.05, t4 - 0.05, fixed((1.4, 1.0, 2.6), (0.0, 4.6, 1.2), (1.3, 1.4, 2.5), (0.0, 4.6, 1.2)), 22, 22),
+    (t4 - 0.05, t5 - 0.05, fixed((X0 - 2.8, -16.0, 6.5), (X0 - 2.8, 0.5, -1.2), (X0 - 2.6, -15.2, 6.3), (X0 - 2.6, 0.5, -1.2)), 24, 24),
+    (t5 - 0.05, T_LOOP, fixed((1.7, -1.2, 5.2), (0.0, 3.2, 0.0), (1.6, -0.8, 5.1), (0.0, 3.4, 0.0)), 16, 16),
+    (T_LOOP, DUR + 0.01, HOOK, 20, 20),
 ]
 for f in range(0, N + 1):
     t = f / FPS
@@ -404,18 +385,18 @@ for f in range(0, N + 1):
     cam.location = p; cam.keyframe_insert("location", frame=f)
     tgt.location = q; tgt.keyframe_insert("location", frame=f)
     cam.data.lens = seg[3] + (seg[4] - seg[3]) * u; cam.data.keyframe_insert("lens", frame=f)
-
-M_PLATEL = mat("lplate", (0.02, 0.02, 0.03), 0.6)
-for o, nch in TRACKED:
+    vis(HUD, (t < t4 - 0.05) and TIMES.get(f) is not None and t < T_LOOP, f, base=(0.5 * 12 / cam.data.lens,) * 3)
+HUD.parent = cam; HUD.location = (0, 0, -0.5)
+for o, nch in ((HELLO, 5), (HI, 2), (L_ARR, 5), (L_SAME, 7), (L_WALK, 7), (HONK, 4)):
     o.rotation_euler = (0, 0, 0); cc = o.constraints.new("TRACK_TO"); cc.target = cam
     cc.track_axis = "TRACK_Z"; cc.up_axis = "UP_Y"
     sz = o.data.size; w = nch * sz * 0.72 + sz * 0.5
     bpy.ops.mesh.primitive_plane_add(size=1); pl = bpy.context.object; pl.name = o.name + "_bg"
-    pl.data.materials.append(M_PLATEL); noshadow(pl); pl.visible_glossy = False
+    pl.data.materials.append(M_PLATE); noshadow(pl); pl.visible_glossy = False
     for v in pl.data.vertices: v.co.x = v.co.x * w; v.co.y = v.co.y * sz * 1.35; v.co.z = -0.002
     pl.parent = o
-json.dump({"t_loop": T_LOOP, "t_card": tc, "cuts": [s[0] for s in SEG[1:]], "fill0": T_FILL0, "fill1": T_FILL1,
-           "sparks": t5, "night": t6 - 0.05, "slow_bird": t6 + 0.30},
+json.dump({"t_loop": T_LOOP, "t_card": tc, "cuts": [s[0] for s in SEG[1:]], "hello": T_HELLO, "arrive": T_ARR,
+           "honk": T_HONK, "car_pass": T_HONK + (-X_HONK) / V_CAR, "walk": TW, "walk_end": TW + (D - 0.55 - Y_W0) / SOUND},
           open("/home/claude/reel/beats.json", "w"), indent=1)
 
 for nm in os.environ.get("HIDE", "").split(","):

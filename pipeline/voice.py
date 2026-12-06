@@ -4,13 +4,12 @@ from kokoro_onnx import Kokoro
 from config import VOICE, VOICE_SPEED
 
 LINES = [
-    "Your heart is seventeen times slower.",
-    "A hummingbird's can hit twelve hundred a minute.",
-    "Yours: about seventy, at rest.",
-    "A day of yours? Under ninety minutes.",
-    "Tiny bodies lose heat, so it never idles.",
-    "The twist?",
-    "On cold nights, it drops below yours.",
+    "Your hello: nearly four seconds late.",
+    "Sound now moves at walking speed.",
+    "Five metres? Almost four seconds.",
+    "Outside, a passing car beats its own horn.",
+    "The weirdest part?",
+    "Walk toward them: you arrive with your words.",
 ]
 
 k = Kokoro("models/kokoro-v1.0.onnx", "models/voices-v1.0.bin")
