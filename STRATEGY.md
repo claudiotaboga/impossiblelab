@@ -940,3 +940,19 @@ NEXT BUILD INSTRUCTION (from 6 Dec 2026 weekly check): **keep current** — the 
 - Adjustment applied: none (NEXT BUILD INSTRUCTION "keep current"). Built TIL-30 = CORE V5 sound at walking speed, E22 POV hand constant, kitchen scene; end card binds TIL-31 = X1-d microwave myth (E27 r1).
 - Experiment status: E22 r3 TIL-29 live (24 h read 7 Dec), verdict 13 Dec; E27 starts TIL-31 (8 Dec post); E19 mid gate 13 Dec.
 
+
+### Production run 7 Dec 2026 (16:07 EET build run)
+Slot: filled by the guard (TIL-30 16:01:25, exec 573c69d1… SUCCESS 5 ops, FB 47f8aa53… SUCCESS 3 ops) — this run sent nothing. Stats: guard capture 7 Dec 15:01–15:02 CET (store 250779 pruned: 40 superseded snapshots deleted; listing had returned exactly 100).
+| Reel | Age | IG views / reach | Hook hold | Watch (ratio) | Shares / saves | YT |
+|---|---|---|---|---|---|---|
+| TIL-24 lightning (EXPLORE) | 168.0 h | 1,410 / 1,048 | 62.5 % | 8.4 s (56 %) | 0 / 0 | 332 |
+| TIL-25 mantis (E22 r1) | 143.9 h | 166 / 129 | 72.8 % | 8.7 s (58 %) | 0 / 0 | 1,407 |
+| TIL-26 phone (EXPLORE) | 120.0 h | 245 / 189 | 59.3 % | 7.3 s (49 %) | 0 / 0 | 1,213 |
+| TIL-27 ice warship (E22 r2) | 72.0 h | 1,738 / 1,199 | 61.6 % | 9.2 s (61 %) | 0 / 0 | 265 |
+| TIL-28 avalanche (EXPLORE) | 45.6 h | 1,415 / 1,044 | 62.2 % | 8.7 s (58 %) | 0 / 0 | 1,290 |
+| TIL-29 heart (E22 r3) | 24.0 h | 1,623 / 1,140 | 69.2 % | 9.1 s (61 %) | 0 / 0 | 1,139 |
+| TIL-30 sound (CORE) | 0 h | 0 / 0 | – | – | – | 0 |
+Totals: 58,266 views (IG 29,532 + YT channel 28,734) · IG followers 7 · YT subscribers 9 · 0 IG shares on 29 reels. Medians TIL-01..28: IG views 884, reach 670.
+Findings: (1) **E22 criterion met early** — TIL-29 1,140 reach at 24 h → 2 of 3 rounds ≥ 1,000 (r2 1,199, r3 1,140); high confidence on the threshold, low on causality (topic confound: all three upper-tier reels are winner-family topics). Formal verdict stays 13 Dec. (2) Three consecutive upper-tier reels (1,044–1,199 reach) across CORE and EXPLORE: the tier now looks set by topic family more than by slot type (medium confidence, n = 3). (3) Conversion unchanged: 0 shares, followers flat at 7 — the gap E27 targets.
+Adjustment applied: none (NEXT BUILD INSTRUCTION "keep current" + 5 Dec addendum). Built **TIL-31 = EXPLORE X1-d microwave myth in the E27 frame** (same soup, same power, same 2 min; plate vs mug; predict hook "One is still cold inside."; thermal cut-away reveal) into READY for 8 Dec 16:00; end card binds **TIL-32 = V13 paper boat vs cargo ship (CORE, lane D)**.
+Experiment status: E22 verdict 13 Dec (criterion met); E27 r1 = TIL-31 posts 8 Dec (24 h read 9 Dec); E19 mid gate 13 Dec; E25 waits for 13 Dec.
