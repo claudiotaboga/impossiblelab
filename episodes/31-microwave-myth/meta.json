@@ -1,0 +1,44 @@
+{
+ "episode_id": "TIL-31",
+ "status": "ready",
+ "qa_passed": true,
+ "width": 1080,
+ "height": 1920,
+ "duration_seconds": 15.0,
+ "title": "Same soup, same 2 minutes: one is still cold inside",
+ "video_url": "https://raw.githubusercontent.com/claudiotaboga/impossiblelab/main/episodes/31-microwave-myth/video.mp4",
+ "caption": "Same soup. Same power. Same 2 minutes. One is still cold inside. 🍲❄️\n\nMicrowaves don't cook from the inside out: they only reach about 2.5–4 cm (1–1½ in) into food (USDA). A shallow plate is thin enough to heat all the way through; in a deep mug the middle has to wait for heat to creep in from the hot outer layers by conduction. The fix: stir, then let it stand at least 3 minutes — leftovers should reach 74 °C (165 °F).\n\nSend this to the friend who reheats soup in a giant mug.\n\nA new impossible experiment every day — tomorrow: a paper boat vs a cargo ship. 🔔 Follow @the.impossible.lab (or subscribe on YouTube) so you don't miss it.\n\n⚠️ Don't try this. Hot spots right next to cold ones can scald you — stir, let it stand, and handle hot soup with care.\n\n#microwave #foodscience #kitchenscience #physics #science #lifehacks #theimpossiblelab",
+ "sources": [
+  "https://www.fsis.usda.gov/es/node/3532 — USDA FSIS 'Microwave Ovens and Food Safety': microwaves penetrate food to a depth of 1 to 1½ inches; the centre of thicker food cooks by conduction of heat from the outer areas; stir/turn to eliminate cold spots; allow standing time of at least 3 minutes",
+  "https://www.pubs.ext.vt.edu/content/pubs_ext_vt_edu/en/FST/FST-324/FST-324.html — Virginia Tech FST-324: waves only travel about 1 to 1½ inches into food (FSIS 2013); microwaved food often cooks unevenly, leaving cold spots; reheat leftovers to at least 165 °F",
+  "https://hgic.clemson.edu/factsheet/microwave-food-safety/ — Clemson HGIC: uneven heating creates cold spots; let food stand several minutes; leftovers 165 °F, check several spots",
+  "https://explainthatstuff.com/microwaveovens.html — myth: microwaves do not cook from the inside out",
+  "Arithmetic: 1 in = 2.54 cm → 1–1½ in = 2.5–3.8 cm (rounded 2.5–4 cm, 'about three centimetres' spoken); 165 °F = 73.9 °C ≈ 74 °C; 9 cm mug → centre 4.5 cm from the wall, beyond ~3 cm"
+ ],
+ "qa": {
+  "duration_s": 15.0,
+  "resolution": "1080x1920",
+  "video": "H.264 High yuv420p, 24 fps, faststart",
+  "audio": "AAC LC 128k 48 kHz stereo",
+  "max_1s_video_mbps": 2.18,
+  "loudness_lufs": -14.0,
+  "true_peak_dbfs": -2.0,
+  "frames_inspected": [
+   "0.5 (open microwave, plate + mug, ? labels, title question)",
+   "2.5 (wide, timer 1:44, wave dashes, chip 1)",
+   "5.5 (thermal cut-away, hot shell + 3 cm bracket, chip 2, FOLLOW pill)",
+   "7.6 (plate: HOT ALL THROUGH, FOLLOW pill)",
+   "10.0 (mug: blue middle, COLD MIDDLE, chip 3)",
+   "11.6 (spoon lowers)",
+   "12.9 (stir, mug evens out)",
+   "14.3 (card + red disclaimer + TOMORROW + FOLLOW)",
+   "14.96 (end card over hook framing, loop)"
+  ],
+  "notes": "dark base strip under the cut-away mug (shadowed cut face) — cosmetic, accepted",
+  "disclaimer_caption": true,
+  "disclaimer_card": true,
+  "follow_invite": "pill 5.0-8.2 s + end card + caption",
+  "sha256": "4cbdfe3a6b3ac33a0a7121acaaa212c1dac68a7171fae70dfc502489efb600b7",
+  "checked": "2026-12-07 EET"
+ }
+}

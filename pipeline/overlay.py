@@ -10,21 +10,21 @@ def font(w, s): return ImageFont.truetype(F + f"Inter-{w}.otf", s)
 AMBER = (255, 176, 46); WHITE = (255, 255, 255); INK = (18, 12, 6)
 
 # ---- per-episode content: the only block to change for a new episode ----
-EP_NUM = 30   # CORE V5 (lane E), E22 hand constant
-TITLE = ["IF SOUND MOVED", "AT WALKING SPEED"]
+EP_NUM = None   # EXPLORE X1-d (lane C), E27 r1 "same ___, one change" — EXPLORE drops the #NN (Playbook v3)
+TITLE = ["WHICH ONE IS", "STILL COLD INSIDE?"]
 FACTS = [  # (start, end, text) — times match the narration lines
-    (2.40, 4.05, "SOUND: 343 m/s → 1.4 m/s (WALKING)"),
-    (4.25, 6.10, "5 m ÷ 1.4 m/s ≈ 3.6 s"),
-    (6.40, 8.55, "CAR AT 50 km/h ≈ 10× WALKING SPEED"),
+    (1.70, 3.85, "SAME SOUP · SAME POWER · SAME 2 MIN"),
+    (4.10, 6.85, "MICROWAVES REACH ≈ 2.5–4 cm INTO FOOD"),
+    (9.05, 11.10, "BEYOND THAT: SLOW CONDUCTION ONLY"),
 ]
-CARD_SUB = "HyperPhysics (GSU) · UK DMRB walking speed"
-CARD = [("Speed of sound", "343 m/s", "dry air at 20 °C · ≈ 1,235 km/h"),
-        ("Walking speed", "≈ 1.4 m/s", "typical adult · ≈ 5 km/h"),
-        ("Across 5 m", "0.015 s → 3.6 s", "real sound vs walking-speed sound"),
+CARD_SUB = "USDA FSIS · Microwave Ovens and Food Safety"
+CARD = [("Microwave reach", "2.5–4 cm", "1–1½ in into food · USDA FSIS"),
+        ("Deeper food", "conduction", "the middle heats from the outer layers"),
+        ("Safe leftovers", "74 °C · 165 °F", "stir · stand ≥ 3 min · check several spots"),
        ]
-DISCLAIMER = "Don't try this: never step into a road to race a car."
+DISCLAIMER = "Don't try this: hot spots beside cold ones can scald you."
 DISC_COLOR = (255, 120, 90)   # red "Don't try this."
-NEXT = "TOMORROW: THE MICROWAVE MYTH"   # binds TIL-31 = X1-d (E27)
+NEXT = "TOMORROW: PAPER BOAT VS CARGO SHIP"   # binds TIL-32 = V13 (CORE, lane D)
 NEXT_START = 13.85
 
 # ---- follow invite (Claudio, 20 Nov 2026: "invite the viewer to subscribe to the channel") — house rule, every reel ----

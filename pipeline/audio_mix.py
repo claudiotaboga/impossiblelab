@@ -151,32 +151,21 @@ def tinkles(t0, dur, k=10):  # falling shards
 def pop(g=1.0, f=None):  # popcorn pop: short bright snap + small body
     n = int(0.09 * SR); tt = np.arange(n) / SR; f = f or rng.uniform(500, 1100)
     return (hp(rng.standard_normal(n), 1800) * np.exp(-tt * 90) * 0.9 + np.sin(2 * np.pi * f * tt) * np.exp(-tt * 60) * 0.6) * g
-# ---- episode 30 SFX: if sound travelled at walking speed ----
-c = B["cuts"]   # [L2 high, L3 close, street, twist, loop]
-def chime(f=880, dur=0.6):  # the word leaving / arriving: soft bell
+# ---- episode 31 SFX: the microwave myth (plate vs mug) ----
+c = B["cuts"]   # [L2 wide, L3 cut-away, L4 plate, L5 mug, L6 spoon, loop]
+def hum(dur):  # microwave magnetron hum: 120 Hz buzz + fan noise
     n = int(dur * SR); tt = np.arange(n) / SR
-    return (np.sin(2 * np.pi * f * tt) + 0.4 * np.sin(2 * np.pi * 2 * f * tt)) * np.exp(-tt * 6)
-def horn(dur=0.5, g=1.0):  # car horn: two detuned square-ish tones, muffled
-    n = int(dur * SR); tt = np.arange(n) / SR
-    x = np.tanh(3 * np.sin(2 * np.pi * 420 * tt)) + np.tanh(3 * np.sin(2 * np.pi * 500 * tt))
-    return lp(x, 2500) * np.clip(tt / 0.02, 0, 1) * np.clip((dur - tt) / 0.05, 0, 1) * g
-def engine(dur):  # pass-by: rising then falling low noise
-    n = int(dur * SR); tt = np.arange(n) / SR
-    return lp(rng.standard_normal(n), 400) * 2.0 * np.exp(-((tt - dur * 0.45) / (dur * 0.22)) ** 2)
-def step(g=1.0):
-    n = int(0.12 * SR); tt = np.arange(n) / SR
-    return (lp(rng.standard_normal(n), 900) * np.exp(-tt * 45) + np.sin(2 * np.pi * 90 * tt) * np.exp(-tt * 35)) * g
-put(sfx, chime(880), B["hello"], 0.20)                              # HELLO leaves you
-for k in range(int((B["arrive"] - B["hello"]) / 0.5) + 1):        # timer ticks while it crawls
-    put(sfx, tick(), B["hello"] + 0.5 * k, 0.10)
-put(sfx, chime(1320, 0.8), B["arrive"], 0.28)                      # ... and finally arrives
-put(sfx, engine(1.6), B["car_pass"] - 0.75, 0.35)                  # car passes first
-put(sfx, horn(0.45, 0.35), c[3] - 0.30)                            # its honk only now, too late
-t = B["walk"]
-while t < B["walk_end"]:
-    put(sfx, step(0.35), t); t += 0.55
-put(sfx, chime(1320, 0.8), B["walk_end"], 0.25)                    # you + HI arrive together
-for t_cut in c[:4]:
+    x = np.tanh(2.5 * np.sin(2 * np.pi * 120 * tt)) * 0.5 + lp(rng.standard_normal(n), 900) * 0.6
+    return lp(x, 1800) * np.clip(tt / 0.15, 0, 1) * np.clip((dur - tt) / 0.1, 0, 1)
+k0, k1 = B["cook"]
+put(sfx, hum(k1 - k0), k0, 0.22)                                   # both cook: same power, same time
+for k in range(3): put(sfx, beep(2000, 0.12), k1 - 0.45 + 0.16 * k, 0.30)   # ding ding ding at 0:00
+put(sfx, shimmer(1.2), B["thermal"], 0.18)                         # thermal view switches on
+put(sfx, whoosh(0.6, 300, 2500), B["thermal"] - 0.1, 0.12)
+put(sfx, clink(3000, 0.4), B["spoon"] + 0.55, 0.22)                # spoon touches the mug
+st0, st1 = B["stir"]
+for k in range(int((st1 - st0) / 0.31) + 1): put(sfx, clink(2600 + 200 * (k % 3), 0.25), st0 + 0.31 * k, 0.10)   # stirring taps
+for t_cut in c[:5]:
     put(sfx, whoosh(0.35, 1800, 500, False), t_cut - 0.15, 0.08)
 put(sfx, thud(0.4, 60), CARD_START, 0.6); put(sfx, whoosh(0.3, 800, 3000), CARD_START - 0.25, 0.2)
 amb = lp(rng.standard_normal(N), 300) * 0.010
