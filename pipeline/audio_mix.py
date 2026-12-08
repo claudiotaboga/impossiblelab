@@ -151,21 +151,21 @@ def tinkles(t0, dur, k=10):  # falling shards
 def pop(g=1.0, f=None):  # popcorn pop: short bright snap + small body
     n = int(0.09 * SR); tt = np.arange(n) / SR; f = f or rng.uniform(500, 1100)
     return (hp(rng.standard_normal(n), 1800) * np.exp(-tt * 90) * 0.9 + np.sin(2 * np.pi * f * tt) * np.exp(-tt * 60) * 0.6) * g
-# ---- episode 31 SFX: the microwave myth (plate vs mug) ----
-c = B["cuts"]   # [L2 wide, L3 cut-away, L4 plate, L5 mug, L6 spoon, loop]
-def hum(dur):  # microwave magnetron hum: 120 Hz buzz + fan noise
-    n = int(dur * SR); tt = np.arange(n) / SR
-    x = np.tanh(2.5 * np.sin(2 * np.pi * 120 * tt)) * 0.5 + lp(rng.standard_normal(n), 900) * 0.6
-    return lp(x, 1800) * np.clip(tt / 0.15, 0, 1) * np.clip((dur - tt) / 0.1, 0, 1)
-k0, k1 = B["cook"]
-put(sfx, hum(k1 - k0), k0, 0.22)                                   # both cook: same power, same time
-for k in range(3): put(sfx, beep(2000, 0.12), k1 - 0.45 + 0.16 * k, 0.30)   # ding ding ding at 0:00
-put(sfx, shimmer(1.2), B["thermal"], 0.18)                         # thermal view switches on
-put(sfx, whoosh(0.6, 300, 2500), B["thermal"] - 0.1, 0.12)
-put(sfx, clink(3000, 0.4), B["spoon"] + 0.55, 0.22)                # spoon touches the mug
-st0, st1 = B["stir"]
-for k in range(int((st1 - st0) / 0.31) + 1): put(sfx, clink(2600 + 200 * (k % 3), 0.25), st0 + 0.31 * k, 0.10)   # stirring taps
-for t_cut in c[:5]:
+# ---- episode 32 SFX: paper boat vs cargo ship ----
+c = B["cuts"]   # [L2 tank low, L3 hull, L4 crates, L5 spoon, L6 ship, L7 wet boat, loop]
+def paper(dur=0.25):  # paper rustle
+    n = int(dur * SR); return bp(rng.standard_normal(n), 1500, 7000) * np.sin(np.linspace(0, np.pi, n)) ** 2
+put(sfx, paper(0.3), 0.0, 0.10)
+for rel in B["release"]:
+    put(sfx, plink(900, 0.3), rel + 0.18, 0.18)                       # boat lands softly
+put(sfx, gloop(0.7), B["bolt_splash"], 0.35)                          # bolt plunges
+put(sfx, thud(0.4, 85), B["bolt_splash"] + 0.55, 0.30)               # hits the tank floor
+for tk in B["crates"]: put(sfx, thud(0.5, 55), tk, 0.55); put(sfx, clang(0.5), tk, 0.12)
+put(sfx, clink(2800, 0.5), c[3] + 0.2, 0.15)                          # teaspoon glint
+for k in range(10): put(sfx, tick(0.05), B["stack"] + 0.07 * k, 0.12)  # containers stacking
+put(sfx, rumble(1.2), B["stack"], 0.10)
+put(sfx, squish(0.6), B["wet"] + 0.2, 0.20)                           # paper soaking
+for t_cut in c[:6]:
     put(sfx, whoosh(0.35, 1800, 500, False), t_cut - 0.15, 0.08)
 put(sfx, thud(0.4, 60), CARD_START, 0.6); put(sfx, whoosh(0.3, 800, 3000), CARD_START - 0.25, 0.2)
 amb = lp(rng.standard_normal(N), 300) * 0.010

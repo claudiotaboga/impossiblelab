@@ -10,21 +10,21 @@ def font(w, s): return ImageFont.truetype(F + f"Inter-{w}.otf", s)
 AMBER = (255, 176, 46); WHITE = (255, 255, 255); INK = (18, 12, 6)
 
 # ---- per-episode content: the only block to change for a new episode ----
-EP_NUM = None   # EXPLORE X1-d (lane C), E27 r1 "same ___, one change" — EXPLORE drops the #NN (Playbook v3)
-TITLE = ["WHICH ONE IS", "STILL COLD INSIDE?"]
+EP_NUM = 32   # CORE V13 (lane D), E22 hand constant
+TITLE = ["PAPER BOAT VS", "CARGO SHIP"]
 FACTS = [  # (start, end, text) — times match the narration lines
-    (1.70, 3.85, "SAME SOUP · SAME POWER · SAME 2 MIN"),
-    (4.10, 6.85, "MICROWAVES REACH ≈ 2.5–4 cm INTO FOOD"),
-    (9.05, 11.10, "BEYOND THAT: SLOW CONDUCTION ONLY"),
+    (2.55, 4.35, "STEEL ≈ 8× HEAVIER THAN WATER"),
+    (6.15, 8.15, "FLOAT = PUSH ASIDE YOUR OWN WEIGHT"),
+    (9.95, 11.90, "LOADED GIANT: ≈ 16 m BELOW THE WATER"),
 ]
-CARD_SUB = "USDA FSIS · Microwave Ovens and Food Safety"
-CARD = [("Microwave reach", "2.5–4 cm", "1–1½ in into food · USDA FSIS"),
-        ("Deeper food", "conduction", "the middle heats from the outer layers"),
-        ("Safe leftovers", "74 °C · 165 °F", "stir · stand ≥ 3 min · check several spots"),
+CARD_SUB = "Archimedes' principle · Britannica"
+CARD = [("Steel", "7.75–8.05 g/cm³", "water ≈ 1.00 g/cm³ · Physics Factbook"),
+        ("A4 paper boat", "≈ 5 g", "80 g/m² × 0.0624 m² → pushes aside ≈ 5 mL"),
+        ("≈ 400 m container ship", "197,362 t", "cargo capacity (DWT) · draught 16 m"),
        ]
-DISCLAIMER = "Don't try this: hot spots beside cold ones can scald you."
+DISCLAIMER = "Don't try this: stay away from harbour and canal edges."
 DISC_COLOR = (255, 120, 90)   # red "Don't try this."
-NEXT = "TOMORROW: PAPER BOAT VS CARGO SHIP"   # binds TIL-32 = V13 (CORE, lane D)
+NEXT = "TOMORROW: STEEL SPOON VS WOODEN SPOON"   # binds TIL-33 = X4-b (EXPLORE, E27 r2)
 NEXT_START = 13.85
 
 # ---- follow invite (Claudio, 20 Nov 2026: "invite the viewer to subscribe to the channel") — house rule, every reel ----

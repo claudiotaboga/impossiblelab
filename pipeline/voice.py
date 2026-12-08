@@ -4,13 +4,13 @@ from kokoro_onnx import Kokoro
 from config import VOICE, VOICE_SPEED
 
 LINES = [
-    "One is still cold inside.",
-    "Same soup, same power, same two minutes.",
-    "Microwaves only reach about three centimetres in.",
-    "The flat plate heats all the way through.",
-    "The mug's middle waits for heat to seep in.",
-    "The fix?",
-    "Stir, then let it stand three minutes.",
+    "Paper boat. Cargo ship. Same trick.",
+    "Steel is eight times heavier than water.",
+    "But a hull is mostly air.",
+    "It sinks until it shoves aside its own weight.",
+    "Your boat: one teaspoon.",
+    "The ship: over two hundred thousand tonnes.",
+    "The catch? Paper drinks water.",
 ]
 
 k = Kokoro("models/kokoro-v1.0.onnx", "models/voices-v1.0.bin")

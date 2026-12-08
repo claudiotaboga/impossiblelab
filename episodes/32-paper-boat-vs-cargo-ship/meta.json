@@ -1,0 +1,41 @@
+{
+ "episode_id": "TIL-32",
+ "status": "ready",
+ "qa_passed": true,
+ "width": 1080,
+ "height": 1920,
+ "duration_seconds": 15.0,
+ "title": "Why a paper boat and a cargo ship float the same way",
+ "video_url": "https://raw.githubusercontent.com/claudiotaboga/impossiblelab/main/episodes/32-paper-boat-vs-cargo-ship/video.mp4",
+ "caption": "A paper boat and a 400 m cargo ship float for the same reason. 📄🚢\n\nSteel is about 8× heavier than water, but a hull is mostly air. Anything settles until it has pushed aside its own weight of water (Archimedes' principle). Your A4 paper boat (≈ 5 g) pushes aside about a teaspoon. A loaded giant container ship pushes aside more than 200,000 tonnes and sits about 16 m deep. The catch: paper soaks up water, gets heavier, and sinks.\n\nSend this to the friend who still folds paper boats with their kids.\n\nA new impossible experiment every day — tomorrow: a steel spoon vs a wooden spoon. 🔔 Follow @the.impossible.lab (or subscribe on YouTube) so you don't miss it.\n\n⚠️ Don't try this. Keep toy boats away from harbour, canal and river edges: cold, deep water and passing ships are deadly.\n\n#physics #buoyancy #archimedes #ships #paperboat #science #stem #theimpossiblelab",
+ "sources": [
+  "https://www.britannica.com/science/Archimedes-principle",
+  "https://hypertextbook.com/facts/2004/KarenSutherland.shtml (steel 7.75-8.05 g/cm3)",
+  "https://en.wikipedia.org/wiki/Grammage (80 g/m2; A4 = 0.06237 m2 -> 4.99 g)",
+  "https://en.wikipedia.org/wiki/MSC_Oscar (395.4 m, 197,362 DWT, draught 16 m)",
+  "https://en.wikipedia.org/wiki/Evergreen_A-class_container_ship (400 m, draught 17 m)",
+  "https://www.hafen-hamburg.de/en/all-vessels/ship-specials/ever-alot/ (400 m, draught up to 17 m)"
+ ],
+ "qa": {
+  "duration_s": 15.0,
+  "resolution": "1080x1920",
+  "video": "H.264 High yuv420p, 24 fps, faststart",
+  "audio": "AAC LC 128k 48 kHz stereo",
+  "max_1s_video_mbps": 2.87,
+  "loudness_lufs": -14.1,
+  "true_peak_dbfs": -1.9,
+  "sha256": "7c3472183dee1be5c799cbdd13ecc817339f0aa57f5db5f0026b2d921a4ca665",
+  "frames_inspected": [
+   "0.5 (hand + paper boat landed beside cargo ship, title, labels)",
+   "3.5 (low view, bolt sinking, chip 1)",
+   "5.5 (cut-away hull, AIR, FOLLOW pill)",
+   "7.2 (crates in, blue displaced water, chip 2, FOLLOW pill)",
+   "9.0 (teaspoon beside boat)",
+   "11.0 (containers stacked, 200,000+ TONNES, chip 3)",
+   "12.9 (paper boat grey, sinking, SOAKING UP WATER)",
+   "14.2 (card + red disclaimer + TOMORROW + FOLLOW)",
+   "14.95 (last frame, loop to hook)"
+  ],
+  "checks": "captions in sync, max 2 rows, no clipped labels; FOLLOW pill and end-card follow clear of chips/captions; disclaimer on card and caption; follow line in caption; handle only @the.impossible.lab"
+ }
+}

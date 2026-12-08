@@ -1,0 +1,51 @@
+[
+ {
+  "i": 1,
+  "text": "Paper boat. Cargo ship. Same trick.",
+  "file": "vo/line1.wav",
+  "dur": 2.104,
+  "sr": 24000
+ },
+ {
+  "i": 2,
+  "text": "Steel is eight times heavier than water.",
+  "file": "vo/line2.wav",
+  "dur": 1.889,
+  "sr": 24000
+ },
+ {
+  "i": 3,
+  "text": "But a hull is mostly air.",
+  "file": "vo/line3.wav",
+  "dur": 1.304,
+  "sr": 24000
+ },
+ {
+  "i": 4,
+  "text": "It sinks until it shoves aside its own weight.",
+  "file": "vo/line4.wav",
+  "dur": 2.093,
+  "sr": 24000
+ },
+ {
+  "i": 5,
+  "text": "Your boat: one teaspoon.",
+  "file": "vo/line5.wav",
+  "dur": 1.292,
+  "sr": 24000
+ },
+ {
+  "i": 6,
+  "text": "The ship: over two hundred thousand tonnes.",
+  "file": "vo/line6.wav",
+  "dur": 2.078,
+  "sr": 24000
+ },
+ {
+  "i": 7,
+  "text": "The catch? Paper drinks water.",
+  "file": "vo/line7.wav",
+  "dur": 1.495,
+  "sr": 24000
+ }
+]

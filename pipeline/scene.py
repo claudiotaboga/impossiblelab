@@ -1,11 +1,11 @@
-"""The Impossible Lab TIL-31 - the microwave myth: same soup, plate vs mug (EXPLORE X1-d, lane C, E27 r1).
+"""The Impossible Lab #32 - paper boat vs cargo ship: why both float (CORE V13, lane D, E22 hand constant).
 Usage: python3 scene.py [start end [step]] | [f1,f2,...] | [f]  [--force]   (no args = all frames)
 """
 import bpy, addon_utils, math, random, sys, os, json, time
 from mathutils import Vector
 from config import FPS, FRAMES as N, DUR
 
-random.seed(31)
+random.seed(32)
 bpy.ops.wm.read_factory_settings(use_empty=True)
 addon_utils.enable("cycles", default_set=True)
 S = bpy.context.scene
@@ -138,274 +138,338 @@ def open_cyl(loc, r, d, m, name, thick=0.006, verts=40):
     bpy.ops.object.mode_set(mode="OBJECT")
     if thick > 0.0045:
         sol = o.modifiers.new("shell", "SOLIDIFY"); sol.thickness = thick
-    return o
 
 
-# ================= TIL-31: the microwave myth (EXPLORE X1-d in the E27 "same ___, one change" frame, lane C) =================
-# Hook (t = 0): looking into an open microwave, the SAME tomato soup in a wide shallow plate (left) and a deep mug (right),
-# a "?" over each: which one is still cold inside? L2: wider, timer 2:00 -> 0:00, amber wave dashes enter both. L3: cut-away
-# thermal view: the hot shell grows to about 3 cm from every surface (bracket "3 cm"). L4: push in on the plate: hot all
-# through. L5: push in on the mug: blue middle, heat seeps in slowly. L6/L7: a spoon stirs, the mug evens out; STAND 3 MIN.
-# Last ~1 s: back to the hook framing (loop).
-PX, MX = -0.095, 0.105          # plate / mug centres (x); both at y = 0
-Z0 = 0.010                      # base on the glass tray
-R_PS, H_PS = 0.110, 0.020       # plate soup radius / depth
-R_MS, H_MS = 0.045, 0.085       # mug soup radius / depth (9 cm wide)
-R_MO, MB = 0.051, 0.006         # mug outer radius, mug bottom thickness
-PD = 0.008                      # plate slab thickness
-Z_PS = Z0 + PD + H_PS / 2       # plate soup centre z
-Z_MS = Z0 + MB + H_MS / 2       # mug soup centre z
-REACH = 0.03                    # ~3 cm (USDA FSIS: 1-1.5 in)
+# ================= episode 32: paper boat vs cargo ship (CORE V13, lane D) =================
+# Hook (t = 0): raised 3/4 view of a glass tank of water on a kitchen counter. A CARGO SHIP model (container stacks) floats
+# at the back left; YOUR hand (from the bottom edge) holds a white PAPER BOAT above the water on the right and lets go at
+# 0.10 s -> it lands and bobs. L2: low view through the front pane, a steel bolt drops and sinks to the floor. L3: set B,
+# giant cut-away of a steel hull floating in water, "AIR" inside. L4: three crates drop in, the hull settles deeper and the
+# volume below the waterline glows blue ("WATER PUSHED ASIDE"). L5: back at the tank, a teaspoon of water beside the paper
+# boat. L6: on the cargo ship, extra container tiers stack up, it settles a little. L7: the paper boat turns grey (wet),
+# sags and sinks lower. After the card: hook state again, boat drops at 14.70 s (loop).
+def loft(name, bot, z0, top, z1, m, parent=None):
+    me = bpy.data.meshes.new(name); bm = bmesh.new()
+    vb = [bm.verts.new((x, y, z0)) for x, y in bot]; vt = [bm.verts.new((x, y, z1)) for x, y in top]
+    n = len(bot)
+    for i in range(n):
+        j = (i + 1) % n; bm.faces.new((vb[i], vb[j], vt[j], vt[i]))
+    bm.faces.new(list(reversed(vb))); bm.faces.new(vt)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(name, me); S.collection.objects.link(o); return link(o, m, parent)
 
-M_BODY = mat("mwbody", (0.06, 0.06, 0.07), 0.4, 0.3)
-M_CAV = mat("cavity", (0.78, 0.76, 0.70), 0.45, 0.2)
-M_TRAY = mat("tray", (0.75, 0.85, 0.85), 0.05, 0.0)
-M_CER = mat("ceramic", (0.92, 0.92, 0.90), 0.25)
-M_MUGC = mat("mugcer", (0.10, 0.32, 0.55), 0.3)
-M_STEEL = mat("steel", (0.8, 0.8, 0.82), 0.18, 1.0)
-M_COUNT = noise_mat("counter", (0.55, 0.50, 0.44), (0.66, 0.62, 0.55), 12.0, 0.4)
-M_KWALL = tiles("kwall", (0.80, 0.78, 0.72), (0.55, 0.53, 0.50), 6.0)
-M_RAY = mat("ray", (1.0, 0.6, 0.1), 0.4, 0, (1.0, 0.55, 0.08), 9.0)
-M_AMB = mat("lbla", (1.0, 0.55, 0.08), 0.4, 0, (1.0, 0.5, 0.06), 4.0)
+M_WALL = mat("wall", (0.30, 0.26, 0.22), 0.9)
+M_FLOOR = noise_mat("floor", (0.10, 0.06, 0.035), (0.16, 0.10, 0.06), 3.0, 0.5)
+M_CTR = noise_mat("counter", (0.06, 0.06, 0.065), (0.12, 0.12, 0.13), 40.0, 0.35)
+M_CAB = mat("cab", (0.12, 0.18, 0.22), 0.5)
+M_FRAME = mat("frame", (0.02, 0.02, 0.022), 0.35)
+def pane_mat(name):
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree
+    for n in list(nt.nodes):
+        if n.type != "OUTPUT_MATERIAL": nt.nodes.remove(n)
+    out = next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL")
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent"); tr.inputs[0].default_value = (0.95, 0.98, 0.99, 1)
+    gl = nt.nodes.new("ShaderNodeBsdfGlossy"); gl.inputs["Roughness"].default_value = 0.05; gl.inputs["Color"].default_value = (0.8, 0.85, 0.9, 1)
+    fr = nt.nodes.new("ShaderNodeLayerWeight"); fr.inputs["Blend"].default_value = 0.2
+    pw = nt.nodes.new("ShaderNodeMath"); pw.operation = "POWER"; pw.inputs[1].default_value = 4.0
+    ml = nt.nodes.new("ShaderNodeMath"); ml.operation = "MULTIPLY"; ml.inputs[1].default_value = 0.35
+    nt.links.new(fr.outputs["Facing"], pw.inputs[0]); nt.links.new(pw.outputs[0], ml.inputs[0])
+    mx = nt.nodes.new("ShaderNodeMixShader"); nt.links.new(ml.outputs[0], mx.inputs[0])
+    nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(gl.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], out.inputs[0])
+    return m
+M_PANE = pane_mat("pane")
+M_WATER = liquid("water", (0.30, 0.62, 0.72), (0.25, 0.40, 0.48), 0.0)
+M_TFLOOR = noise_mat("tfloor", (0.02, 0.06, 0.10), (0.05, 0.12, 0.18), 20.0, 0.9)
+M_STEEL = mat("steel", (0.40, 0.42, 0.45), 0.35, 0.85)
+M_STEELD = mat("steeld", (0.16, 0.17, 0.19), 0.45, 0.6)
+M_HULL = mat("hullred", (0.45, 0.05, 0.04), 0.45, 0.2)
+M_HULLB = mat("hullblk", (0.04, 0.045, 0.05), 0.5, 0.2)
+M_BRIDGE = mat("bridge", (0.85, 0.86, 0.84), 0.5)
+CCOL = [(0.55, 0.08, 0.05), (0.05, 0.20, 0.50), (0.08, 0.35, 0.18), (0.75, 0.38, 0.05), (0.35, 0.36, 0.38), (0.70, 0.62, 0.10)]
+M_CONT = [mat(f"cont{i}", c, 0.6) for i, c in enumerate(CCOL)]
+M_SKIN = mat("skin", (0.42, 0.26, 0.17), 0.55)
+M_NAIL = mat("nail", (0.85, 0.70, 0.64), 0.3)
+M_CRATE = mat("crate", (0.80, 0.42, 0.06), 0.6)
+M_FROST = liquid("frost", (0.97, 0.99, 1.0), (1.0, 1.0, 1.0), 0.15)
 M_WHITE = mat("lblw", (1, 1, 1), 0.4, 0, (1, 1, 1), 3.0)
-M_BLUE = mat("lblb", (0.35, 0.6, 1.0), 0.4, 0, (0.35, 0.6, 1.0), 4.0)
-M_RED = mat("lblr", (1.0, 0.3, 0.15), 0.4, 0, (1.0, 0.3, 0.15), 4.0)
-M_PLATE = mat("lplate", (0.02, 0.02, 0.03), 0.6)
-M_GLOWP = mat("panelglow", (0.1, 1.0, 0.4), 0.4, 0, (0.1, 1.0, 0.4), 3.0)
+M_AMB = mat("lbla", (1.0, 0.55, 0.08), 0.4, 0, (1.0, 0.5, 0.06), 3.0)
+M_RED = mat("redl", (0.9, 0.04, 0.02), 0.4, 0, (1.0, 0.06, 0.03), 3.0)
+M_BLUEL = mat("bluel", (0.4, 0.8, 1.0), 0.4, 0, (0.4, 0.8, 1.0), 3.0)
+# displaced-water glow (blue, semi-transparent emissive)
+M_DISP = bpy.data.materials.new("disp"); M_DISP.use_nodes = True
+_nt = M_DISP.node_tree
+for n in list(_nt.nodes):
+    if n.type != "OUTPUT_MATERIAL": _nt.nodes.remove(n)
+_o = next(n for n in _nt.nodes if n.type == "OUTPUT_MATERIAL")
+_em = _nt.nodes.new("ShaderNodeEmission"); _em.inputs[0].default_value = (0.15, 0.55, 1.0, 1); _em.inputs[1].default_value = 2.5
+_tr = _nt.nodes.new("ShaderNodeBsdfTransparent"); _mx = _nt.nodes.new("ShaderNodeMixShader"); _mx.inputs[0].default_value = 0.35
+_nt.links.new(_tr.outputs[0], _mx.inputs[1]); _nt.links.new(_em.outputs[0], _mx.inputs[2]); _nt.links.new(_mx.outputs[0], _o.inputs[0])
+# paper: dry white -> wet grey, keyed factor
+M_PAPER = bpy.data.materials.new("paper"); M_PAPER.use_nodes = True
+_nt = M_PAPER.node_tree; _b = _nt.nodes["Principled BSDF"]; _b.inputs["Roughness"].default_value = 0.85
+_mx2 = _nt.nodes.new("ShaderNodeMix"); _mx2.data_type = "RGBA"
+_mx2.inputs["A"].default_value = (0.92, 0.92, 0.90, 1); _mx2.inputs["B"].default_value = (0.16, 0.19, 0.22, 1)
+_nt.links.new(_mx2.outputs["Result"], _b.inputs["Base Color"]); WET = _mx2.inputs["Factor"]
+_b.inputs["Emission Color"].default_value = (1, 1, 1, 1); PEM = _b.inputs["Emission Strength"]
 
 world = bpy.data.worlds.new("w"); S.world = world; world.use_nodes = True
-WBG = world.node_tree.nodes["Background"]; WBG.inputs[0].default_value = (0.45, 0.42, 0.38, 1); WBG.inputs[1].default_value = 0.4
-S.view_settings.exposure = -0.2
+WBG = world.node_tree.nodes["Background"]; WBG.inputs[0].default_value = (0.20, 0.22, 0.26, 1); WBG.inputs[1].default_value = 0.6
+S.view_settings.exposure = -0.4
 
+# ---------- timing ----------
 t2, t3, t4, t5, t6, t7 = (L[i]["start"] for i in range(2, 8))
 tc = CARD_START
-T_LOOP = 14.0
+T_LOOP = tc + 0.25
+TREL = [0.10, 14.70]
+WL = 1.12
+G = 9.81
 def clamp01(x): return max(0.0, min(1.0, x))
 
-# ---------- heat material: plain soup -> thermal map (distance to the nearest surface / delta) -> stirred ----------
-HEATNODES = []
-def heat_mat(name, R, H, C):
-    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nd = nt.nodes; ln = nt.links.new
-    b = nd["Principled BSDF"]; b.inputs["Roughness"].default_value = 0.35
-    # NOTE: TexCoord "Object" returned 0 in this bpy build -> world Position minus the container centre
-    geo = nd.new("ShaderNodeNewGeometry"); sub = nd.new("ShaderNodeVectorMath"); sub.operation = "SUBTRACT"
-    ln(geo.outputs["Position"], sub.inputs[0]); sub.inputs[1].default_value = C
-    sep = nd.new("ShaderNodeSeparateXYZ"); ln(sub.outputs[0], sep.inputs[0])
-    cmb = nd.new("ShaderNodeCombineXYZ"); ln(sep.outputs[0], cmb.inputs[0]); ln(sep.outputs[1], cmb.inputs[1])
-    vl = nd.new("ShaderNodeVectorMath"); vl.operation = "LENGTH"; ln(cmb.outputs[0], vl.inputs[0])
-    def op(o, a, b_=None, va=None, vb=None):
-        n = nd.new("ShaderNodeMath"); n.operation = o
-        if a is not None: ln(a, n.inputs[0])
-        else: n.inputs[0].default_value = va
-        if b_ is not None: ln(b_, n.inputs[1])
-        elif vb is not None: n.inputs[1].default_value = vb
-        return n.outputs[0]
-    dr = op("SUBTRACT", None, vl.outputs["Value"], va=R)              # R - r
-    az = op("ABSOLUTE", sep.outputs[2])
-    dz = op("SUBTRACT", None, az, va=H / 2)                            # H/2 - |z|
-    d = op("MINIMUM", dr, dz)
-    dv = nd.new("ShaderNodeValue"); dv.outputs[0].default_value = 0.001
-    h = op("DIVIDE", d, dv.outputs[0])
-    rp = nd.new("ShaderNodeValToRGB"); el = rp.color_ramp.elements
-    el[0].position = 0.0; el[0].color = (1.0, 0.05, 0.02, 1); el[1].position = 1.0; el[1].color = (0.03, 0.12, 1.0, 1)
-    e = el.new(0.35); e.color = (1.0, 0.50, 0.03, 1)
-    e = el.new(0.68); e.color = (0.15, 0.55, 0.95, 1)
-    ln(h, rp.inputs[0])
-    m1 = nd.new("ShaderNodeMix"); m1.data_type = "RGBA"; m1.inputs[6].default_value = (0.62, 0.16, 0.05, 1)
-    ln(rp.outputs[0], m1.inputs[7])
-    m2 = nd.new("ShaderNodeMix"); m2.data_type = "RGBA"; ln(m1.outputs[2], m2.inputs[6]); m2.inputs[7].default_value = (1.0, 0.36, 0.03, 1)
-    ln(m2.outputs[2], b.inputs["Base Color"]); ln(m2.outputs[2], b.inputs["Emission Color"])
-    HEATNODES.append((dv, m1, m2, b))
-    return m
-M_HP = heat_mat("heatplate", R_PS, H_PS, (PX, 0, Z_PS))
-M_HM = heat_mat("heatmug", R_MS, H_MS, (MX, 0, Z_MS))
-def key_heat(f, delta, thermal, stir):
-    for dv, m1, m2, b in HEATNODES:
-        dv.outputs[0].default_value = max(delta, 0.0005); dv.outputs[0].keyframe_insert("default_value", frame=f)
-        m1.inputs[0].default_value = thermal; m1.inputs[0].keyframe_insert("default_value", frame=f)
-        m2.inputs[0].default_value = stir; m2.inputs[0].keyframe_insert("default_value", frame=f)
-        b.inputs["Emission Strength"].default_value = 0.55 * thermal; b.inputs["Emission Strength"].keyframe_insert("default_value", frame=f)
+# ---------- kitchen + tank (set A) ----------
+bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, 0)); g = bpy.context.object; g.scale = (30, 30, 1); link(g, M_FLOOR)
+box((1.5, 0.75, 1.5), (8, 0.05, 3), M_WALL, "wall")
+box((0, 0.10, 0.45), (1.6, 0.9, 0.86), M_CAB, "cabA")
+box((0, 0.10, 0.88), (1.66, 0.94, 0.04), M_CTR, "ctrA")
+TX, TY, Z0, Z1 = 0.36, 0.19, 0.90, 1.20
+box((0, 0, Z0 + 0.008), (0.74, 0.40, 0.016), M_FRAME, "tbase")
+for (x, y) in ((-TX, -TY), (TX, -TY), (-TX, TY), (TX, TY)):
+    box((x, y, (Z0 + Z1) / 2), (0.012, 0.012, Z1 - Z0), M_FRAME, "tpost")
+box((0, -TY, Z1), (0.74, 0.012, 0.012), M_FRAME, "trim"); box((0, TY, Z1), (0.74, 0.012, 0.012), M_FRAME, "trim")
+for sx in (-1, 1): box((sx * TX, 0, Z1), (0.012, 0.40, 0.012), M_FRAME, "trim")
+for y_ in (-TY, TY):
+    o = box((0, y_, (Z0 + Z1) / 2), (0.71, 0.004, Z1 - Z0), M_PANE, "pane"); o.visible_shadow = False
+for sx in (-1, 1):
+    o = box((sx * TX, 0, (Z0 + Z1) / 2), (0.004, 0.37, Z1 - Z0), M_PANE, "pane"); o.visible_shadow = False
+box((0, 0, Z0 + 0.02), (0.70, 0.36, 0.008), M_TFLOOR, "tankfloor")
+box((0, TY - 0.006, (Z0 + Z1) / 2), (0.70, 0.006, Z1 - Z0 - 0.02), M_TFLOOR, "tankback")
+WATER = box((0, 0, (Z0 + 0.016 + WL) / 2), (0.70, 0.36, WL - Z0 - 0.016), M_WATER, "water"); WATER.visible_shadow = False
 
-def half(o, keep_back=True):
-    """cut a mesh at local y = 0, keep y > 0, fill the cut face"""
-    bpy.context.view_layer.objects.active = o; bpy.ops.object.mode_set(mode="EDIT")
-    bm = bmesh.from_edit_mesh(o.data)
-    res = bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, 0), plane_no=(0, 1, 0), clear_inner=True)
-    cut = [g for g in res["geom_cut"] if isinstance(g, bmesh.types.BMEdge)]
-    bmesh.ops.contextual_create(bm, geom=cut)
-    bmesh.update_edit_mesh(o.data); bpy.ops.object.mode_set(mode="OBJECT")
-    return o
-def ring_shell(loc, r, h, m, name, thick, cut):
-    o = open_cyl(loc, r, h, m, name, thick=0, verts=64)
-    if cut:
-        bpy.context.view_layer.objects.active = o; bpy.ops.object.mode_set(mode="EDIT")
-        bm = bmesh.from_edit_mesh(o.data)
-        bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, 0), plane_no=(0, 1, 0), clear_inner=True)
-        bmesh.update_edit_mesh(o.data); bpy.ops.object.mode_set(mode="OBJECT")
-    sol = o.modifiers.new("shell", "SOLIDIFY"); sol.thickness = thick; sol.offset = 1.0
-    return o
+# ---------- cargo ship model (length 0.36, back left) ----------
+SX0, SY0 = -0.10, 0.065
+SHIP = empty("ship", (SX0, SY0, WL))
+SW = 0.030
+outline = [(-0.18, -SW), (0.12, -SW), (0.18, 0.0), (0.12, SW), (-0.18, SW)]
+loft("hullB", [(x * 0.97, y * 0.85) for x, y in outline], -0.028, outline, -0.004, M_HULL, SHIP)
+loft("hullT", outline, -0.004, outline, 0.016, M_HULLB, SHIP)
+box((-0.15, 0, 0.040), (0.035, 0.056, 0.048), M_BRIDGE, "bridge", SHIP)
+box((-0.15, 0, 0.066), (0.030, 0.066, 0.004), M_BRIDGE, "bwing", SHIP)
+box((-0.165, 0, 0.040), (0.010, 0.012, 0.03), M_STEELD, "funnel", SHIP)
+CONT = []   # (tier, object)
+CL, CW, CH = 0.034, 0.017, 0.013
+for tier in range(4):
+    for bx in range(7):
+        for by in range(3):
+            x = -0.11 + bx * (CL + 0.004); y = (by - 1) * (CW + 0.002)
+            o = box((x, y, 0.016 + CH / 2 + tier * CH), (CL, CW, CH * 0.96), random.choice(M_CONT), "cont", SHIP)
+            CONT.append((tier, bx, by, o))
 
-# ---------- kitchen + microwave ----------
-box((0, 0.2, -0.33), (2.4, 1.4, 0.60), M_COUNT, "counter")          # top at z = -0.03
-box((0, 0.75, 0.6), (2.4, 0.05, 1.6), M_KWALL, "kwall")
-# microwave: cavity x -0.29..0.25, y -0.20..0.22, z 0..0.28 ; panel on the right
-box((-0.02, 0.24, 0.14), (0.62, 0.04, 0.34), M_CAV, "cavback")
-box((-0.31, 0.02, 0.14), (0.04, 0.48, 0.34), M_CAV, "cavL")
-box((0.27, 0.02, 0.14), (0.04, 0.48, 0.34), M_CAV, "cavR")
-box((-0.02, 0.02, 0.30), (0.62, 0.48, 0.04), M_CAV, "cavTop")
-box((-0.02, 0.02, -0.015), (0.62, 0.48, 0.03), M_CAV, "cavFloor")
-box((-0.02, 0.03, 0.34), (0.72, 0.52, 0.04), M_BODY, "bodyTop")
-box((-0.345, 0.03, 0.14), (0.03, 0.52, 0.44), M_BODY, "bodyL")
-box((0.36, 0.03, 0.14), (0.18, 0.52, 0.44), M_BODY, "panel")
-box((0.36, -0.215, 0.24), (0.11, 0.01, 0.045), M_GLOWP, "display")
+# ---------- paper boat (origin = bottom centre, bow +x) ----------
+BX0, BY0 = 0.15, -0.065
+BOAT = empty("boat", (BX0, BY0, WL))
+bot = [(-0.030, -0.011), (0.030, -0.011), (0.030, 0.011), (-0.030, 0.011)]
+top = [(-0.056, -0.017), (0.056, -0.017), (0.056, 0.017), (-0.056, 0.017)]
+loft("bhull", bot, 0.0, top, 0.022, M_PAPER, BOAT)
+loft("bsail", [(-0.030, -0.006), (0.030, -0.006), (0.030, 0.006), (-0.030, 0.006)], 0.020,
+     [(-0.002, -0.0015), (0.002, -0.0015), (0.002, 0.0015), (-0.002, 0.0015)], 0.062, M_PAPER, BOAT)
+B_FLOAT = WL - 0.004
+CZ0 = WL + 0.055
+def boat_state(t):
+    """(z, tilt_deg, wet)"""
+    if t >= T_LOOP:
+        if t < TREL[1]: return CZ0, 0, 0
+        rel = TREL[1]
+    else:
+        rel = TREL[0]
+    s = t - rel
+    if s < 0: return CZ0, 0, 0
+    ge = 3.5; th = math.sqrt(2 * (CZ0 - B_FLOAT) / ge)
+    if s < th: return CZ0 - 0.5 * ge * s * s, 4 * s / th, 0
+    u = s - th; w = 2 * math.pi * 2.0
+    z = B_FLOAT - 0.006 * math.exp(-3.0 * u) * math.sin(w * u); tilt = 4 * math.exp(-2.5 * u) * math.cos(w * u)
+    if t < T_LOOP and t >= t7:
+        k = smooth((t - t7 - 0.15) / 1.35); return z - 0.030 * k, tilt + 12 * k, k
+    return z, tilt, 0
+
+# ---------- your hand (E22 constant) ----------
+HAND = empty("hand")
+GP = V((BX0, BY0, CZ0 + 0.062))
+TH_TIP = GP + V((-0.004, -0.008, 0.002)); IX_TIP = GP + V((0.004, 0.008, 0.004))
+PALM = GP + V((0.012, -0.050, 0.060))
+cyl_between(TH_TIP, TH_TIP + V((0.016, -0.020, 0.040)), 0.0085, M_SKIN, HAND, "thumb", True, 12)
+cyl_between(TH_TIP + V((0.016, -0.020, 0.040)), PALM + V((-0.01, -0.02, -0.01)), 0.0095, M_SKIN, HAND, "thumb2", True, 12)
+K1 = IX_TIP + V((0.004, -0.002, 0.030)); K2 = K1 + V((0.010, -0.020, 0.025))
+cyl_between(IX_TIP, K1, 0.0080, M_SKIN, HAND, "index1", True, 12)
+cyl_between(K1, K2, 0.0088, M_SKIN, HAND, "index2", True, 12)
+for dx in (0.014, 0.026, 0.037):
+    b0 = K2 + V((dx, -0.004, -0.004))
+    cyl_between(b0, b0 + V((0.003, 0.010, -0.024)), 0.0082, M_SKIN, HAND, "curl", True, 10)
+pm = sphere(PALM, 1.0, M_SKIN, "palm", HAND, 18); pm.scale = (0.040, 0.050, 0.026); pm.rotation_euler = (math.radians(-40), 0, math.radians(-20))
+nl = sphere(TH_TIP + V((0, -0.006, 0.003)), 1.0, M_NAIL, "nail", HAND, 10); nl.scale = (0.006, 0.003, 0.007)
+cyl_between(PALM + V((0.01, -0.03, -0.01)), (0.17, -0.50, 1.24), 0.030, M_SKIN, HAND, "forearm", True, 16)
+def hand_off(t):
+    for rel in TREL:
+        if rel - 0.5 <= t < rel + 0.9:
+            if t < rel: return V((0, 0, 0))
+            u = clamp01((t - rel) / 0.35); return V((0.01, -0.06, 0.05)) * (u ** 0.7) + V((0.02, -0.30, -0.05)) * clamp01((t - rel - 0.45) / 0.4)
+    return V((0, 0, 0)) if T_LOOP <= t < TREL[1] else V((0.15, -0.5, -0.3))
+bpy.ops.mesh.primitive_torus_add(major_radius=1.0, minor_radius=0.04, location=(BX0, BY0, WL + 0.001)); RING = bpy.context.object
+link(RING, M_FROST); noshadow(RING)
+
+# ---------- steel bolt (L2) ----------
+BOLT = empty("bolt")
+cyl((0, 0, 0.004), 0.010, 0.008, M_STEEL, "bhead", verts=6, parent=BOLT)
+cyl((0, 0, -0.022), 0.0045, 0.045, M_STEEL, "bshank", verts=12, parent=BOLT)
+BXB, BYB = 0.00, -0.08
+T_BOLT = t2 + 0.15
+BZ_TOP, BZ_FLOOR = 1.19, Z0 + 0.024 + 0.045
+def bolt_z(t):
+    s = t - T_BOLT
+    if s < 0: return BZ_TOP
+    th = math.sqrt(2 * (BZ_TOP - WL) / G)
+    if s < th: return BZ_TOP - 0.5 * G * s * s
+    return max(WL - 0.35 * (s - th) - 0.4 * (s - th) ** 2, BZ_FLOOR)
+T_BSPL = T_BOLT + math.sqrt(2 * (BZ_TOP - WL) / G)
+DROPS = []
+for k in range(10):
+    d = sphere((0, 0, 0), random.uniform(0.003, 0.005), M_WATER, "drop", seg=8); noshadow(d)
+    a = k * 2 * math.pi / 10; sp = random.uniform(0.2, 0.35)
+    DROPS.append((d, V((math.cos(a) * sp, math.sin(a) * sp, random.uniform(0.5, 0.9)))))
+
+# ---------- teaspoon of water (L5) ----------
+SPOON = empty("spoon", (BX0 + 0.005, BY0 - 0.005, WL + 0.105))
+bw = sphere((0, 0, 0), 1.0, M_STEEL, "bowl", SPOON, 24); bw.scale = (0.024, 0.016, 0.007)
+wv = sphere((0, 0, 0.0035), 1.0, M_BLUEL, "spoonwater", SPOON, 20); wv.scale = (0.020, 0.013, 0.0035)
+cyl_between((-0.022, 0, 0.002), (-0.085, 0, 0.012), 0.0032, M_STEEL, SPOON, "handle", caps=True, verts=10)
+SPOON.rotation_euler = (0, 0, math.radians(-15))
+
+# ---------- set B: giant hull cut-away (x = 4) ----------
+XB = 4.0; WLB = 1.00
+box((XB, 0.30, 1.0), (2.4, 0.04, 2.0), M_TFLOOR, "backB")
+box((XB, 0.0, 0.30), (2.4, 0.6, 0.04), M_TFLOOR, "floorB")
+WB = box((XB, 0.0, (0.32 + WLB) / 2), (2.4, 0.56, WLB - 0.32), M_WATER, "waterB"); WB.visible_shadow = False
+HW, HH, HT, HD = 0.50, 0.30, 0.014, 0.30
+HULLB = empty("hullB", (XB, 0, WLB))
+box((0, 0, HT / 2), (HW, HD, HT), M_STEEL, "hb_bottom", HULLB)
+for sx in (-1, 1): box((sx * (HW / 2 - HT / 2), 0, HH / 2), (HT, HD, HH), M_STEEL, "hb_wall", HULLB)
+box((0, HD / 2 - HT / 2, HH / 2), (HW, HT, HH), M_STEELD, "hb_back", HULLB)
+DISP = box((0, 0, 0.5), (HW + 0.01, HD + 0.01, 1.0), M_DISP, "disp"); noshadow(DISP); DISP.visible_glossy = False
+CRATES = []
 for k in range(3):
-    cyl((0.36, -0.215, 0.13 - k * 0.055), 0.016, 0.01, M_STEEL, "knob", rot=(math.pi / 2, 0, 0))
-DOOR = empty("door", (-0.36, -0.215, 0.14))
-box((0.30, -0.012, 0), (0.60, 0.024, 0.42), M_BODY, "doorbody", DOOR)
-box((0.27, -0.026, 0), (0.42, 0.006, 0.28), M_GLASS := mat("glass", (0.05, 0.07, 0.08), 0.08), "doorglass", DOOR)
-DOOR.rotation_euler = (0, 0, math.radians(-118))
-TRAY = cyl((-0.01, 0.0, 0.004), 0.20, 0.006, M_TRAY, "tray", verts=64)
-
-# ---------- full containers (hook + wide shot) ----------
-FULL = []
-FULL.append(cyl((PX, 0, Z0 + PD / 2), R_PS + 0.008, PD, M_CER, "plateslab", verts=64))
-FULL.append(ring_shell((PX, 0, Z0 + PD + 0.012), R_PS + 0.008, 0.024, M_CER, "platerim", 0.004, False))
-FULL.append(cyl((PX, 0, Z_PS), R_PS, H_PS, M_HP, "platesoup", verts=64))
-FULL.append(cyl((MX, 0, Z0 + MB / 2), R_MO, MB, M_MUGC, "mugbot", verts=48))
-FULL.append(ring_shell((MX, 0, Z0 + 0.05), R_MO - 0.004, 0.10, M_MUGC, "mugwall", 0.005, False))
-FULL.append(cyl((MX, 0, Z_MS), R_MS + 0.001, H_MS, M_HM, "mugsoup", verts=48))
-# ---------- cut-away containers (thermal view) ----------
-CUT = []
-CUT.append(half(cyl((PX, 0, Z0 + PD / 2), R_PS + 0.008, PD, M_CER, "c_plateslab", verts=64)))
-CUT.append(ring_shell((PX, 0, Z0 + PD + 0.012), R_PS + 0.008, 0.024, M_CER, "c_platerim", 0.004, True))
-CUT.append(half(cyl((PX, 0, Z_PS), R_PS, H_PS, M_HP, "c_platesoup", verts=64)))
-CUT.append(half(cyl((MX, 0, Z0 + MB / 2), R_MO, MB, M_MUGC, "c_mugbot", verts=48)))
-CUT.append(ring_shell((MX, 0, Z0 + 0.05), R_MO - 0.005, 0.10, M_MUGC, "c_mugwall", 0.005, True))
-CUT.append(half(cyl((MX, 0, Z_MS), R_MS, H_MS, M_HM, "c_mugsoup", verts=48)))
-for sx in (-1, 1):   # cut faces of the mug wall
-    CUT.append(box((MX + sx * (R_MO - 0.0028), 0.0006, Z0 + 0.05), (0.0056, 0.0012, 0.10), M_MUGC, "c_mugedge"))
-    CUT.append(box((PX + sx * (R_PS + 0.006), 0.0006, Z0 + PD + 0.012), (0.004, 0.0012, 0.024), M_CER, "c_plateedge"))
-CUT.append(box((MX, 0.0006, Z0 + MB / 2), (2 * R_MO, 0.0012, MB), M_MUGC, "c_mugbase"))
-HANDLE = empty("handle", (MX + R_MO + 0.012, 0, Z0 + 0.055))
-bpy.ops.mesh.primitive_torus_add(major_radius=0.026, minor_radius=0.0065, major_segments=40, minor_segments=10, location=(0, 0, 0), rotation=(math.pi / 2, 0, 0))
-h_ = bpy.context.object; link(h_, M_MUGC, HANDLE); bpy.ops.object.shade_smooth()
-
-# ---------- spoon ----------
-SPOON = empty("spoon")
-sb = sphere((0, 0, 0), 1.0, M_STEEL, "spoonbowl", SPOON, 20); sb.scale = (0.012, 0.018, 0.005)
-cyl_between((0, 0.012, 0.002), (0, 0.02, 0.17), 0.0035, M_STEEL, SPOON, "spoonhandle", caps=False, verts=12)
-
-# ---------- wave dashes ----------
-RAYS = []   # (obj, start, end, phase)
-def ray(s, e, ph):
-    bpy.ops.mesh.primitive_cylinder_add(vertices=10, radius=0.0028, depth=0.026); o = bpy.context.object; o.name = "ray"
-    link(o, M_RAY); noshadow(o); o.rotation_mode = "QUATERNION"; o.rotation_quaternion = (V(e) - V(s)).to_track_quat("Z", "Y")
-    RAYS.append((o, V(s), V(e), ph))
-ZPT, ZMT = Z0 + PD + H_PS, Z0 + MB + H_MS
-for k, x in enumerate((PX - 0.065, PX, PX + 0.065)):
-    ray((x, -0.004, 0.27), (x, -0.004, Z0 + PD + 0.002), 0.3 * k)
-ray((-0.28, -0.004, Z_PS), (PX - R_PS + REACH, -0.004, Z_PS), 0.45)
-for k, x in enumerate((MX - 0.022, MX + 0.022)):
-    ray((x, -0.004, 0.27), (x, -0.004, ZMT - REACH), 0.15 + 0.35 * k)
-for k, z in enumerate((Z_MS - 0.022, Z_MS + 0.02)):
-    ray((0.25, -0.004, z), (MX + R_MS - REACH, -0.004, z), 0.6 * k + 0.1)
+    o = box((0, 0, 0), (0.13, 0.20, 0.07), M_CRATE, "crate"); CRATES.append((t4 + 0.15 + 0.45 * k, -0.15 + 0.15 * k, o))
+D0, DSTEP = 0.06, 0.035
+def hull_draft(t):
+    d = D0
+    for (tk, _, _) in CRATES:
+        land = tk + 0.30
+        d += DSTEP * smooth((t - land) / 0.35)
+    return d
+def crate_z(t, tk, k):
+    """crate bottom z in world"""
+    draft = hull_draft(t); floor = WLB - draft + HT
+    s = t - tk
+    if s < 0: return WLB + 0.62
+    z = WLB + 0.62 - 0.5 * G * s * s
+    return max(z, floor + 0.0)
 
 # ---------- labels ----------
-L_PLATE = label("PLATE", (PX, -0.02, 0.135), 0.024, M_WHITE)
-L_MUG = label("MUG", (MX, -0.02, 0.150), 0.024, M_WHITE)
-Q1 = label("?", (PX, -0.02, 0.180), 0.040, M_AMB)
-Q2 = label("?", (MX, -0.02, 0.195), 0.040, M_AMB)
-L_HOT = label("HOT ALL THROUGH", (PX, -0.02, 0.085), 0.016, M_RED)
-L_COLD = label("COLD MIDDLE", (MX, -0.03, 0.128), 0.011, M_BLUE)
-L_3CM = label("3 cm", (MX + R_MS - REACH / 2, -0.012, Z_MS + 0.012), 0.0085, M_WHITE)
-BR = [box((MX + R_MS - REACH / 2, -0.008, Z_MS), (REACH, 0.0015, 0.0015), M_WHITE, "brk"),
-      box((MX + R_MS, -0.008, Z_MS), (0.0015, 0.0015, 0.008), M_WHITE, "brk"),
-      box((MX + R_MS - REACH, -0.008, Z_MS), (0.0015, 0.0015, 0.008), M_WHITE, "brk")]
-for o in BR: noshadow(o)
-L_STAND = label("STAND 3 MIN", (MX, -0.03, 0.150), 0.012, M_AMB)
-L_STIR = label("STIR", (MX, -0.03, 0.150), 0.012, M_WHITE)
+L_BOAT = label("YOUR PAPER BOAT", (0, 0, 0), 0.016, M_WHITE)
+L_SHIP = label("CARGO SHIP", (0, 0, 0), 0.020, M_AMB)
+L_BOLT = label("STEEL BOLT", (BXB + 0.08, -0.08, 1.06), 0.016, M_WHITE)
+L_AIR = label("AIR", (0, 0, 0), 0.075, M_BLUEL)
+L_STEELB = label("THIN STEEL SKIN", (0, 0, 0), 0.032, M_WHITE)
+L_DISP = label("WATER PUSHED ASIDE", (0, 0, 0), 0.034, M_BLUEL)
+L_TSP = label("≈ 1 TEASPOON", (0, 0, 0), 0.014, M_BLUEL)
+L_TONS = label("200,000+ TONNES", (0, 0, 0), 0.022, M_AMB)
+L_WET = label("SOAKING UP WATER", (0, 0, 0), 0.016, M_RED)
+TRACKED = ((L_BOAT, 15), (L_SHIP, 10), (L_BOLT, 10), (L_AIR, 3), (L_STEELB, 15), (L_DISP, 18), (L_TSP, 12), (L_TONS, 15), (L_WET, 16))
 
 # ---------- lights ----------
-def area(name, e, size, col, loc, rot):
-    o = bpy.data.objects.new(name, bpy.data.lights.new(name, "AREA")); o.data.energy = e; o.data.size = size
-    o.data.color = col; o.location = loc; o.rotation_euler = rot; S.collection.objects.link(o); return o
-CAVL = area("cavlight", 6, 0.25, (1.0, 0.86, 0.62), (0.0, 0.0, 0.275), (0, 0, 0))
-area("key", 40, 0.8, (1.0, 0.95, 0.88), (-0.25, -0.9, 0.55), (math.radians(60), 0, math.radians(-15)))
-area("fill", 14, 0.8, (0.8, 0.88, 1.0), (0.5, -0.7, 0.3), (math.radians(70), 0, math.radians(35)))
-area("room", 60, 2.0, (1.0, 0.95, 0.9), (0, -0.4, 1.4), (0, 0, 0))
+key = bpy.data.objects.new("key", bpy.data.lights.new("key", "AREA")); key.data.energy = 220; key.data.size = 1.5
+key.data.color = (1.0, 0.95, 0.88); key.location = (0.6, -1.2, 2.4); key.rotation_euler = (math.radians(35), 0, math.radians(25)); S.collection.objects.link(key)
+fill = bpy.data.objects.new("fill", bpy.data.lights.new("fill", "AREA")); fill.data.energy = 90; fill.data.size = 2.0
+fill.data.color = (0.80, 0.88, 1.0); fill.location = (-1.0, -1.0, 1.8); fill.rotation_euler = (math.radians(55), 0, math.radians(-40)); S.collection.objects.link(fill)
+keyB = bpy.data.objects.new("keyB", bpy.data.lights.new("keyB", "AREA")); keyB.data.energy = 300; keyB.data.size = 2.0
+keyB.data.color = (1.0, 0.95, 0.88); keyB.location = (XB + 0.6, -1.6, 2.2); keyB.rotation_euler = (math.radians(45), 0, math.radians(20)); S.collection.objects.link(keyB)
 
-# ---------- animation ----------
-T_TH0 = t3 + 0.05                 # thermal view on
-T_DEL = (t3 + 0.35, t3 + 2.0)     # hot shell grows to ~3 cm
-T_STIR = (t7 + 0.05, t7 + 1.05)
-TIMES = {}
+SETB = (t3 - 0.05, t5 - 0.05)
 for f in range(0, N + 1):
     t = f / FPS
-    cutv = t3 - 0.05 <= t < T_LOOP
-    for o in FULL: vis(o, not cutv, f)
-    for o in CUT: vis(o, cutv, f)
-    # heat
-    thermal = clamp01((t - T_TH0) / 0.35) if t < T_LOOP else 0.0
-    delta = REACH * smooth((t - T_DEL[0]) / (T_DEL[1] - T_DEL[0])) + 0.006 * smooth((t - t5) / (t6 - t5 + 1.0))
-    stir = smooth((t - T_STIR[0]) / (T_STIR[1] - T_STIR[0])) * 0.85 if t < T_LOOP else 0.0
-    key_heat(f, delta, thermal, stir)
-    # microwave light: warmer while cooking
-    cook = t2 - 0.05 <= t < t4
-    CAVL.data.energy = 14 if cook else 6; CAVL.data.keyframe_insert("energy", frame=f)
-    # waves
-    for o, s, e, ph in RAYS:
-        on = cook and t >= t2 + 0.1
-        L_ = (e - s).length; u = ((t - t2) * 0.55 / L_ + ph) % 1.0 if on else 0.0
-        o.location = s.lerp(e, u); o.keyframe_insert("location", frame=f)
-        vis(o, on and u < 0.97, f)
+    setA = not (SETB[0] <= t < SETB[1])
+    z, tilt, wet = boat_state(t)
+    BOAT.location = (BX0, BY0, z); BOAT.rotation_euler = (math.radians(tilt), 0, math.radians(-8))
+    BOAT.keyframe_insert("location", frame=f); BOAT.keyframe_insert("rotation_euler", frame=f)
+    WET.default_value = wet; WET.keyframe_insert("default_value", frame=f)
+    PEM.default_value = 0.0; PEM.keyframe_insert("default_value", frame=f)
+    HAND.location = hand_off(t); HAND.keyframe_insert("location", frame=f)
+    vis(HAND, (t < 1.5) or (t >= T_LOOP), f)
+    # landing ring for the boat
+    rr = None
+    for rel in TREL:
+        th = rel + math.sqrt(2 * (CZ0 - B_FLOAT) / 3.5)
+        if th <= t < th + 0.8: rr = t - th
+    vis(RING, rr is not None, f, base=((0.02 + 0.05 * rr, 0.02 + 0.05 * rr, 0.03) if rr is not None else (1, 1, 1)))
+    # ship: bob + settles as containers stack (L6)
+    extra = sum(smooth((t - (t6 + 0.15 + 0.35 * (tier - 2))) / 0.3) for tier in (2, 3)) if t < T_LOOP else 0
+    bob = 0.0015 * math.sin(2 * math.pi * 0.6 * t)
+    SHIP.location = (SX0, SY0, WL + bob - 0.004 * extra); SHIP.keyframe_insert("location", frame=f)
+    for tier, bx, by, o in CONT:
+        if tier < 2: on = True
+        else:
+            t_on = t6 + 0.15 + 0.35 * (tier - 2) + 0.03 * (bx + by)
+            on = t_on <= t < T_LOOP
+        vis(o, on, f)
+    # bolt
+    BOLT.location = (BXB, BYB, bolt_z(t)); BOLT.rotation_euler = (math.radians(20), math.radians(10), 0)
+    BOLT.keyframe_insert("location", frame=f); BOLT.keyframe_insert("rotation_euler", frame=f)
+    vis(BOLT, t2 - 0.05 <= t < t3 - 0.05, f)
+    for d, v in DROPS:
+        s = t - T_BSPL
+        if 0 <= s < 0.6:
+            pos = V((BXB, BYB, WL)) + V((v.x * s, v.y * s, v.z * s - 4.9 * s * s)); d.location = pos; vis(d, pos.z > WL - 0.004, f)
+        else: d.location = (BXB, BYB, WL); vis(d, False, f)
+        d.keyframe_insert("location", frame=f)
+    # spoon
+    vis(SPOON, t5 - 0.05 <= t < t6 - 0.05, f)
+    # set B
+    dr = hull_draft(t)
+    HULLB.location = (XB, 0, WLB - dr); HULLB.keyframe_insert("location", frame=f)
+    DISP.location = (XB, -0.003, WLB - dr / 2); vis(DISP, t4 - 0.05 <= t, f, base=(1, 1, dr))
+    DISP.keyframe_insert("location", frame=f)
+    for tk, cx, o in CRATES:
+        o.location = (XB + cx, -0.02, crate_z(t, tk, 0) + 0.035); o.keyframe_insert("location", frame=f)
+        vis(o, tk <= t, f)
     # labels
-    hookish = t < t2 - 0.05 or t >= T_LOOP
-    for o in (Q1, Q2): vis(o, hookish, f)
-    for o in (L_PLATE, L_MUG): vis(o, t < t3 - 0.05 or t >= T_LOOP, f)
-    vis(L_HOT, t4 + 0.25 <= t < t5 - 0.05, f)
-    vis(L_COLD, t5 + 0.35 <= t < t7, f)
-    for o in BR + [L_3CM]: vis(o, T_DEL[1] - 0.6 <= t < t4 - 0.05, f)
-    vis(L_STIR, T_STIR[0] <= t < T_STIR[1], f)
-    vis(L_STAND, T_STIR[1] <= t < T_LOOP, f)
-    # spoon: descends in L6, stirs in L7
-    sp_on = t6 - 0.05 <= t < T_LOOP
-    if t < t7:
-        a_ = smooth((t - t6) / 0.6); pos = V((MX + 0.012, 0.018, ZMT + 0.10 - 0.07 * a_)); ang = 0.0
-    else:
-        w = (t - t7) * 2 * math.pi * 1.6 if t < T_STIR[1] + 0.2 else (T_STIR[1] + 0.2 - t7) * 2 * math.pi * 1.6
-        pos = V((MX + 0.016 * math.cos(w), 0.020 + 0.008 * math.sin(w), ZMT - 0.035)); ang = w
-    SPOON.location = pos; SPOON.keyframe_insert("location", frame=f)
-    SPOON.rotation_euler = (0, math.radians(12), 0); SPOON.keyframe_insert("rotation_euler", frame=f)
-    vis(SPOON, sp_on, f)
-    TIMES[f] = None if not cook else 120 * (1 - clamp01((t - t2 - 0.2) / (t4 - t2 - 0.6)))
-
-HUD = empty("hud")
-TIMER = text("2:00", (-0.26, 0.30, 0), (0, 0, 0), 0.13, M_GLOWP, "CENTER", HUD); TIMER.data.font = FNT; noshadow(TIMER)
-TIMER_PL = box((-0.26, 0.315, -0.003), (0.40, 0.22, 0.002), M_PLATE, "timerbg", HUD); noshadow(TIMER_PL)
-TIMER_LB = text("BOTH · SAME POWER", (-0.26, 0.385, 0), (0, 0, 0), 0.036, M_WHITE, "CENTER", HUD); TIMER_LB.data.font = FNT; noshadow(TIMER_LB)
-def upd(scene, depsgraph=None):
-    v = TIMES.get(scene.frame_current)
-    TIMER.data.body = "2:00" if v is None else f"{int(v) // 60}:{int(v) % 60:02d}"
-bpy.app.handlers.frame_change_pre.append(upd)
+    L_BOAT.location = (BX0 - 0.075, BY0, WL + 0.125); vis(L_BOAT, t < t2 - 0.05, f)
+    L_SHIP.location = (SX0, SY0, WL + 0.125); vis(L_SHIP, t < t2 - 0.05, f)
+    vis(L_BOLT, T_BSPL <= t < t3 - 0.05, f)
+    L_AIR.location = (XB, -0.05, WLB - dr + HH * 0.62); vis(L_AIR, t3 + 0.2 <= t < t4 + 0.15, f)
+    L_STEELB.location = (XB, -0.05, WLB - dr + HH + 0.06); vis(L_STEELB, t3 + 0.5 <= t < t4 + 0.15, f)
+    L_DISP.location = (XB, -0.20, WLB - dr + 0.035); vis(L_DISP, t4 + 0.9 <= t < t5 - 0.05, f)
+    L_TSP.location = (BX0 + 0.005, BY0 - 0.02, WL + 0.145); vis(L_TSP, t5 + 0.2 <= t < t6 - 0.05, f)
+    L_TONS.location = (SX0, SY0, WL + 0.135); vis(L_TONS, t6 + 0.6 <= t < t7 - 0.05, f)
+    L_WET.location = (BX0 - 0.02, BY0, WL + 0.12); vis(L_WET, t7 + 0.4 <= t < T_LOOP, f)
+    for o, _ in TRACKED: o.keyframe_insert("location", frame=f)
+    key.data.energy = 220 if setA else 0; key.data.keyframe_insert("energy", frame=f)
+    keyB.data.energy = 0 if setA else 300; keyB.data.keyframe_insert("energy", frame=f)
 
 # ---------- camera ----------
 cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); S.collection.objects.link(cam); S.camera = cam
-cam.data.sensor_fit = "VERTICAL"; cam.data.sensor_height = 24; cam.data.clip_end = 20; cam.data.clip_start = 0.01
+cam.data.sensor_fit = "VERTICAL"; cam.data.sensor_height = 24; cam.data.clip_end = 100; cam.data.clip_start = 0.01
 tgt = empty("tgt"); c = cam.constraints.new("TRACK_TO"); c.target = tgt
 c.track_axis = "TRACK_NEGATIVE_Z"; c.up_axis = "UP_Y"
 def fixed(pa, ta, pb=None, tb=None):
     pb = pb or pa; tb = tb or ta
     return (V(pa), V(ta), V(pb), V(tb))
-CX = (PX + MX + 0.012) / 2
-HOOK = fixed((CX, -0.52, 0.21), (CX, 0.0, 0.055), (CX, -0.48, 0.20), (CX, 0.0, 0.055))
+HOOK = fixed((0.04, -0.82, 1.64), (0.03, 0.0, 1.13), (0.04, -0.79, 1.62), (0.03, 0.0, 1.13))
 SEG = [
-    (0.0, t2 - 0.05, HOOK, 17, 17),
-    (t2 - 0.05, t3 - 0.05, fixed((CX + 0.02, -0.78, 0.17), (CX + 0.03, 0.0, 0.09), (CX + 0.02, -0.72, 0.16), (CX + 0.03, 0.0, 0.09)), 17, 17),
-    (t3 - 0.05, t4 - 0.05, fixed((CX, -0.52, 0.075), (CX, 0.0, 0.065), (CX, -0.47, 0.072), (CX, 0.0, 0.065)), 17, 17),
-    (t4 - 0.05, t5 - 0.05, fixed((PX, -0.42, 0.10), (PX, 0.0, 0.035), (PX, -0.38, 0.095), (PX, 0.0, 0.035)), 18, 18),
-    (t5 - 0.05, t6 - 0.05, fixed((MX + 0.01, -0.31, 0.095), (MX + 0.01, 0.0, 0.075), (MX + 0.01, -0.28, 0.09), (MX + 0.01, 0.0, 0.075)), 18, 18),
-    (t6 - 0.05, T_LOOP, fixed((MX + 0.01, -0.34, 0.11), (MX + 0.01, 0.0, 0.075), (MX + 0.01, -0.31, 0.105), (MX + 0.01, 0.0, 0.075)), 18, 18),
-    (T_LOOP, DUR + 0.01, HOOK, 17, 17),
+    (0.0, t2 - 0.05, HOOK, 24, 24),
+    (t2 - 0.05, t3 - 0.05, fixed((0.02, -0.78, 1.10), (0.02, 0.0, 1.05), (0.02, -0.72, 1.09), (0.02, 0.0, 1.05)), 28, 28),
+    (t3 - 0.05, t4 - 0.05, fixed((XB, -1.85, 1.10), (XB, 0.0, 1.03), (XB, -1.75, 1.09), (XB, 0.0, 1.03)), 30, 30),
+    (t4 - 0.05, t5 - 0.05, fixed((XB, -1.80, 1.06), (XB, 0.0, 0.98), (XB, -1.85, 1.05), (XB, 0.0, 0.97)), 30, 30),
+    (t5 - 0.05, t6 - 0.05, fixed((BX0 - 0.02, -0.42, 1.36), (BX0 - 0.01, BY0, WL + 0.045), (BX0 - 0.02, -0.40, 1.33), (BX0 - 0.01, BY0, WL + 0.045)), 26, 26),
+    (t6 - 0.05, t7 - 0.05, fixed((SX0 + 0.02, -0.50, 1.40), (SX0, SY0, WL + 0.04), (SX0 + 0.02, -0.46, 1.37), (SX0, SY0, WL + 0.04)), 26, 26),
+    (t7 - 0.05, T_LOOP, fixed((0.06, -0.52, 1.50), (0.08, 0.0, WL + 0.03), (0.10, -0.46, 1.42), (0.12, -0.03, WL + 0.03)), 24, 26),
+    (T_LOOP, DUR + 0.01, HOOK, 24, 24),
 ]
 for f in range(0, N + 1):
     t = f / FPS
@@ -415,18 +479,18 @@ for f in range(0, N + 1):
     cam.location = p; cam.keyframe_insert("location", frame=f)
     tgt.location = q; tgt.keyframe_insert("location", frame=f)
     cam.data.lens = seg[3] + (seg[4] - seg[3]) * u; cam.data.keyframe_insert("lens", frame=f)
-    vis(HUD, TIMES.get(f) is not None and t < T_LOOP, f, base=(0.5 * 12 / cam.data.lens,) * 3)
-HUD.parent = cam; HUD.location = (0, 0, -0.5)
-for o, nch in ((L_PLATE, 5), (L_MUG, 3), (Q1, 1), (Q2, 1), (L_HOT, 15), (L_COLD, 11), (L_3CM, 4), (L_STAND, 11), (L_STIR, 4)):
+
+M_PLATEL = mat("lplate", (0.02, 0.02, 0.03), 0.6)
+for o, nch in TRACKED:
     o.rotation_euler = (0, 0, 0); cc = o.constraints.new("TRACK_TO"); cc.target = cam
     cc.track_axis = "TRACK_Z"; cc.up_axis = "UP_Y"
     sz = o.data.size; w = nch * sz * 0.72 + sz * 0.5
     bpy.ops.mesh.primitive_plane_add(size=1); pl = bpy.context.object; pl.name = o.name + "_bg"
-    pl.data.materials.append(M_PLATE); noshadow(pl); pl.visible_glossy = False
+    pl.data.materials.append(M_PLATEL); noshadow(pl); pl.visible_glossy = False
     for v in pl.data.vertices: v.co.x = v.co.x * w; v.co.y = v.co.y * sz * 1.35; v.co.z = -0.002
     pl.parent = o
-json.dump({"t_loop": T_LOOP, "t_card": tc, "cuts": [s[0] for s in SEG[1:]], "cook": [t2 - 0.05, t4],
-           "thermal": T_TH0, "delta_end": T_DEL[1], "spoon": t6, "stir": list(T_STIR)},
+json.dump({"t_loop": T_LOOP, "t_card": tc, "cuts": [s[0] for s in SEG[1:]], "release": TREL,
+           "bolt_splash": T_BSPL, "crates": [c_[0] + 0.30 for c_ in CRATES], "stack": t6 + 0.15, "wet": t7 + 0.15},
           open("/home/claude/reel/beats.json", "w"), indent=1)
 
 for nm in os.environ.get("HIDE", "").split(","):
