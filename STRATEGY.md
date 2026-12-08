@@ -956,3 +956,17 @@ Totals: 58,266 views (IG 29,532 + YT channel 28,734) · IG followers 7 · YT sub
 Findings: (1) **E22 criterion met early** — TIL-29 1,140 reach at 24 h → 2 of 3 rounds ≥ 1,000 (r2 1,199, r3 1,140); high confidence on the threshold, low on causality (topic confound: all three upper-tier reels are winner-family topics). Formal verdict stays 13 Dec. (2) Three consecutive upper-tier reels (1,044–1,199 reach) across CORE and EXPLORE: the tier now looks set by topic family more than by slot type (medium confidence, n = 3). (3) Conversion unchanged: 0 shares, followers flat at 7 — the gap E27 targets.
 Adjustment applied: none (NEXT BUILD INSTRUCTION "keep current" + 5 Dec addendum). Built **TIL-31 = EXPLORE X1-d microwave myth in the E27 frame** (same soup, same power, same 2 min; plate vs mug; predict hook "One is still cold inside."; thermal cut-away reveal) into READY for 8 Dec 16:00; end card binds **TIL-32 = V13 paper boat vs cargo ship (CORE, lane D)**.
 Experiment status: E22 verdict 13 Dec (criterion met); E27 r1 = TIL-31 posts 8 Dec (24 h read 9 Dec); E19 mid gate 13 Dec; E25 waits for 13 Dec.
+
+### Production run 8 Dec 2026 (16:07 EET build run)
+**Slot:** the guard did not publish. Fallback TIL-31 webhook 16:14:06 → held 34 min in Make's queue (Make API degraded) → IG 16:48:26 (exec cba80444… 5 ops; FB e3f2b6ef… 3 ops). Capture by this run (8451991 16:49, 8451995 17:02); store 250779 pruned (38 rows).
+| Reel | Age | IG views / reach | Hook hold | Watch | YT |
+|---|---|---|---|---|---|
+| TIL-25 mantis (E22 r1) | 7.0 d | 166 / 129 | 72.8 % | 8.7 s | 1,407 |
+| TIL-28 avalanche (EXPLORE) | 70.4 h | 1,425 / 1,051 | 62.4 % | 8.8 s | 1,386 |
+| TIL-29 heart (E22 r3) | 48.8 h | 1,624 / 1,142 | 69.1 % | 9.1 s | 1,149 |
+| TIL-30 sound (CORE) | 24.8 h | 1,489 / 1,098 | 68.0 % | 9.2 s | 1,439 |
+| TIL-31 microwave (E27 r1) | 0 h | 0 / 0 | – | – | 3 |
+Totals 59,843 views (IG 31,033 + YT channel 28,810); IG followers 7; YT subs 9; 0 shares on 31 reels.
+Findings: (1) four upper-tier reels in a row (TIL-27..30), TIL-30 hook hold 68.0 % — medium confidence: winner family + E22 hand hold the tier (retain). (2) IG reach freezes after day 1 (TIL-28 +7, TIL-29 +2 since 7 Dec) — high confidence (retain day-1 read). (3) Shares still 0 — E27 r1 posted 49 min late: note as a confound in the 19 Dec review.
+Adjustment applied: none (NEXT BUILD INSTRUCTION "keep current"). Built **TIL-32 = CORE V13 paper boat vs cargo ship** (E22 hand drops the paper boat at 0.10 s; bolt sinks; cut-away hull "AIR"; crates → hull settles, displaced water glows; teaspoon vs 200,000+ t; paper soaks and sinks) into READY; end card binds **TIL-33 = X4-b steel spoon vs wooden spoon (E27 r2)**.
+Experiment status: E22 verdict 13 Dec (criterion met); E27 r1 live, r2 next; E19 mid gate 13 Dec; E25 waits.
