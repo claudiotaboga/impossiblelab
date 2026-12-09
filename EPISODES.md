@@ -34,13 +34,13 @@
 | 29 | TIL-29 | 6 Dec 2026 16:00:47 (on time; webhook 16:00:06; publish-only run; from READY) | Your heart vs a hummingbird's | Your heart is seventeen times slower. | 15.0 s | 92b529d45ff5492dbb5de8ce06fb3561 · FB c65503fa0e294a4abcfe73e23a26421d | [DgnBNMUBG9n](https://www.instagram.com/reel/DgnBNMUBG9n/) | [QjFKLXNJkjE](https://youtube.com/shorts/QjFKLXNJkjE) |
 | 30 | TIL-30 | 7 Dec 2026 16:01:25 (on time; webhook 16:00:04; publish-only run; from READY) | If sound travelled at walking speed | Your hello: nearly four seconds late. | 15.0 s | 573c69d1d1f846098827e5b64f50ac6d · FB 47f8aa53264f463daa4d7f777a6e05ef | [DgpmFsNSH7i](https://www.instagram.com/reel/DgpmFsNSH7i/) | [oWrGhyIv9O4](https://youtube.com/shorts/oWrGhyIv9O4) |
 | 31 | TIL-31 | 8 Dec 2026 16:48:26 (~49 min late — **fallback by the 16:07 build run: the guard did not publish** (no execution, no lock, no register row by 16:13); webhook sent 16:14:06, then sat 34 min in Make's queue (Make API degraded: connector timeouts, Bad Gateway) before exec started 16:47:59; from READY) | The microwave myth: same soup, plate vs mug (EXPLORE X1-d, E27 r1) | One is still cold inside. | 15.0 s | cba8044408a34b7faa5ac1c7c1d4595f · FB e3f2b6ef9c5946c5925be3845a6988ba | [DgsQRTxSt1U](https://www.instagram.com/reel/DgsQRTxSt1U/) | [29RWqC9YXl4](https://youtube.com/shorts/29RWqC9YXl4) |
+| 33 | TIL-33 | 9 Dec 2026 16:01 (on time; webhook 16:00:04; publish-only run; from READY; first What-If format reel) | What one coffee really does to your brain | This is you, one sip of coffee later. | 30.0 s | 3d1b6398acc84462820f6d94cb036b8c · FB 20bc97f01ef24e84b91330351953ac95 | IG permalink pending (not retrievable: store 250779 listing capped at 100 of 161 records, needs prune) | YouTube link pending (same) |
 
 ## READY TO PUBLISH
 Buffer: the daily run publishes the first entry here at 16:00 EET (its `meta.json` is final and its video is already hosted), moves it to the register, then builds the next episode into this section.
 
 | Episode ID | Folder | Premise | Hook line | Length | SHA-256 | Built |
 |---|---|---|---|---|---|---|
-| TIL-33 | episodes/33-caffeine-whatif | What one coffee really does to your brain (**What-If format**, Claudio 9 Dec: 30 s, Higgsfield AI shots, am_michael voice) | This is you, one sip of coffee later. | 30.0 s | c28ec680078b982ea15afb0df8e75871c02b6d424109b79a11eb991e999fb944 | 9 Dec 2026 03:45 EET (chat with Claudio) |
 
 **PARKED (not for the guard):** TIL-32 paper boat vs cargo ship (episodes/32-paper-boat-vs-cargo-ship, old 15 s Blender format, SHA 7c347218…, QA pass) — taken out of READY on 9 Dec by Claudio's format switch ("start from dec 9 slot and go on" with the What-If format). Emergency fallback only: a build run may move it back into READY if a What-If build fails and READY would otherwise be empty.
 
