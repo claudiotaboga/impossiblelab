@@ -30,6 +30,9 @@ Totals 59,843 views (IG 31,033 + YT channel 28,810) · IG followers 7 · YT subs
 | TIL-30 sound (CORE) | 24.8 h | 1,489 / 1,098 | 68.0 % | 9.2 s | 1,439 |
 | TIL-31 microwave (E27 r1) | 0 h | 0 / 0 | – | – | 3 |
 
+## Format direction (Claudio, 9 Dec) — see BRIEF.md amendment
+W-lane = what.if.explainer-type premises (body / everyday myth-buster, named second person, verdict + source in caption, amplify hits in 48 h). Replaces EXPLORE X-rotation from TIL-34; TIL-33 (E27 spoons) and TIL-35 stay. E25 starts with first W reel. Principles only, no copying. Judge at 13 Dec check.
+
 ## Checkpoint rule (Claudio, 9 Dec)
 No capture in a checkpoint window → read the first capture ≥ 44 h after posting (free), state the actual age; never add snapshot runs for checkpoints. Make 8451991 now fails loudly on an IG API error; still verify new IG rows exist after each run.
 
