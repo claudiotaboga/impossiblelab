@@ -1,51 +1,46 @@
 # STATE — read this first (compact; the build run rewrites it at the end of every run, ≤ 6 KB)
-Updated: 8 Dec 2026 ~17:55 EET (production run). Full history stays in CAMPAIGN_LOG.md / STRATEGY.md / EPISODES.md (append-only; do not read them in full).
+Updated: 9 Dec 2026 ~16:50 EET (production run). Full history stays in CAMPAIGN_LOG.md / STRATEGY.md / EPISODES.md (append-only; do not read them in full).
 
 ## Cadence and publishing
-- **DAILY** (Claudio, 5 Dec: "run everyday"). Guard task posts 16:00 EET (fires 15:54) and captures stats; build task 16:07: checks the slot (fallback publish only if empty after 16:05), reads the guard capture (store 250779), builds one reel into READY.
-- **8 Dec incident:** the guard did not publish (no exec, no lock, no row). Fallback webhook sent 16:14:06; Make held it 34 min in the queue (API Bad Gateway / connector timeouts) → TIL-31 live 16:48:26 (exec cba80444…, IG DgsQRTxSt1U, YT 29RWqC9YXl4, FB e3f2b6ef…). Claudio notified. If the guard misses again, check its scheduled task runs.
-- READY now: **TIL-33** "What one coffee really does to your brain" (episodes/33-caffeine-whatif, SHA c28ec680…, 30 s **What-If format**) → guard slot **Wed 9 Dec 16:00**. TIL-32 paper boat PARKED (emergency fallback only, see EPISODES.md).
-- Next build (9 Dec 16:07): **TIL-34 = X4-b steel spoon vs wooden spoon in the What-If format** (Claudio 9 Dec). Then winner-family topics (rule D), all What-If format.
-- Store 250779 pruned 8 Dec (38 superseded snapshots; 61 left). Prune again when the listing returns ≥ 90.
+- **DAILY** (Claudio, 5 Dec). Guard task posts 16:00 EET (fires 15:54) and captures stats; build task 16:07: checks the slot (fallback publish only if empty after 16:05), reads the guard capture (store 250779), builds one reel into READY.
+- 9 Dec: guard published **TIL-33** caffeine (first What-If reel) on time 16:00:45 — exec 3d1b6398…, FB 20bc97f0…, IG DguvlxxTacg, YT 5hXwLWMayt4. (8 Dec guard miss was a one-off so far.)
+- READY now: **TIL-34** "Steel spoon vs wooden spoon in a hot pot" (episodes/34-spoons-whatif, SHA fd8de5b0…, 30 s What-If) → guard slot **Thu 10 Dec 16:00**. TIL-32 paper boat PARKED (emergency fallback only).
+- Next build (10 Dec 16:07): first item of the **winner-family shortlist** in EPISODES.md (after X4-b): I8 turkey isn't what makes you sleepy → X1-b head heat → I6 hot water freezing → I11 ice cube … (all What-If format).
+- Store 250779 pruned 9 Dec (97 superseded snapshots; ≈ 64 left). The list call returns only the oldest 100 records: prune again as soon as it returns 100, otherwise today's capture is cut off.
+
+## FORMAT (Claudio, 9 Dec) — What-If from the 9 Dec slot; overrides the old 15 s template
+Spec: STRATEGY.md last NEXT BUILD INSTRUCTION + 480p line, episodes/33-caffeine-whatif, episodes/34-spoons-whatif/README.md, pipeline/whatif/ (voice_wi.py → wi.py mix → wi.py ovl → assemble.sh; edit LINES, NOTES, end disclaimer note, slot durations D + xfade offsets). 30 s · 6 Higgsfield shots (seedance_2_5 via model auto, 9:16, **480p**, 5 s, no audio, 15 credits each; cap 110/reel incl. one regeneration) · am_michael 0.98 · START 0.30 s, GAP 0.38 s (TIL-34; speech must end ≤ ≈ 26.5 s) · 2–4-word captions at 1300 px · tiny top-left source notes, no overlap · end: Follow line + disclaimer note · caption: verdict + sources, send line, 🔔 series line, ⚠️ line, ≤ 8 hashtags. No title, chips, FOLLOW pill, card or TOMORROW card.
+- Build tips: check every shot on a contact sheet (frames 10/60/110) — TIL-34 shot 6 take 1 morphed a steel spoon into wood mid-clip; a prompt saying "only one spoon … wooden from start to end" fixed it. Kokoro models download in ~1 min in the background. Last slot may be ≈ 8.6 s (clip slowed 1.35× + short freeze under the end text).
+- **Higgsfield credits: 1,021** (≈ 9 reels at ≈ 105). Stop rule < 150 → push-notify + move TIL-32 into READY.
 
 ## Standing rules (Claudio) — unchanged
-15 s / Kokoro af_heart 1.10 (pipeline/config.py) · verified science, sources in meta.json · "⚠️ Don't try this." on caption + card (E24 "✅ Safe to try" only for harmless self-tests) · FOLLOW pill 5.0–8.2 s + end-card follow + caption follow line · caption v2 (share line + series line, no bait, ≤ 8 hashtags) · safe content (mannequins, no graphic harm) · no planets/space (25 Nov) · lane rotation A/B/C/D/E never twice in a row · Playbook v3: 3 of 7 EXPLORE, send test in every brief, breakout protocol · never resend locked/registered episodes, never clear locks, webhook URL never in the repo · "TOMORROW" on the end card = the next post (daily = literal) · weekly run produces the infographic report (6 Dec).
+Verified science, sources in meta.json · "⚠️ Don't try this." on caption + end note (✅ only for harmless self-tests) · follow invite in video end + caption 🔔 line · caption v2 (share line + series line, no bait) · safe content (no graphic harm, no brands/real people) · no planets/space · W-lane rules (body / everyday myth-buster, named second person, verdict + source in caption, amplify hits in 48 h) · never resend locked/registered episodes, never clear locks, webhook URL never in the repo.
 
 ## Active experiments
-- NEXT BUILD INSTRUCTION in force: STRATEGY.md "from 5 Dec 2026 weekly check" + "5 Dec Claudio-approved addendum" (E27 on TIL-31/33/35), confirmed "keep current" by the 6 Dec weekly check. Next weekly check Sun 13 Dec.
-- E22 POV hand (CORE): r1 TIL-25 = 129 (FAIL), r2 TIL-27 = 1,199, r3 TIL-29 = 1,142 → criterion met (2 of 3 ≥ 1,000); formal verdict 13 Dec; topic confound noted. Hand kept as a constant on CORE (TIL-30 1,098 at 24.8 h; TIL-32).
-- E27 "same ___, one change" (EXPLORE TIL-31/33/35): r1 TIL-31 posted 8 Dec 16:48 (49 min late = confound for its day-1 reach); primary IG shares per 1,000 reach (baseline 0 on 31 reels); review ≈ 19 Dec.
-- E19 portfolio: four upper-tier reels in a row (TIL-27..30: 1,199 / 1,051 / 1,142 / 1,098) across CORE and EXPLORE → tier tracks topic family. Mid gate 13 Dec. E25 waits for 13 Dec.
+- What-If format r1 TIL-33, r2 TIL-34. 13 Dec weekly check compares What-If reels with the median of TIL-23..31 on IG reach at ≈ 24 h, watch ratio (avg watch ÷ 30 s) and shares per 1,000 reach.
+- W-lane r1 = TIL-34 (kitchen verdict that settles an argument). Primary: IG shares per 1,000 reach at 24 h (baseline 0 in 33 reels).
+- E22 hand / E27 "same ___, one change" ended by the format switch (confound). E27 r1 TIL-31: 988 reach at 23 h, hook hold 56.5 % (lowest since TIL-18), 0 shares.
+- E19 portfolio / Playbook v3 targets: ≥ 1 breakout by 27 Dec; shares/1,000 reach > 0 by 13 Dec. Mid gate 13 Dec, pivot gate 27 Dec.
 
-## Winner family (topic gate from 2 Dec)
-Top IG reels: olive-oil pool 3,285 · mercury pool 1,779 · ice warship 1,738 · coffee 1,731 · toast 1,663 · push a ship 1,663 · egg 1,661 · heart vs hummingbird 1,624 · sound at walking speed 1,489 (24 h). Low tier (≤ 600 reach): space premises, bacteria, mantis, phone self-test. Rule: YOU/your body + a kitchen or everyday object/liquid + an outcome that sounds wrong; deprioritise animal/biology close-ups and history.
+## Winner family (rule D)
+Top IG reels: olive-oil pool 3,285 · mercury pool 1,779 · ice warship 1,738 · coffee 1,731 · toast 1,663 · push a ship 1,663 · egg 1,661 · heart 1,624 · candle 1,584. Low tier (≤ 600 reach): space, bacteria, mantis, phone self-test. Rule: YOU/your body + a kitchen or everyday object/liquid + an outcome that sounds wrong.
 
-## Latest numbers (build-run capture 8 Dec 16:49 / 17:02 EET; guard did not capture)
-Totals 59,843 views (IG 31,033 + YT channel 28,810) · IG followers 7 · YT subs 9 · 0 shares ever · 0 breakouts. Medians TIL-01..28: IG views 884, reach 670.
+## Latest numbers (guard capture 9 Dec 16:01–16:02 EET)
+Totals ≈ 63.6 k views (IG ≈ 32.5 k across reels in the listing + YT channel 31,163) · IG followers 7 · YT subs 9 · 0 shares ever · 0 breakouts. Median IG reach TIL-01..28: 670.
 | Reel | Age | IG views / reach | Hook hold | Watch | YT |
 |---|---|---|---|---|---|
-| TIL-27 ice warship (E22 r2) | 4.0 d | 1,738 / 1,199 | 61.6 % | 9.2 s | 265 |
-| TIL-28 avalanche (EXPLORE) | 70.4 h | 1,425 / 1,051 | 62.4 % | 8.8 s | 1,386 |
-| TIL-29 heart (E22 r3) | 48.8 h | 1,624 / 1,142 | 69.1 % | 9.1 s | 1,149 |
-| TIL-30 sound (CORE) | 24.8 h | 1,489 / 1,098 | 68.0 % | 9.2 s | 1,439 |
-| TIL-31 microwave (E27 r1) | 0 h | 0 / 0 | – | – | 3 |
-
-## FORMAT SWITCH (Claudio, 9 Dec, chat): What-If format from the 9 Dec slot — overrides the 15 s template
-Spec: STRATEGY.md last NEXT BUILD INSTRUCTION + episodes/33-caffeine-whatif/README.md + pipeline/whatif/ (voice_wi.py → wi.py mix → wi.py ovl → assemble.sh; edit LINES, NOTES and slot durations per episode). 30 s · 6 Higgsfield shots (Seedance auto, 9:16, **480p** (Claudio 9 Dec), no AI audio, 15 credits each ≈ 90/reel; balance ≈ 1,126 ⇒ ≈ 12 reels) · am_michael 0.98 · 2–4-word captions · tiny source notes · end: follow line + disclaimer note · caption ⚠️ + 🔔 lines unchanged. No title, chips, FOLLOW pill, card or TOMORROW end card. If a shot is flagged by Higgsfield, regenerate once with a safer prompt. If credits < 150 or Higgsfield fails: push-notify; move the parked TIL-32 into READY so the slot is never empty.
-
-## Format direction (Claudio, 9 Dec) — see BRIEF.md amendment
-W-lane = what.if.explainer-type premises (body / everyday myth-buster, named second person, verdict + source in caption, amplify hits in 48 h). Replaces EXPLORE X-rotation from TIL-34; TIL-33 (E27 spoons) and TIL-35 stay. E25 starts with first W reel. Principles only, no copying. Judge at 13 Dec check.
+| TIL-26 phone (X3) | 7.0 d | 245 / 189 | 59.3 % | 7.3 s | 1,217 |
+| TIL-29 heart | 72.0 h | 1,624 / 1,142 | 69.1 % | 9.1 s | 1,158 |
+| TIL-30 sound | 48 h | 1,490 / 1,100 | 68.1 % | 9.2 s | 1,940 |
+| TIL-31 microwave (E27 r1) | 23.2 h | 1,420 / 988 | 56.5 % | 8.3 s (55 %) | 514 |
+| TIL-33 caffeine (What-If r1) | 1 h | 0 / 0 | – | – | 0 |
 
 ## Checkpoint rule (Claudio, 9 Dec)
-No capture in a checkpoint window → read the first capture ≥ 44 h after posting (free), state the actual age; never add snapshot runs for checkpoints. Make 8451991 now fails loudly on an IG API error; still verify new IG rows exist after each run.
+No capture in a checkpoint window → read the first capture ≥ 44 h after posting (free), state the actual age; never add snapshot runs for checkpoints. Make 8451991 fails loudly on an IG API error; still verify new IG rows exist after each run.
 
 ## Checkpoints due next
-9 Dec: TIL-26 7 d · TIL-29 72 h · TIL-31 24 h (≈ 16:48). 10 Dec: TIL-30 72 h · TIL-32 24 h (if posted 9 Dec). 11 Dec: TIL-27 7 d · TIL-31 72 h. 12 Dec: TIL-28 7 d. 13 Dec: TIL-29 7 d. Filled 8 Dec: TIL-30 24 h, TIL-28 72 h (70.4 h), TIL-25 7 d (168.7 h).
+10 Dec: TIL-30 72 h · TIL-33 24 h. 11 Dec: TIL-27 7 d · TIL-31 72 h · TIL-34 24 h. 12 Dec: TIL-28 7 d · TIL-33 72 h. 13 Dec: TIL-29 7 d. Filled 9 Dec: TIL-26 7 d, TIL-29 72 h, TIL-31 24 h.
 
 ## Pending Claudio decisions
-- Guard miss on 8 Dec: check scheduled task "TIL publish-only — 16:00 slot guard" ran today (Make was degraded; cause unconfirmed from this run).
-- Proposal: make IG insights scenario 8451991 fail loudly on 0 media.
-- Higgsfield A/B test of an AI-generated hook shot (needs an API key at open.higgsfield.ai if automated).
-
-## Build tips (full notes: README.md, last 20 lines)
-Install bpy wheel via proxy (~1 min, background at run start). Episode 32 (tank + set B hull, ~110 objects) rendered at only ~4–5 frames/min with 2 processes (≈ 75 min) — start the full render early. Max 2 rounds of test stills. `loft()` in scene_ep32.py builds tapered hulls/paper boats from two outlines. TexCoord "Object" returns 0 in this bpy build — use Geometry Position − centre. Keep camera-facing labels between 27 % and 65 % of frame height (chips at 470 px, captions from ~1250 px).
+- Proposal: make IG insights scenario 8451991 fail loudly on 0 media (loud-failure fix approved 9 Dec — verify on the next runs).
+- Higgsfield top-up before ≈ 9 more reels.
