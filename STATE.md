@@ -30,6 +30,9 @@ Totals 59,843 views (IG 31,033 + YT channel 28,810) · IG followers 7 · YT subs
 | TIL-30 sound (CORE) | 24.8 h | 1,489 / 1,098 | 68.0 % | 9.2 s | 1,439 |
 | TIL-31 microwave (E27 r1) | 0 h | 0 / 0 | – | – | 3 |
 
+## Checkpoint rule (Claudio, 9 Dec)
+No capture in a checkpoint window → read the first capture ≥ 44 h after posting (free), state the actual age; never add snapshot runs for checkpoints. Make 8451991 now fails loudly on an IG API error; still verify new IG rows exist after each run.
+
 ## Checkpoints due next
 9 Dec: TIL-26 7 d · TIL-29 72 h · TIL-31 24 h (≈ 16:48). 10 Dec: TIL-30 72 h · TIL-32 24 h (if posted 9 Dec). 11 Dec: TIL-27 7 d · TIL-31 72 h. 12 Dec: TIL-28 7 d. 13 Dec: TIL-29 7 d. Filled 8 Dec: TIL-30 24 h, TIL-28 72 h (70.4 h), TIL-25 7 d (168.7 h).
 
