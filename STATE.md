@@ -4,8 +4,8 @@ Updated: 8 Dec 2026 ~17:55 EET (production run). Full history stays in CAMPAIGN_
 ## Cadence and publishing
 - **DAILY** (Claudio, 5 Dec: "run everyday"). Guard task posts 16:00 EET (fires 15:54) and captures stats; build task 16:07: checks the slot (fallback publish only if empty after 16:05), reads the guard capture (store 250779), builds one reel into READY.
 - **8 Dec incident:** the guard did not publish (no exec, no lock, no row). Fallback webhook sent 16:14:06; Make held it 34 min in the queue (API Bad Gateway / connector timeouts) → TIL-31 live 16:48:26 (exec cba80444…, IG DgsQRTxSt1U, YT 29RWqC9YXl4, FB e3f2b6ef…). Claudio notified. If the guard misses again, check its scheduled task runs.
-- READY now: **TIL-32** "Paper boat vs cargo ship: why both float" (episodes/32-paper-boat-vs-cargo-ship, SHA 7c347218…) → guard slot **Wed 9 Dec 16:00**. CORE V13 (lane D), E22 hand constant.
-- Next build (9 Dec): **TIL-33 = EXPLORE X4-b steel spoon vs wooden spoon** (binding: TIL-32 end card "TOMORROW: STEEL SPOON VS WOODEN SPOON"; E27 r2: same pot, same 5 min, ONE change = spoon material; predict hook in 1.5 s; verify conductivity steel ≈ 15–50 vs wood ≈ 0.1–0.2 W/m·K and a handle-temperature source; hedge). Then TIL-34 = CORE (lane ≠ C; rule D winner family), TIL-35 = X4-c ladder angle (E27 r3).
+- READY now: **TIL-33** "What one coffee really does to your brain" (episodes/33-caffeine-whatif, SHA c28ec680…, 30 s **What-If format**) → guard slot **Wed 9 Dec 16:00**. TIL-32 paper boat PARKED (emergency fallback only, see EPISODES.md).
+- Next build (9 Dec 16:07): **TIL-34 = X4-b steel spoon vs wooden spoon in the What-If format** (Claudio 9 Dec). Then winner-family topics (rule D), all What-If format.
 - Store 250779 pruned 8 Dec (38 superseded snapshots; 61 left). Prune again when the listing returns ≥ 90.
 
 ## Standing rules (Claudio) — unchanged
@@ -29,6 +29,9 @@ Totals 59,843 views (IG 31,033 + YT channel 28,810) · IG followers 7 · YT subs
 | TIL-29 heart (E22 r3) | 48.8 h | 1,624 / 1,142 | 69.1 % | 9.1 s | 1,149 |
 | TIL-30 sound (CORE) | 24.8 h | 1,489 / 1,098 | 68.0 % | 9.2 s | 1,439 |
 | TIL-31 microwave (E27 r1) | 0 h | 0 / 0 | – | – | 3 |
+
+## FORMAT SWITCH (Claudio, 9 Dec, chat): What-If format from the 9 Dec slot — overrides the 15 s template
+Spec: STRATEGY.md last NEXT BUILD INSTRUCTION + episodes/33-caffeine-whatif/README.md + pipeline/whatif/ (voice_wi.py → wi.py mix → wi.py ovl → assemble.sh; edit LINES, NOTES and slot durations per episode). 30 s · 6 Higgsfield shots (Seedance auto, 9:16, 720p, no AI audio, ≈ 35 credits each; balance ≈ 1,126) · am_michael 0.98 · 2–4-word captions · tiny source notes · end: follow line + disclaimer note · caption ⚠️ + 🔔 lines unchanged. No title, chips, FOLLOW pill, card or TOMORROW end card. If a shot is flagged by Higgsfield, regenerate once with a safer prompt. If credits < 300 or Higgsfield fails: push-notify; move the parked TIL-32 into READY so the slot is never empty.
 
 ## Format direction (Claudio, 9 Dec) — see BRIEF.md amendment
 W-lane = what.if.explainer-type premises (body / everyday myth-buster, named second person, verdict + source in caption, amplify hits in 48 h). Replaces EXPLORE X-rotation from TIL-34; TIL-33 (E27 spoons) and TIL-35 stay. E25 starts with first W reel. Principles only, no copying. Judge at 13 Dec check.

@@ -1,4 +1,4 @@
-# WI-01 — What-If format test: what caffeine really does to you (DRAFT, not in READY)
+# TIL-33 (was WI-01) — What-If format: what caffeine really does to you — READY for 9 Dec 16:00 (Claudio: "start from dec 9 slot and go on")
 Asked by Claudio 9 Dec 2026 (reference: @what.if.explainer reel "This is you sneaking into your mom's blood…"). Choices: one test reel · Higgsfield AI video · 30 s · disclaimer/follow kept but subtle.
 - Format: 30.0 s, second-person story, mirrored ending; 6 AI shots (Higgsfield Seedance 2.5, 720p → 1080×1920, 0.4 s cross-fades); Kokoro am_michael 0.98 (deep male, like the reference ≈ 96 Hz); 2–4-word captions at 1300 px; tiny top-left source notes; FOLLOW line + red-ish disclaimer note at the end; cinematic pad + sub drone + soft pulse, voice-ducked; −14.2 LUFS, TP −1.9 dBFS, max 3.97 Mbps / 1 s.
 - Higgsfield: 7 generations × 35 credits (shot 1 flagged by the filter and regenerated with a coffee-surface prompt).

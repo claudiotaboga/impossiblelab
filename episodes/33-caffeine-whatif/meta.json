@@ -1,0 +1,29 @@
+{
+ "episode_id": "TIL-33",
+ "status": "ready",
+ "qa_passed": true,
+ "width": 1080,
+ "height": 1920,
+ "duration_seconds": 30.0,
+ "title": "What one coffee really does to your brain",
+ "format": "what-if (Claudio 9 Dec): 30 s, Higgsfield AI shots, am_michael voice",
+ "video_url": "https://raw.githubusercontent.com/claudiotaboga/impossiblelab/main/episodes/33-caffeine-whatif/video.mp4",
+ "caption": "One cup of coffee doesn't give you energy. It hides your tiredness. ☕🧠\n\nCaffeine is absorbed in about 45 minutes, slips into your brain and blocks adenosine — the signal that builds up as your brain works and makes you feel tired. The signal keeps piling up behind the block; when caffeine wears off (half-life ≈ 3–5 h), the tiredness was there the whole time.\n\nSend this to the friend on their fourth coffee of the day.\n\nA new impossible experiment every day. 🔔 Follow @the.impossible.lab (or subscribe on YouTube) so you don't miss it.\n\n⚠️ Don't try this. Don't fight tiredness with more and more caffeine: the FDA cites 400 mg a day for most adults, and it can wreck your sleep.\n\n#caffeine #coffee #brain #sleep #science #biology #whatif #theimpossiblelab",
+ "sources": [
+  "https://nutritionsource.hsph.harvard.edu/caffeine/",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC8467199",
+  "https://www.sleepfoundation.org/how-sleep-works/adenosine-and-sleep",
+  "https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much"
+ ],
+ "qa": {
+  "duration_s": 30.0,
+  "resolution": "1080x1920",
+  "video": "H.264 High yuv420p 24 fps faststart",
+  "audio": "AAC LC 128k 48 kHz stereo",
+  "max_1s_video_mbps": 3.97,
+  "loudness_lufs": -14.2,
+  "true_peak_dbfs": -1.9,
+  "sha256": "c28ec680078b982ea15afb0df8e75871c02b6d424109b79a11eb991e999fb944",
+  "checks": "11 frames inspected (hook 0.3 s, every shot, captions 2-4 words in sync, source notes not overlapping, end follow line + disclaimer note); caption has ⚠️ Don't try this + 🔔 Follow line"
+ }
+}
