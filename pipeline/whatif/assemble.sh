@@ -2,8 +2,8 @@
 # Assemble AI clips (each stretched to its slot + 0.4 s overlap), crossfade, overlay captions, add mix, encode.
 set -euo pipefail
 X=0.4
-# slot lengths (s): S1 0-3.0, S2 3.0-8.5, S3 8.5-11.6, S4 11.6-15.0, S5 15.0-21.6, S6 21.6-30
-D=(3.0 5.5 3.1 3.4 6.6 8.4)
+# slot lengths (s): S1 0-3.7, S2 3.7-7.4, S3 7.4-12.9, S4 12.9-17.0, S5 17.0-21.4, S6 21.4-30
+D=(3.7 3.7 5.5 4.1 4.4 8.6)
 mkdir -p seg
 for i in 1 2 3 4 5 6; do
   d=${D[$((i-1))]}; L=$(python3 -c "print($d + ($X if $i < 6 else 0))")
@@ -13,11 +13,11 @@ for i in 1 2 3 4 5 6; do
 done
 # crossfade chain
 ffmpeg -v error -y -i seg/s1.mp4 -i seg/s2.mp4 -i seg/s3.mp4 -i seg/s4.mp4 -i seg/s5.mp4 -i seg/s6.mp4 -filter_complex "
-[0][1]xfade=transition=fade:duration=$X:offset=3.0[a];
-[a][2]xfade=transition=fade:duration=$X:offset=8.5[b];
-[b][3]xfade=transition=fade:duration=$X:offset=11.6[c];
-[c][4]xfade=transition=fade:duration=$X:offset=15.0[d];
-[d][5]xfade=transition=fade:duration=$X:offset=21.6,trim=duration=30,format=yuv420p[v]" -map "[v]" -c:v libx264 -crf 14 -preset veryfast base.mp4
+[0][1]xfade=transition=fade:duration=$X:offset=3.7[a];
+[a][2]xfade=transition=fade:duration=$X:offset=7.4[b];
+[b][3]xfade=transition=fade:duration=$X:offset=12.9[c];
+[c][4]xfade=transition=fade:duration=$X:offset=17.0[d];
+[d][5]xfade=transition=fade:duration=$X:offset=21.4,trim=duration=30,format=yuv420p[v]" -map "[v]" -c:v libx264 -crf 14 -preset veryfast base.mp4
 # overlay + audio, loudnorm -14 LUFS / TP -2
 J=$(ffmpeg -hide_banner -i mix.wav -af loudnorm=I=-14:TP=-2.0:LRA=11:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p')
 MI=$(echo "$J" | python3 -c "import json,sys;d=json.load(sys.stdin);print(f\"measured_I={d['input_i']}:measured_TP={d['input_tp']}:measured_LRA={d['input_lra']}:measured_thresh={d['input_thresh']}:offset={d['target_offset']}\")")

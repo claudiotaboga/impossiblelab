@@ -1,0 +1,28 @@
+{
+ "episode_id": "TIL-34",
+ "status": "ready",
+ "qa_passed": true,
+ "width": 1080,
+ "height": 1920,
+ "duration_seconds": 30.0,
+ "title": "Steel spoon vs wooden spoon in a hot pot",
+ "format": "what-if (Claudio 9 Dec): 30 s, Higgsfield 480p shots, am_michael voice",
+ "video_url": "https://raw.githubusercontent.com/claudiotaboga/impossiblelab/main/episodes/34-spoons-whatif/video.mp4",
+ "caption": "A steel spoon left in the pot can get too hot to hold. The wooden one stays cool. 🥄🔥\n\nStainless steel conducts heat about 100× better than hardwood (≈ 16 vs ≈ 0.16 W/m·K, Engineering ToolBox), so heat climbs the handle; porous wood barely passes it on. Even at the same temperature, wood feels cooler: it can't push heat into your skin as fast. ISO 13732-1 puts the 1-minute contact burn threshold at 51 °C for bare metal vs 60 °C for wood.\n\nVerdict: leave the wooden one in the pot. Sources: Engineering ToolBox; ISO 13732-1 (via CENELEC Guide 29).\n\nSend this to the friend who always leaves the metal spoon in the sauce.\n\nA new impossible experiment every day. 🔔 Follow @the.impossible.lab (or subscribe on YouTube) so you don't miss it.\n\n⚠️ Don't try this. Don't grab a spoon or handle that has sat in a hot pot to test it: metal and wood can both burn, so use an oven mitt.\n\n#cooking #kitchen #physics #science #kitchenhacks #heat #whatif #theimpossiblelab",
+ "sources": [
+  "https://engineeringtoolbox.com/thermal-conductivity-d_429.html",
+  "https://boss.cenelec.eu/media/Guides/CLC/29_cenelecguide29.pdf",
+  "https://www.iso.org/standard/43558.html"
+ ],
+ "qa": {
+  "duration_s": 30.0,
+  "resolution": "1080x1920",
+  "video": "H.264 High yuv420p 24 fps faststart",
+  "audio": "AAC LC 128k 48 kHz stereo",
+  "max_1s_video_mbps": 4.15,
+  "loudness_lufs": -14.1,
+  "true_peak_dbfs": -1.7,
+  "sha256": "fd8de5b0a0e34ad729947d7a612c1529166cf0c77b15ffe0475e1f0a37362a7b",
+  "checks": "18 frames inspected (hook 0.3 s, every shot, captions 2-4 words in sync, notes not overlapping, end follow line + disclaimer note, nothing in bottom 380 px); shot 6 regenerated once (take 1 morphed steel spoon into wood); caption has ⚠️ Don't try this + 🔔 Follow line, 8 hashtags"
+ }
+}

@@ -1,14 +1,14 @@
 import json, soundfile as sf, numpy as np
 from kokoro_onnx import Kokoro
-LINES = ["This is you, one sip of coffee later.",
- "Caffeine slips through your gut into your blood.",
- "In about forty-five minutes, it's all in.",
- "Then it slips past the wall that guards your brain.",
- "All day, your brain piles up a tiredness signal.",
- "Caffeine plugs its locks. The signal can't land.",
- "You're not less tired. You just can't feel it.",
- "Hours later, caffeine lets go.",
- "And the tiredness was there the whole time."]
+LINES = ["This is you, leaving two spoons in a simmering pot.",
+ "Same pot, same five minutes. Steel versus wood.",
+ "Steel carries heat about a hundred times better.",
+ "Its handle can get too hot to hold.",
+ "The wood stays cool. It's full of tiny air pockets.",
+ "Now heat both to the same temperature.",
+ "The wood still feels cooler.",
+ "It can't push heat into your skin as fast.",
+ "This is you, reaching for the wooden one."]
 k = Kokoro("models/kokoro-v1.0.onnx", "models/voices-v1.0.bin")
 out=[]
 for i,l in enumerate(LINES,1):

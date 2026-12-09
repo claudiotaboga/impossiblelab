@@ -1,0 +1,78 @@
+{
+ "voice": "am_michael",
+ "speed": 0.98,
+ "lines": [
+  {
+   "i": 1,
+   "text": "This is you, leaving two spoons in a simmering pot.",
+   "dur": 3.107,
+   "sr": 24000,
+   "start": 0.3,
+   "end": 3.407
+  },
+  {
+   "i": 2,
+   "text": "Same pot, same five minutes. Steel versus wood.",
+   "dur": 3.341,
+   "sr": 24000,
+   "start": 3.787,
+   "end": 7.128
+  },
+  {
+   "i": 3,
+   "text": "Steel carries heat about a hundred times better.",
+   "dur": 2.847,
+   "sr": 24000,
+   "start": 7.508,
+   "end": 10.355
+  },
+  {
+   "i": 4,
+   "text": "Its handle can get too hot to hold.",
+   "dur": 2.138,
+   "sr": 24000,
+   "start": 10.735,
+   "end": 12.873
+  },
+  {
+   "i": 5,
+   "text": "The wood stays cool. It's full of tiny air pockets.",
+   "dur": 3.382,
+   "sr": 24000,
+   "start": 13.253,
+   "end": 16.635
+  },
+  {
+   "i": 6,
+   "text": "Now heat both to the same temperature.",
+   "dur": 2.134,
+   "sr": 24000,
+   "start": 17.015,
+   "end": 19.149
+  },
+  {
+   "i": 7,
+   "text": "The wood still feels cooler.",
+   "dur": 1.53,
+   "sr": 24000,
+   "start": 19.529,
+   "end": 21.059
+  },
+  {
+   "i": 8,
+   "text": "It can't push heat into your skin as fast.",
+   "dur": 2.324,
+   "sr": 24000,
+   "start": 21.439,
+   "end": 23.763
+  },
+  {
+   "i": 9,
+   "text": "This is you, reaching for the wooden one.",
+   "dur": 2.284,
+   "sr": 24000,
+   "start": 24.143,
+   "end": 26.427
+  }
+ ]
+}

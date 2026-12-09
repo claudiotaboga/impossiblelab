@@ -4,7 +4,7 @@ import numpy as np, soundfile as sf
 from scipy.signal import resample_poly, butter, sosfilt
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 DUR, FPS, W, H = 30.0, 24, 1080, 1920
-START, GAP = 0.35, 0.45
+START, GAP = 0.3, 0.38
 VOICE = "am_michael"
 L = json.load(open("vo/lines.json"))
 t = START
@@ -28,12 +28,10 @@ for l in L:
 END_SPEECH = L[-1]["end"]
 CHUNKS = [(txt, t0) for l in L for txt, t0 in l["chunks"]]
 NOTES = [  # tiny top-left source notes (reference style)
-    (L[0]["start"], L[1]["end"] + 0.2, "you, minutes after one cup of coffee"),
-    (L[2]["start"], L[2]["end"] + 0.3, "absorbed within ~45 min · Harvard Nutrition Source"),
-    (L[3]["start"], L[3]["end"] + 0.3, "crosses the blood–brain barrier · Ref. PMC8467199"),
-    (L[4]["start"], L[4]["end"] + 0.3, "adenosine builds up as your brain works · Sleep Foundation"),
-    (L[5]["start"], L[6]["end"] + 0.3, "caffeine blocks adenosine receptors"),
-    (L[7]["start"], L[7]["end"] + 0.3, "half-life ≈ 3–5 h (range 1.5–9.5 h)"),
+    (L[0]["start"], L[1]["end"] + 0.2, "you, same pot, same 5 minutes · steel vs wood"),
+    (L[2]["start"], L[3]["end"] + 0.3, "stainless steel ≈ 16 W/m·K vs hardwood ≈ 0.16 W/m·K · Engineering ToolBox"),
+    (L[4]["start"], L[4]["end"] + 0.3, "wood is porous: thin cell walls around air-filled cells"),
+    (L[5]["start"], L[7]["end"] + 0.3, "1-min contact burn threshold: bare metal 51 °C, wood 60 °C · ISO 13732-1"),
 ]
 F = "/usr/share/fonts/opentype/inter/"
 def font(w, s): return ImageFont.truetype(F + f"Inter-{w}.otf", s)
@@ -62,7 +60,7 @@ def overlay(t):
         a = ease((t - END_SPEECH - 0.4) / 0.5)
         stext(img, (W / 2, CAP_Y - 40), "Follow @the.impossible.lab", font("Bold", 50), (255, 255, 255, int(255 * a)))
         stext(img, (W / 2, CAP_Y + 30), "a new impossible experiment every day", font("Medium", 32), (235, 230, 220, int(235 * a)), stroke=2)
-        stext(img, (64, 120), "Don't try this: over 400 mg caffeine/day (≈ 4 cups) is too much · FDA", font("Medium", 26), (255, 150, 120, int(230 * a)), anchor="lm", blur=4, stroke=0)
+        stext(img, (64, 120), "Don't try this: pot handles and spoons in a hot pot can burn · use a mitt", font("Medium", 26), (255, 150, 120, int(230 * a)), anchor="lm", blur=4, stroke=0)
     return img
 
 def mix():
