@@ -7,7 +7,7 @@
  "duration_seconds": 15.0,
  "title": "Why a paper boat and a cargo ship float the same way",
  "video_url": "https://raw.githubusercontent.com/claudiotaboga/impossiblelab/main/episodes/32-paper-boat-vs-cargo-ship/video.mp4",
- "caption": "A paper boat and a 400 m cargo ship float for the same reason. 📄🚢\n\nSteel is about 8× heavier than water, but a hull is mostly air. Anything settles until it has pushed aside its own weight of water (Archimedes' principle). Your A4 paper boat (≈ 5 g) pushes aside about a teaspoon. A loaded giant container ship pushes aside more than 200,000 tonnes and sits about 16 m deep. The catch: paper soaks up water, gets heavier, and sinks.\n\nSend this to the friend who still folds paper boats with their kids.\n\nA new impossible experiment every day — tomorrow: a steel spoon vs a wooden spoon. 🔔 Follow @the.impossible.lab (or subscribe on YouTube) so you don't miss it.\n\n⚠️ Don't try this. Keep toy boats away from harbour, canal and river edges: cold, deep water and passing ships are deadly.\n\n#physics #buoyancy #archimedes #ships #paperboat #science #stem #theimpossiblelab",
+ "caption": "A paper boat and a 400 m cargo ship float for the same reason. 📄🚢\n\nSteel is about 8× heavier than water, but a hull is mostly air. Anything settles until it has pushed aside its own weight of water (Archimedes' principle). Your A4 paper boat (≈ 5 g) pushes aside about a teaspoon. A loaded giant container ship pushes aside more than 200,000 tonnes and sits about 16 m deep. The catch: paper soaks up water, gets heavier, and sinks.\n\nSend this to the friend who still folds paper boats with their kids.\n\nA new impossible experiment every day. 🔔 Follow @the.impossible.lab (or subscribe on YouTube) so you don't miss it.\n\n⚠️ Don't try this. Keep toy boats away from harbour, canal and river edges: cold, deep water and passing ships are deadly.\n\n#physics #buoyancy #archimedes #ships #paperboat #science #stem #theimpossiblelab",
  "sources": [
   "https://www.britannica.com/science/Archimedes-principle",
   "https://hypertextbook.com/facts/2004/KarenSutherland.shtml (steel 7.75-8.05 g/cm3)",
@@ -24,7 +24,7 @@
   "max_1s_video_mbps": 2.87,
   "loudness_lufs": -14.1,
   "true_peak_dbfs": -1.9,
-  "sha256": "7c3472183dee1be5c799cbdd13ecc817339f0aa57f5db5f0026b2d921a4ca665",
+  "sha256": "bde7515151ff5d32bbb764762a6e17ab31173a1cbcaa95418204d965d8134c02",
   "frames_inspected": [
    "0.5 (hand + paper boat landed beside cargo ship, title, labels)",
    "3.5 (low view, bolt sinking, chip 1)",
@@ -36,6 +36,7 @@
    "14.2 (card + red disclaimer + TOMORROW + FOLLOW)",
    "14.95 (last frame, loop to hook)"
   ],
-  "checks": "captions in sync, max 2 rows, no clipped labels; FOLLOW pill and end-card follow clear of chips/captions; disclaimer on card and caption; follow line in caption; handle only @the.impossible.lab"
+  "checks": "captions in sync, max 2 rows, no clipped labels; FOLLOW pill and end-card follow clear of chips/captions; disclaimer on card and caption; follow line in caption; handle only @the.impossible.lab",
+  "note_10dec": "End pill 'TOMORROW: STEEL SPOON VS WOODEN SPOON' (stale: spoon reel posted 10 Dec) replaced from 13.95 s by 'A NEW IMPOSSIBLE EXPERIMENT EVERY DAY'; re-encoded H.264 High, audio copied; caption 'tomorrow' clause removed."
  }
 }

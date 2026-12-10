@@ -42,9 +42,9 @@ Buffer: the daily run publishes the first entry here at 16:00 EET (its `meta.jso
 
 | Episode ID | Folder | Premise | Hook line | Length | SHA-256 | Built |
 |---|---|---|---|---|---|---|
-| TIL-35 | episodes/35-turkey-whatif | It's not the turkey that makes you sleepy (What-If r3, W-lane r2; adjustment A1 verdict in line 1) | This is you, blaming the turkey. Wrong suspect. | 30.0 s | 9c1025d976ff99f66a006653faf36293aa2929c4ebbfda0f7a8dd2443d5582cb | 10 Dec 2026 (production run; raw URL 200 + SHA match) |
+| TIL-32 | episodes/32-paper-boat-vs-cargo-ship | Paper boat vs cargo ship: why both float (normal 15 s Blender format; end pill patched 10 Dec to "A NEW IMPOSSIBLE EXPERIMENT EVERY DAY") | Paper boat. Cargo ship. Same trick. | 15.0 s | bde7515151ff5d32bbb764762a6e17ab31173a1cbcaa95418204d965d8134c02 | 8 Dec 2026 (re-encoded 10 Dec) |
 
-**PARKED (not for the guard):** TIL-32 paper boat vs cargo ship (episodes/32-paper-boat-vs-cargo-ship, old 15 s Blender format, SHA 7c347218…, QA pass) — taken out of READY on 9 Dec by Claudio's format switch ("start from dec 9 slot and go on" with the What-If format). Emergency fallback only: a build run may move it back into READY if a What-If build fails and READY would otherwise be empty.
+**PARKED (not for the guard):** TIL-35 turkey myth (episodes/35-turkey-whatif, What-If 30 s, SHA 9c1025d9…, QA pass) — parked 10 Dec by Claudio's "Go back to normal format everyday"; not to be published unless Claudio asks. (TIL-32 moved back to READY 10 Dec for the 11 Dec slot.)
 
 ## Topic queue
 Take the first item that is not in the register. Every premise must be buildable from Blender primitives, safe to show, and its science checkable. Verify every number before use; the notes are starting points, not facts.
