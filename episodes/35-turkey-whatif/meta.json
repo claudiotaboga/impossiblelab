@@ -1,0 +1,27 @@
+{
+ "episode_id": "TIL-35",
+ "status": "ready",
+ "qa_passed": true,
+ "width": 1080,
+ "height": 1920,
+ "duration_seconds": 30.0,
+ "title": "It's not the turkey that makes you sleepy",
+ "format": "what-if (Claudio 9 Dec): 30 s, Higgsfield 480p shots, am_michael voice; adjustment A1 verdict in first line",
+ "video_url": "https://raw.githubusercontent.com/claudiotaboga/impossiblelab/main/episodes/35-turkey-whatif/video.mp4",
+ "caption": "It's not the turkey that makes you sleepy. 🦃😴\n\nTurkey has about as much tryptophan as chicken (≈ 0.24 g per 100 g each, USDA), and cheddar has more (≈ 0.32 g). A normal 85 g serving gives roughly 250 mg, while sleep supplements use 1,000–3,000 mg (Harvard Health). In a protein-rich meal, tryptophan also competes with other amino acids to get into the brain. The likelier cause of the post-dinner nap: digesting one big meal.\n\nVerdict: blame the plate, not the bird. Sources: USDA National Nutrient Database (SR22); Harvard Health Publishing.\n\nSend this to the relative who blames the turkey every holiday.\n\nA new impossible experiment every day. 🔔 Follow @the.impossible.lab (or subscribe on YouTube) so you don't miss it.\n\n⚠️ Don't try this. Don't take sleep supplements or eat a giant meal to test it: supplements can interact with medicines, so ask a doctor first.\n\n#turkey #christmasdinner #thanksgiving #nutrition #sleep #mythbusting #science #theimpossiblelab",
+ "sources": [
+  "https://www.health.harvard.edu/diet-and-nutrition/the-turkey-coma-fact-or-fiction",
+  "https://en.wikipedia.org/wiki/Tryptophan (table: USDA National Nutrient Database SR22)"
+ ],
+ "qa": {
+  "duration_s": 30.0,
+  "resolution": "1080x1920",
+  "video": "H.264 High yuv420p 24 fps faststart",
+  "audio": "AAC LC 128k 48 kHz stereo",
+  "max_1s_video_mbps": 4.43,
+  "loudness_lufs": -14.2,
+  "true_peak_dbfs": -1.5,
+  "sha256": "9c1025d976ff99f66a006653faf36293aa2929c4ebbfda0f7a8dd2443d5582cb",
+  "checks": "12 frames + top-band crops inspected (hook 0.3 s, all 6 shots, captions 2-4 words in sync, 5 notes fit width and never overlap, end follow line + disclaimer note readable, nothing in bottom 380 px); no regeneration needed; caption has ⚠️ Don't try this + 🔔 Follow line, 8 hashtags"
+ }
+}
