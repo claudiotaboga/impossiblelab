@@ -1,0 +1,51 @@
+[
+ {
+  "i": 1,
+  "text": "Most heat doesn't leave your head.",
+  "file": "vo/line1.wav",
+  "dur": 1.425,
+  "sr": 24000
+ },
+ {
+  "i": 2,
+  "text": "No hat in the snow?",
+  "file": "vo/line2.wav",
+  "dur": 1.03,
+  "sr": 24000
+ },
+ {
+  "i": 3,
+  "text": "Your head is about a tenth of your skin, and loses about a tenth.",
+  "file": "vo/line3.wav",
+  "dur": 2.939,
+  "sr": 24000
+ },
+ {
+  "i": 4,
+  "text": "The army once claimed nearly half.",
+  "file": "vo/line4.wav",
+  "dur": 1.683,
+  "sr": 24000
+ },
+ {
+  "i": 5,
+  "text": "Their nineteen-fifties test bundled everything but the head.",
+  "file": "vo/line5.wav",
+  "dur": 2.854,
+  "sr": 24000
+ },
+ {
+  "i": 6,
+  "text": "The real rule?",
+  "file": "vo/line6.wav",
+  "dur": 0.759,
+  "sr": 24000
+ },
+ {
+  "i": 7,
+  "text": "Cover whatever's bare.",
+  "file": "vo/line7.wav",
+  "dur": 1.124,
+  "sr": 24000
+ }
+]

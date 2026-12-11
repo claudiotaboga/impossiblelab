@@ -1,0 +1,40 @@
+{
+ "episode_id": "TIL-36",
+ "status": "ready",
+ "qa_passed": true,
+ "width": 1080,
+ "height": 1920,
+ "duration_seconds": 15.0,
+ "title": "Do you really lose most of your heat through your head?",
+ "video_url": "https://raw.githubusercontent.com/claudiotaboga/impossiblelab/main/episodes/36-head-heat-myth/video.mp4",
+ "caption": "Most of your body heat does NOT leave through your head. 🧣❄️\n\nA bare head loses roughly its share of your bare skin: about 7–10 % of your heat (Vreeman & Carroll, BMJ 2008). The \"nearly half\" figure comes from an old US Army survival manual (40–45 %), traced to a military test where people wore arctic survival suits but no hats, so of course the heat left through the head. Your head and neck are only about 9 % of your skin (burns \"rule of nines\"). Any bare skin leaks heat.\n\nSend this to the person who always says \"put a hat on, you lose half your heat through your head.\"\n\nTomorrow: does hot water really freeze faster? 🔔 Follow @the.impossible.lab (or subscribe on YouTube) so you don't miss it.\n\n⚠️ Don't try this. In freezing weather any bare skin can get frostbite: cover your head, hands and face.\n\n#science #mythbusting #bodyheat #winter #physiology #stem #factcheck #theimpossiblelab",
+ "sources": [
+  "https://www.bmj.com/content/337/bmj.a2769 (Vreeman & Carroll, Festive medical myths, BMJ 2008;337:a2769: US Army FM 21-76 '40 to 45 percent'; arctic survival suits, no hats; <= 10 % through the head; Pretorius 2006)",
+  "https://core.ac.uk/download/46958424.pdf (full text of BMJ 2008;337:a2769)",
+  "https://www.livescience.com/34411-body-heat-loss-head.html (head ~7 % of surface area; 7-10 % of heat; 1950s military study)",
+  "https://www.grough.co.uk/magazine/2008/12/19/hats-heads-and-heat-medics-debunk-decades-old-myth (no more than 10 %; arctic survival suits)",
+  "https://en.wikipedia.org/wiki/Wallace_rule_of_nines (head + neck 9 % of adult body surface)"
+ ],
+ "qa": {
+  "duration_s": 15.0,
+  "resolution": "1080x1920",
+  "video": "H.264 High yuv420p, 24 fps, faststart",
+  "audio": "AAC LC 128k 48 kHz stereo",
+  "max_1s_video_mbps": 2.72,
+  "loudness_lufs": -14.1,
+  "true_peak_dbfs": -2.0,
+  "sha256": "643ece9322a8ed5f24504b8c1721d5940a8e8e645bf148a486d732124fc2e368",
+  "frames_inspected": [
+   "0.0 / 0.3 (hand + beanie, bare head, wisps, title)",
+   "2.3 (beanie tossed)",
+   "4.5 (shorts, heat meter, HEAD block, chip 1)",
+   "7.4 (red 4.5-block overlay + X, ARMY label, chip 2, FOLLOW pill)",
+   "8.6 / 9.5 (arctic suit, wisps from head, HEAD BARE, chip 3)",
+   "11.6 (tee + shorts, BARE SKIN LEAKS)",
+   "12.8 (coat + beanie, COVERED)",
+   "14.2 (card + red disclaimer + TOMORROW + FOLLOW)",
+   "14.95 (hook framing, hand + beanie = loop)"
+  ],
+  "checks": "captions in sync, max 2 rows; 3D labels moved clear of title/chips (re-rendered 200-325); disclaimer on card and caption; follow line in caption; card numbers match sources"
+ }
+}
