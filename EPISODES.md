@@ -36,15 +36,15 @@
 | 31 | TIL-31 | 8 Dec 2026 16:48:26 (~49 min late — **fallback by the 16:07 build run: the guard did not publish** (no execution, no lock, no register row by 16:13); webhook sent 16:14:06, then sat 34 min in Make's queue (Make API degraded: connector timeouts, Bad Gateway) before exec started 16:47:59; from READY) | The microwave myth: same soup, plate vs mug (EXPLORE X1-d, E27 r1) | One is still cold inside. | 15.0 s | cba8044408a34b7faa5ac1c7c1d4595f · FB e3f2b6ef9c5946c5925be3845a6988ba | [DgsQRTxSt1U](https://www.instagram.com/reel/DgsQRTxSt1U/) | [29RWqC9YXl4](https://youtube.com/shorts/29RWqC9YXl4) |
 | 33 | TIL-33 | 9 Dec 2026 16:01 (on time; webhook 16:00:04; publish-only run; from READY; first What-If format reel) | What one coffee really does to your brain | This is you, one sip of coffee later. | 30.0 s | 3d1b6398acc84462820f6d94cb036b8c · FB 20bc97f01ef24e84b91330351953ac95 | IG [DguvlxxTacg](https://www.instagram.com/reel/DguvlxxTacg/) (posted 16:00:45; filled by the 9 Dec build run after pruning store 250779) | YT [5hXwLWMayt4](https://youtube.com/shorts/5hXwLWMayt4) |
 | 34 | TIL-34 | 10 Dec 2026 16:00:58 (on time; webhook 16:00:07; publish-only run; from READY) | Steel spoon vs wooden spoon left in a simmering pot | This is you, leaving two spoons in a simmering pot. | 30.0 s | d795160356c94e7da3a9ad80ef76182c · FB bb1005a38e044ffeab64055dbcb50364 | [DgxUa5ehHag](https://www.instagram.com/reel/DgxUa5ehHag/) | [SRO0mwQltFI](https://youtube.com/shorts/SRO0mwQltFI) |
+| 32 | TIL-32 | 11 Dec 2026 16:00:48 (on time; webhook 16:00:08; publish-only run; from READY) | Paper boat vs cargo ship: why both float | Paper boat. Cargo ship. Same trick. | 15.0 s | a2bce7e475594ee6a76925b79358ff10 · FB f92d24154d6d412fb01c031536cc27d6 | [Dgz5L_XAo7V](https://www.instagram.com/reel/Dgz5L_XAo7V/) | [kP8CHalNNAs](https://youtube.com/shorts/kP8CHalNNAs) |
 
 ## READY TO PUBLISH
 Buffer: the daily run publishes the first entry here at 16:00 EET (its `meta.json` is final and its video is already hosted), moves it to the register, then builds the next episode into this section.
 
 | Episode ID | Folder | Premise | Hook line | Length | SHA-256 | Built |
 |---|---|---|---|---|---|---|
-| TIL-32 | episodes/32-paper-boat-vs-cargo-ship | Paper boat vs cargo ship: why both float (normal 15 s Blender format; end pill patched 10 Dec to "A NEW IMPOSSIBLE EXPERIMENT EVERY DAY") | Paper boat. Cargo ship. Same trick. | 15.0 s | bde7515151ff5d32bbb764762a6e17ab31173a1cbcaa95418204d965d8134c02 | 8 Dec 2026 (re-encoded 10 Dec) |
 
-**PARKED (not for the guard):** TIL-35 turkey myth (episodes/35-turkey-whatif, What-If 30 s, SHA 9c1025d9…, QA pass) — parked 10 Dec by Claudio's "Go back to normal format everyday"; not to be published unless Claudio asks. (TIL-32 moved back to READY 10 Dec for the 11 Dec slot.)
+**PARKED (not for the guard):** TIL-35 turkey myth (episodes/35-turkey-whatif, What-If 30 s, SHA 9c1025d9…, QA pass) — parked 10 Dec by Claudio's "Go back to normal format everyday"; not to be published unless Claudio asks.
 
 ## Topic queue
 Take the first item that is not in the register. Every premise must be buildable from Blender primitives, safe to show, and its science checkable. Verify every number before use; the notes are starting points, not facts.
