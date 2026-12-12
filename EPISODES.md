@@ -37,13 +37,13 @@
 | 33 | TIL-33 | 9 Dec 2026 16:01 (on time; webhook 16:00:04; publish-only run; from READY; first What-If format reel) | What one coffee really does to your brain | This is you, one sip of coffee later. | 30.0 s | 3d1b6398acc84462820f6d94cb036b8c · FB 20bc97f01ef24e84b91330351953ac95 | IG [DguvlxxTacg](https://www.instagram.com/reel/DguvlxxTacg/) (posted 16:00:45; filled by the 9 Dec build run after pruning store 250779) | YT [5hXwLWMayt4](https://youtube.com/shorts/5hXwLWMayt4) |
 | 34 | TIL-34 | 10 Dec 2026 16:00:58 (on time; webhook 16:00:07; publish-only run; from READY) | Steel spoon vs wooden spoon left in a simmering pot | This is you, leaving two spoons in a simmering pot. | 30.0 s | d795160356c94e7da3a9ad80ef76182c · FB bb1005a38e044ffeab64055dbcb50364 | [DgxUa5ehHag](https://www.instagram.com/reel/DgxUa5ehHag/) | [SRO0mwQltFI](https://youtube.com/shorts/SRO0mwQltFI) |
 | 32 | TIL-32 | 11 Dec 2026 16:00:48 (on time; webhook 16:00:08; publish-only run; from READY) | Paper boat vs cargo ship: why both float | Paper boat. Cargo ship. Same trick. | 15.0 s | a2bce7e475594ee6a76925b79358ff10 · FB f92d24154d6d412fb01c031536cc27d6 | [Dgz5L_XAo7V](https://www.instagram.com/reel/Dgz5L_XAo7V/) | [kP8CHalNNAs](https://youtube.com/shorts/kP8CHalNNAs) |
+| 36 | TIL-36 | 12 Dec 2026 16:00:45 (on time; webhook 16:00:06; publish-only run; from READY) | You don't lose most of your heat through your head | Most heat doesn't leave your head. | 15.0 s | 13b1f6beb48445ec92644f8a2ae67fe3 · FB ef617620507541c08ee77b04e3fa8e55 | IG [Dg2d-ojJzW-](https://www.instagram.com/reel/Dg2d-ojJzW-/) | YT [A66JKLLWAL0](https://youtube.com/shorts/A66JKLLWAL0) |
 
 ## READY TO PUBLISH
 Buffer: the daily run publishes the first entry here at 16:00 EET (its `meta.json` is final and its video is already hosted), moves it to the register, then builds the next episode into this section.
 
 | Episode ID | Folder | Premise | Hook line | Length | SHA-256 | Built |
 |---|---|---|---|---|---|---|
-| TIL-36 | episodes/36-head-heat-myth | You don't lose most of your heat through your head (W-lane myth-buster, normal 15 s Blender) | Most heat doesn't leave your head. | 15.0 s | 643ece9322a8ed5f24504b8c1721d5940a8e8e645bf148a486d732124fc2e368 | 11 Dec 2026 |
 
 **PARKED (not for the guard):** TIL-35 turkey myth (episodes/35-turkey-whatif, What-If 30 s, SHA 9c1025d9…, QA pass) — parked 10 Dec by Claudio's "Go back to normal format everyday"; not to be published unless Claudio asks.
 
