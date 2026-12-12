@@ -1,0 +1,39 @@
+{
+ "episode_id": "TIL-37",
+ "status": "ready",
+ "qa_passed": true,
+ "width": 1080,
+ "height": 1920,
+ "duration_seconds": 15.0,
+ "title": "Does hot water really freeze faster?",
+ "video_url": "https://raw.githubusercontent.com/claudiotaboga/impossiblelab/main/episodes/37-hot-water-freeze/video.mp4",
+ "caption": "Hot water does NOT freeze faster. ❄️☕\n\nIn a careful lab test (Burridge & Linden, Scientific Reports 2016), 400 g of water starting at 21.8 °C reached 0 °C in about 107 minutes in a −18 °C freezer; the same amount starting at 84.7 °C took about 180 minutes. The hottest cup was the slowest. The same paper shows that a thermometer placed just 1 cm higher or lower can fake a \"hot wins\" result. Scientists still argue about special cases (supercooling, evaporation), but a reliable, repeatable head start for hot water has not been shown.\n\nSend this to the friend who fills the ice tray with hot water \"because it's faster.\"\n\nTomorrow: how much of your ice cube is hidden under water? 🔔 Follow @the.impossible.lab (or subscribe on YouTube) so you don't miss it.\n\n⚠️ Don't try this. Hot water scalds, and hot glass can crack in the cold.\n\n#science #mythbusting #mpembaeffect #physics #kitchenscience #stem #factcheck #theimpossiblelab",
+ "sources": [
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC5121640 (Burridge & Linden, Questioning the Mpemba effect: hot water does not cool more quickly than cold, Sci. Rep. 6, 37665 (2016): 400 g water, -18 C freezer; 21.8 / 57.3 / 84.7 C reached 0 C in 6,397 / 9,504 / 10,812 s; a 1 cm thermocouple height error can mimic the effect; Mpemba & Osborne 1969 claimed 90 C froze in 30 min vs 100 min for 20 C)",
+  "https://link.springer.com/article/10.1038/srep37665 (same paper, publisher page)",
+  "https://www.repository.cam.ac.uk/handle/1810/263847 (same paper, Cambridge repository)",
+  "https://www.chemistryworld.com/news/mpemba-effect-in-hot-water-after-doubt-cast-on-its-existence/2500087.article (debate on the claim continues)"
+ ],
+ "qa": {
+  "duration_s": 15.0,
+  "resolution": "1080x1920",
+  "video": "H.264 High yuv420p, 24 fps, faststart",
+  "audio": "AAC LC 128k 48 kHz stereo",
+  "max_1s_video_mbps": 2.4,
+  "loudness_lufs": -14.0,
+  "true_peak_dbfs": -1.9,
+  "frames_inspected": [
+   "0.0 / 0.3 (hand + steaming hot cup, title)",
+   "3.0 (both cups, readouts 22/85, chip 1)",
+   "5.5 (time-lapse, chip 2, FOLLOW pill)",
+   "7.6 (cold 0 C at 1 h 47 + ice, hot 2 h 54, chip 3)",
+   "8.9 (heat-to-lose columns 22 vs 85)",
+   "10.0 (probes, both 4 C)",
+   "12.3 (hot probe 1 cm up -> 0 C, 1 cm bracket)",
+   "14.3 (card + red disclaimer + TOMORROW + FOLLOW)",
+   "14.95 (hook framing, hand returns = loop)"
+  ],
+  "checks": "captions in sync, max 2 rows; chips clear of readouts; disclaimer on card and caption; follow line in caption; card numbers match Burridge & Linden 2016",
+  "sha256": "fc51716d34447c08bdb3f867cc6fe456899712dc5adfa00be9aaa010e80bca60"
+ }
+}

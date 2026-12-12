@@ -1,0 +1,56 @@
+{
+ "voice": "af_heart",
+ "speed": 1.1,
+ "card_start": 13.482000000000001,
+ "lines": [
+  {
+   "i": 1,
+   "text": "Hot water doesn't freeze faster.",
+   "start": 0.2,
+   "end": 1.815,
+   "dur": 1.615
+  },
+  {
+   "i": 2,
+   "text": "Cold cup, hot cup, same freezer.",
+   "start": 2.015,
+   "end": 3.755,
+   "dur": 1.74
+  },
+  {
+   "i": 3,
+   "text": "The cold one hits zero in under two hours.",
+   "start": 3.955,
+   "end": 6.233,
+   "dur": 2.278
+  },
+  {
+   "i": 4,
+   "text": "The hot one? Over an hour longer.",
+   "start": 6.433,
+   "end": 8.181,
+   "dur": 1.748
+  },
+  {
+   "i": 5,
+   "text": "More heat to lose.",
+   "start": 8.381,
+   "end": 9.429,
+   "dur": 1.048
+  },
+  {
+   "i": 6,
+   "text": "So why the myth?",
+   "start": 9.629,
+   "end": 10.486,
+   "dur": 0.857
+  },
+  {
+   "i": 7,
+   "text": "Move the thermometer one centimetre, and the myth appears.",
+   "start": 10.686,
+   "end": 13.432,
+   "dur": 2.746
+  }
+ ]
+}
