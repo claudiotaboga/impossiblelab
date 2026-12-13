@@ -1,0 +1,56 @@
+{
+ "voice": "af_heart",
+ "speed": 1.1,
+ "lines": [
+  {
+   "i": 1,
+   "text": "Your friend's ice is ninety-two percent hidden.",
+   "start": 0.2,
+   "end": 2.506,
+   "dur": 2.306
+  },
+  {
+   "i": 2,
+   "text": "Drop a cube in their water.",
+   "start": 2.706,
+   "end": 3.913,
+   "dur": 1.207
+  },
+  {
+   "i": 3,
+   "text": "Ice is about eight percent lighter, so it floats.",
+   "start": 4.113,
+   "end": 6.464,
+   "dur": 2.351
+  },
+  {
+   "i": 4,
+   "text": "But less than a tenth pokes out.",
+   "start": 6.664,
+   "end": 8.088,
+   "dur": 1.424
+  },
+  {
+   "i": 5,
+   "text": "Icebergs too: about ninety percent underwater.",
+   "start": 8.288,
+   "end": 10.786,
+   "dur": 2.498
+  },
+  {
+   "i": 6,
+   "text": "And when it melts?",
+   "start": 10.986,
+   "end": 11.801,
+   "dur": 0.815
+  },
+  {
+   "i": 7,
+   "text": "The water level stays put.",
+   "start": 12.001,
+   "end": 13.31,
+   "dur": 1.309
+  }
+ ],
+ "card_start": 13.360000000000001
+}

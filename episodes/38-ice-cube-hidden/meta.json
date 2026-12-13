@@ -1,0 +1,41 @@
+{
+ "episode_id": "TIL-38",
+ "status": "ready",
+ "qa_passed": true,
+ "width": 1080,
+ "height": 1920,
+ "duration_seconds": 15.0,
+ "title": "How much of your ice cube is really hidden?",
+ "video_url": "https://raw.githubusercontent.com/claudiotaboga/impossiblelab/main/episodes/38-ice-cube-hidden/video.mp4",
+ "caption": "Your friend's ice cube is 92 % hidden. 🧊\n\nIce (about 0.917 g/cm³) is roughly 8 % less dense than water (≈ 1.000 g/cm³), so a floating cube sinks until it pushes aside its own weight: about 91.7 % of it sits under the surface and less than a tenth pokes out. Icebergs in seawater (≈ 1.025 g/cm³) float about 89 % under. And when the cube melts, its meltwater fills exactly the space it was displacing, so the water level stays put (only tiny shifts from temperature). Sources: Webb, Introduction to Oceanography §14.2; USGS Water Science School; University of Illinois Physics Q&A.\n\nSend this to the friend who always asks for extra ice.\n\nTomorrow: can freezing water burst a steel pipe? 🔔 Follow @the.impossible.lab (or subscribe on YouTube) so you don't miss it.\n\n⚠️ Don't try this. A brim-full glass spills easily: keep it away from sockets and electronics.\n\n#science #physics #ice #buoyancy #kitchenscience #mythbusting #stem #theimpossiblelab",
+ "sources": [
+  "https://rwu.pressbooks.pub/webboceanography/chapter/14-2-icebergs/ (Webb, Introduction to Oceanography 14.2: ice density around 0.917 g/cm3; 89% of an iceberg submerged in seawater)",
+  "https://www.usgs.gov/special-topic/water-science-school/science/water-density (USGS: water 0.99987 g/cm3 at 0 C, 1.00000 at 4 C; about 10% of an ice cube above the water line)",
+  "https://van.physics.illinois.edu/ask/listing/1650 (University of Illinois Physics Van: melting floating ice leaves the level the same; small thermal shifts)",
+  "https://gml.noaa.gov/education/info_activities/pdfs/MAA_icebergs.pdf (NOAA GML: ice 0.92, fresh water 1.0, seawater about 1.03 g/mL)"
+ ],
+ "experiment": "E25 r1 (named second person in hook + title); W-lane; E22 hand standing",
+ "qa": {
+  "duration_s": 15.0,
+  "resolution": "1080x1920",
+  "video": "H.264 High yuv420p, 24 fps, faststart",
+  "audio": "AAC LC 128k 48 kHz stereo",
+  "max_1s_video_mbps": 2.64,
+  "loudness_lufs": -14.1,
+  "true_peak_dbfs": -1.8,
+  "frames_inspected": [
+   "0.0 / 0.3 (hand holds cube over brim-full glass, title)",
+   "2.0 (cube floating, hidden part blue)",
+   "3.3 (waterline ring, chip 1)",
+   "5.5 (chip 2, FOLLOW pill)",
+   "7.6 (8 % above / 92 % hidden labels)",
+   "9.5 (iceberg, ~89 % under, chip 3)",
+   "11.4 (melt time-lapse)",
+   "12.8 (LEVEL: SAME)",
+   "14.2 (card + red disclaimer + TOMORROW + FOLLOW)",
+   "14.95 (hook pose, hand + cube = loop)"
+  ],
+  "checks": "captions in sync, max 2 rows; chips clear of subject; disclaimer on card and caption; follow line in caption; card numbers match Webb / USGS / U. Illinois; fixes: card ref line shortened, seawater label moved in-frame (56 frames re-rendered)",
+  "sha256": "53b9fdd4625d9c139e7a101ca938617d6e53c27756c47dceab4c3ee332e0ec32"
+ }
+}
