@@ -1018,3 +1018,5 @@ NEXT BUILD INSTRUCTION (from 13 Dec 2026 weekly check; holds the builds 13 Dec �
 - **Bottleneck:** a reason to send. Not production, not the hook.
 - **Next week:** E25 on TIL-38..44; read W-lane, E27 and E25 on 20 Dec. No new playbook version (evidence does not support one).
 
+
+- Production run 13 Dec 2026 (16:07–17:45 EET): guard filled the slot (TIL-37 hot water, on time 16:00:47). Store 250779 pruned (28). Stats: TIL-36 at 25 h 1,098 IG reach (1.0× median), hook hold 64.8 %; 0 shares in 37 reels. Adjustment: none (13 Dec E25 instruction applied). Built **TIL-38 = I11 "Your friend's ice is 92 % hidden"** (E25 r1, normal 15 s Blender) into READY for 14 Dec; end card binds **TIL-39 = I10 "Can ice burst a steel pipe?"**.
