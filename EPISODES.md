@@ -38,13 +38,13 @@
 | 34 | TIL-34 | 10 Dec 2026 16:00:58 (on time; webhook 16:00:07; publish-only run; from READY) | Steel spoon vs wooden spoon left in a simmering pot | This is you, leaving two spoons in a simmering pot. | 30.0 s | d795160356c94e7da3a9ad80ef76182c · FB bb1005a38e044ffeab64055dbcb50364 | [DgxUa5ehHag](https://www.instagram.com/reel/DgxUa5ehHag/) | [SRO0mwQltFI](https://youtube.com/shorts/SRO0mwQltFI) |
 | 32 | TIL-32 | 11 Dec 2026 16:00:48 (on time; webhook 16:00:08; publish-only run; from READY) | Paper boat vs cargo ship: why both float | Paper boat. Cargo ship. Same trick. | 15.0 s | a2bce7e475594ee6a76925b79358ff10 · FB f92d24154d6d412fb01c031536cc27d6 | [Dgz5L_XAo7V](https://www.instagram.com/reel/Dgz5L_XAo7V/) | [kP8CHalNNAs](https://youtube.com/shorts/kP8CHalNNAs) |
 | 36 | TIL-36 | 12 Dec 2026 16:00:45 (on time; webhook 16:00:06; publish-only run; from READY) | You don't lose most of your heat through your head | Most heat doesn't leave your head. | 15.0 s | 13b1f6beb48445ec92644f8a2ae67fe3 · FB ef617620507541c08ee77b04e3fa8e55 | IG [Dg2d-ojJzW-](https://www.instagram.com/reel/Dg2d-ojJzW-/) | YT [A66JKLLWAL0](https://youtube.com/shorts/A66JKLLWAL0) |
+| 37 | TIL-37 | 13 Dec 2026 16:00:47 (on time; webhook 16:00:03; publish-only run; from READY) | Hot water doesn't freeze faster | Hot water doesn't freeze faster. | 15.0 s | 5e3c2ace533449c397bdcf5eb96b44e7 · FB 7e05ac95e395429f8bdbea5bfa0578fe | IG [Dg5CxjdBFw-](https://www.instagram.com/reel/Dg5CxjdBFw-/) | YT [kkjFfBEmPmI](https://youtube.com/shorts/kkjFfBEmPmI) |
 
 ## READY TO PUBLISH
 Buffer: the daily run publishes the first entry here at 16:00 EET (its `meta.json` is final and its video is already hosted), moves it to the register, then builds the next episode into this section.
 
 | Episode ID | Folder | Premise | Hook line | Length | SHA-256 | Built |
 |---|---|---|---|---|---|---|
-| TIL-37 | episodes/37-hot-water-freeze | Hot water doesn't freeze faster (W-lane myth-buster, normal 15 s Blender) | Hot water doesn't freeze faster. | 15.0 s | fc51716d34447c08bdb3f867cc6fe456899712dc5adfa00be9aaa010e80bca60 | 12 Dec 2026 |
 
 **PARKED (not for the guard):** TIL-35 turkey myth (episodes/35-turkey-whatif, What-If 30 s, SHA 9c1025d9…, QA pass) — parked 10 Dec by Claudio's "Go back to normal format everyday"; not to be published unless Claudio asks.
 
