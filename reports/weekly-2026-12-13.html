@@ -1,0 +1,261 @@
+<title>Impossible Lab Weekly Report</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{
+  /* Layout: a vertical infographic. Verdict strip, five annotated charts, each with a "so what" caption, then decisions. */
+  --bg:#f3f5f7; --card:#ffffff; --fg:#14202b; --muted:#5b6b7a; --line:#d9e0e6;
+  --ig:#e0603a; --yt:#c8323c; --core:#1f6f8b; --explore:#8a5cc2; --low:#b9c3cc; --good:#1c8c5e; --warn:#c98a00; --bad:#c43d3d;
+  --f-d:"Space Grotesk",system-ui,sans-serif; --f-b:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f161d; --card:#17212b; --fg:#e8eef3; --muted:#93a3b3; --line:#2a3744;
+  --ig:#f08a62; --yt:#ef6a73; --core:#4fb0cf; --explore:#b690ea; --low:#4a5967; --good:#4cc790; --warn:#e7b43b; --bad:#ea7777; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f161d; --card:#17212b; --fg:#e8eef3; --muted:#93a3b3; --line:#2a3744;
+  --ig:#f08a62; --yt:#ef6a73; --core:#4fb0cf; --explore:#b690ea; --low:#4a5967; --good:#4cc790; --warn:#e7b43b; --bad:#ea7777; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-b);line-height:1.5;
+  padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+h1,h2,h3{font-family:var(--f-d);margin:0;text-wrap:balance}
+h1{font-size:clamp(1.6rem,4.5vw,2.4rem);line-height:1.1}
+h2{font-size:1.2rem}
+.eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sub{color:var(--muted);margin:6px 0 0}
+.banner{border-left:5px solid var(--bad);background:var(--card);padding:12px 16px;border-radius:6px}
+.banner b{color:var(--bad)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:var(--card);border-radius:10px;padding:14px 16px;min-width:0}
+.kpi .n{font-family:var(--f-d);font-size:1.9rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.kpi .l{font-size:.78rem;color:var(--muted);margin-top:2px}
+.kpi .d{font-size:.8rem;margin-top:4px}
+.good{color:var(--good)} .bad{color:var(--bad)} .warn{color:var(--warn)}
+.panel{background:var(--card);border-radius:12px;padding:18px 18px 14px;min-width:0}
+.panel p.so{margin:10px 0 0;font-size:.92rem}
+.panel p.so b{font-family:var(--f-d)}
+.chart{width:100%;height:auto;display:block;margin-top:8px}
+.chart text{fill:var(--muted);font-family:var(--f-b);font-size:11px}
+.chart text.strong{fill:var(--fg);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.8rem;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.funnel{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.fr{display:grid;grid-template-columns:minmax(90px,150px) 1fr auto;gap:10px;align-items:center;font-size:.85rem}
+.fr .bar{height:22px;border-radius:4px;background:var(--ig);min-width:2px}
+.fr .v{font-variant-numeric:tabular-nums;font-weight:600}
+.status{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.st{background:var(--card);border-radius:10px;padding:12px 14px;border-top:4px solid var(--line);min-width:0}
+.st h3{font-size:.95rem}
+.st p{margin:4px 0 0;font-size:.85rem;color:var(--muted)}
+.dec{background:var(--card);border-radius:12px;padding:16px 18px}
+.dec ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.foot{font-size:.78rem;color:var(--muted)}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">The Impossible Lab · weekly check · Sun 13 Dec 2026 11:07 EET</div>
+    <h1>Reach is steady at about 1,100 per reel. Nothing gets shared, so nothing breaks out.</h1>
+    <p class="sub">Covers 6 Dec 11:02 → 13 Dec 10:07 CET. Instagram and YouTube captured 13 Dec 10:07 CET, competitors 10:08 CET. Reel set: TIL-01 to TIL-36 (TIL-35 was parked, never posted).</p>
+  </header>
+
+  <div class="banner" style="border-left-color:var(--warn)"><b style="color:var(--warn)">Read with care.</b> All three sources are fresh. TIL-36 is only 19 h old. TIL-01 to TIL-10 Instagram figures are their last captures (1 to 11 Dec; reach had stopped moving). Follows, profile visits and retention curves per reel are not available.</div>
+
+  <section class="kpis" aria-label="Key figures">
+    <div class="kpi"><div class="n">72,258</div><div class="l">total views (IG 36,815 + YT 35,443)</div><div class="d good">+16,889 in the week (IG +8,931, YT +7,958)</div></div>
+    <div class="kpi"><div class="n">12 + 7</div><div class="l">YT subscribers + IG followers</div><div class="d warn">YT +3, IG 0: 0.45 per 1,000 reach (target ≥ 1)</div></div>
+    <div class="kpi"><div class="n">0</div><div class="l">shares on 35 Instagram reels</div><div class="d bad">13 Dec target (&gt; 0) missed</div></div>
+    <div class="kpi"><div class="n">0</div><div class="l">breakouts (≥ 5× median)</div><div class="d warn">best ratio 2.3× views (olive oil)</div></div>
+  </section>
+
+  <section class="panel">
+    <h2>1 · Instagram reach has flattened into one band</h2>
+    <p class="sub">Accounts reached per reel, latest capture. Median of 35 reels = 1,024.</p>
+    <svg id="c1" class="chart" role="img" aria-label="Bar chart of Instagram accounts reached per reel"></svg>
+    <div class="legend"><span><i style="background:var(--core)"></i>1,000 or more</span><span><i style="background:var(--low)"></i>Under 1,000</span><span>Dashed line: median 1,024</span></div>
+    <p class="so"><b>So what:</b> 8 of the 9 reels from TIL-27 on reached 992 to 1,200 accounts. The weak outlier is TIL-33 (coffee, 30 s test format, 116). The floor is better, but the ceiling has not moved since TIL-09.</p>
+  </section>
+
+  <section class="panel">
+    <h2>2 · YouTube: same story, slightly wider spread</h2>
+    <p class="sub">Views per Short, 13 Dec 10:07 CET. Median 1,139. Darker bars: posted this week.</p>
+    <svg id="c2" class="chart" role="img" aria-label="Bar chart of YouTube views per Short"></svg>
+    <p class="so"><b>So what:</b> the best Short is TIL-30 (sound at walking speed, 1,943), 1.7× the median. TIL-27 (265) and TIL-33 (228) are the weak ones. No Short is close to a breakout.</p>
+  </section>
+
+  <section class="panel">
+    <h2>3 · Total views: about 2.4 k a day this week</h2>
+    <p class="sub">IG + YT at the recorded snapshots, spaced by date.</p>
+    <svg id="c3" class="chart" role="img" aria-label="Line chart of total views over time"></svg>
+    <p class="so"><b>So what:</b> growth is linear: a typical new reel adds about 1.2 to 1.6 k Instagram views and then stops. No snapshot totals were recorded for 9 to 11 Dec. The 7, 8 and 12 Dec points use the YouTube channel counter, within about 100 views of the per-video sum.</p>
+  </section>
+
+  <section class="panel">
+    <h2>4 · Core vs explore: no difference worth acting on</h2>
+    <p class="sub">Median Instagram reach, slots since TIL-24, What-If test reels excluded. Core: TIL-25, 27, 29, 30, 32. Explore or W-lane: TIL-24, 26, 28, 31, 36.</p>
+    <svg id="c4" class="chart" role="img" aria-label="Bar chart comparing median reach of core and explore reels"></svg>
+    <p class="so"><b>So what:</b> max ÷ median is 1.09× core vs 1.03× explore on reach, with 0 breakouts in both. The 13 Dec gate (move to 4 explore / 3 core) is not triggered. Keep the mix.</p>
+  </section>
+
+  <section class="panel">
+    <h2>5 · Experiment E22: the viewer's hand in frame passes</h2>
+    <p class="sub">Accounts reached. Pass rule: at least 2 of 3 reels at 1,000 or more.</p>
+    <svg id="c7" class="chart" role="img" aria-label="Bar chart of the three E22 reels against the 1000 reach threshold"></svg>
+    <p class="so"><b>So what:</b> 2 of 3 passed and mean hook hold was 67.7 % against a 62.4 % baseline. Keep the hand. Cause is not proven: the two passing reels also had stronger topics.</p>
+  </section>
+
+  <section class="panel">
+    <h2>6 · The funnel stops at the like</h2>
+    <p class="sub">Instagram, all 35 reels, lifetime, latest captures.</p>
+    <div class="funnel" id="funnel"></div>
+    <p class="so"><b>So what:</b> 159 likes and 13 reposts, but 0 sends. Next test (E25): the first spoken line brings in one specific other person, so there is someone to send it to.</p>
+  </section>
+
+  <section class="panel">
+    <h2>7 · Small peers earn many more views per follower</h2>
+    <p class="sub">Median reel views per follower, reels at least 3 days old, public counts, 13 Dec 10:08 CET. Purple: small format peers. ★ has a reel at 2× its own median or more. † only 2 reels, unreliable.</p>
+    <svg id="c6" class="chart" role="img" aria-label="Bar chart of median reel views per follower for competitor accounts"></svg>
+    <p class="so"><b>So what:</b> what.if.explainer (0.99, from 6.2 k to 6.9 k followers in a week) and simloop.lab (0.71) win with side-by-side comparisons and premises about your body or someone close to you. Principles only; no topics copied.</p>
+  </section>
+
+  <section>
+    <div class="status">
+      <div class="st" style="border-top-color:var(--good)"><h3>E22 hand in frame</h3><p>PASS. Kept as the default opening.</p></div>
+      <div class="st" style="border-top-color:var(--explore)"><h3>E25 a named second person</h3><p>Starts with TIL-38. Read 20 Dec on TIL-38 to 41. Signal: 2 or more shares.</p></div>
+      <div class="st" style="border-top-color:var(--warn)"><h3>W-lane and E27</h3><p>0 shares so far. Too few mature reels for a verdict; read 20 Dec.</p></div>
+      <div class="st" style="border-top-color:var(--bad)"><h3>27 Dec pivot gate</h3><p>On course to trigger: 0 breakouts and 0 shares since TIL-24.</p></div>
+    </div>
+  </section>
+
+  <section class="dec">
+    <h2>Decisions for Claudio</h2>
+    <ol><li><b>Nothing to approve this week.</b></li><li><b>Heads-up on 27 Dec:</b> if shares and breakouts stay at zero, the weekly check will bring a pivot proposal (hands or a host on screen, real tabletop demonstrations). Start thinking about whether you would film it.</li></ol>
+  </section>
+
+  <p class="foot">Sources: Make store 250779 (IG and YT captures 13 Dec 10:07 CET; older reels at their last capture), STRATEGY.md snapshots 29 Nov to 12 Dec, CAMPAIGN_LOG.md. Competitors: Make scenario 8550000, 13 Dec 10:08 CET. YT total is the sum of per-video views (channel counter: 35,336). Growth statements are hypotheses.</p>
+</div>
+<script>
+(function(){
+  var NS="http://www.w3.org/2000/svg";
+  function el(p,n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;p.appendChild(e);return e}
+  function fmt(n){return n.toLocaleString("en-US")}
+  var reach=[139, 1150, 113, 115, 521, 120, 127, 1093, 2149, 1081, 124, 749, 1127, 329, 1212, 1157, 590, 125, 419, 1083, 1146, 139, 1177, 1048, 130, 189, 1200, 1054, 1143, 1100, 992, 1024, 116, 1075, 1093];
+  var ids=[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 36];
+  var yt=[1741, 1245, 1162, 520, 1383, 14, 1214, 1708, 1565, 1126, 553, 935, 1091, 1315, 660, 396, 687, 464, 988, 1139, 1039, 1018, 1195, 332, 1409, 1217, 265, 1451, 1156, 1943, 692, 1209, 228, 1229, 1154];
+
+  function bars(id,vals,opt){
+    var svg=document.getElementById(id),W=900,H=300,L=44,R=10,T=18,B=34;
+    svg.setAttribute("viewBox","0 0 "+W+" "+H);
+    var max=opt.max,pw=(W-L-R)/vals.length,bw=pw*0.7;
+    function y(v){return T+(H-T-B)*(1-v/max)}
+    opt.ticks.forEach(function(t){
+      el(svg,"line",{x1:L,x2:W-R,y1:y(t),y2:y(t),stroke:"var(--line)","stroke-width":1});
+      el(svg,"text",{x:L-6,y:y(t)+4,"text-anchor":"end"},fmt(t));
+    });
+    vals.forEach(function(v,i){
+      var x=L+i*pw+(pw-bw)/2,yy=y(v);
+      el(svg,"rect",{x:x,y:yy,width:bw,height:Math.max(1,H-B-yy),rx:2,fill:opt.color(v,i)});
+      if(i%3===0||i===vals.length-1) el(svg,"text",{x:x+bw/2,y:H-B+14,"text-anchor":"middle"},String(ids[i]));
+    });
+    el(svg,"text",{x:L+(W-L-R)/2,y:H-4,"text-anchor":"middle"},"TIL reel number");
+    if(opt.median){
+      el(svg,"line",{x1:L,x2:W-R,y1:y(opt.median),y2:y(opt.median),stroke:"var(--fg)","stroke-width":1.5,"stroke-dasharray":"5 4"});
+      el(svg,"text",{x:W-R-2,y:y(opt.median)-5,"text-anchor":"end",class:"strong"},"median "+fmt(opt.median));
+    }
+    (opt.notes||[]).forEach(function(n){
+      var x=L+n.i*pw+pw/2,yy=y(vals[n.i]);
+      el(svg,"text",{x:Math.min(Math.max(x,L+60),W-R-60),y:yy-6,"text-anchor":"middle",class:"strong"},n.t);
+    });
+  }
+  bars("c1",reach,{max:2400,ticks:[0,600,1200,1800,2400],median:1024,
+    color:function(v){return v>=1000?"var(--core)":"var(--low)"},
+    notes:[{i:ids.indexOf(9),t:"TIL-09 olive oil 2,149"},{i:ids.indexOf(33),t:"TIL-33 116"}]});
+  bars("c2",yt,{max:2000,ticks:[0,500,1000,1500,2000],median:1139,
+    color:function(v,i){return ids[i]>=29?"var(--yt)":"color-mix(in srgb, var(--yt) 45%, var(--card))"},
+    notes:[{i:ids.indexOf(30),t:"TIL-30 1,943"}]});
+
+  // chart 3: line
+  (function(){
+    var svg=document.getElementById("c3"),W=900,H=280,L=56,R=24,T=24,B=40;
+    svg.setAttribute("viewBox","0 0 "+W+" "+H);
+    var pts=[["29 Nov",43078,0],["30 Nov",45934,1],["2 Dec",48973,3],["4 Dec",50789,5],["5 Dec",52666,6],["6 Dec",55369,7],["7",58266,8],["8 Dec",59843,9],["12 Dec",68954,13],["13 Dec",72258,14]];
+    var min=40000,max=75000;
+    function x(i){return L+pts[i][2]*(W-L-R)/14}
+    function y(v){return T+(H-T-B)*(1-(v-min)/(max-min))}
+    [40000,50000,60000,70000].forEach(function(t){
+      el(svg,"line",{x1:L,x2:W-R,y1:y(t),y2:y(t),stroke:"var(--line)"});
+      el(svg,"text",{x:L-6,y:y(t)+4,"text-anchor":"end"},fmt(t));
+    });
+    var d=pts.map(function(p,i){return (i?"L":"M")+x(i)+" "+y(p[1])}).join(" ");
+    el(svg,"path",{d:d,fill:"none",stroke:"var(--core)","stroke-width":3,"stroke-linejoin":"round"});
+    pts.forEach(function(p,i){
+      el(svg,"circle",{cx:x(i),cy:y(p[1]),r:5,fill:"var(--core)",stroke:"var(--core)","stroke-width":2});
+      if([0,2,4,7,8,9].indexOf(i)>=0) el(svg,"text",{x:x(i),y:y(p[1])-12,"text-anchor":i===9?"end":"middle",class:"strong"},fmt(p[1]));
+      el(svg,"text",{x:x(i),y:H-B+18,"text-anchor":"middle"},p[0]);
+    });
+    el(svg,"text",{x:L,y:H-4},"Recorded snapshots only; lines join them.");
+  })();
+
+  // chart 4
+  (function(){
+    var svg=document.getElementById("c4"),W=900,H=190,L=110,R=60;
+    svg.setAttribute("viewBox","0 0 "+W+" "+H);
+    var rows=[["Core (5 reels)",1100,"var(--core)"],["Explore / W (5)",1048,"var(--explore)"]];
+    var max=1400;
+    rows.forEach(function(r,i){
+      var y=30+i*70,w=(W-L-R)*r[1]/max;
+      el(svg,"text",{x:L-10,y:y+24,"text-anchor":"end",class:"strong"},r[0]);
+      el(svg,"rect",{x:L,y:y,width:w,height:36,rx:4,fill:r[2]});
+      el(svg,"text",{x:L+w+8,y:y+24,class:"strong"},fmt(r[1]));
+    });
+    el(svg,"text",{x:L,y:H-6},"Median accounts reached, TIL-24 to TIL-36.");
+  })();
+
+
+  (function(){
+    var svg=document.getElementById("c6"),W=900,L=130,R=70,H=330,T=14;
+    svg.setAttribute("viewBox","0 0 "+W+" "+H);
+    var rows=[["what.if.explainer",0.992,"6.9 k ★",1],["simloop.lab",0.710,"15.6 k ★",1],["zackdfilms †",0.245,"11.6 M ★",0],["kurzgesagt",0.235,"1.6 M ★",0],["thephysicsgirl",0.203,"571 k ★",0],["cleoabram",0.116,"3.3 M ★",0],["scishow",0.085,"148 k",0],["astrumspace",0.070,"32 k ★",0],["sciencechannel",0.028,"2.6 M ★",0]];
+    var max=1.15,bh=24,gap=10;
+    rows.forEach(function(r,i){
+      var y=T+i*(bh+gap),w=(W-L-R)*r[1]/max;
+      el(svg,"text",{x:L-8,y:y+bh/2+4,"text-anchor":"end",class:"strong"},r[0]);
+      el(svg,"rect",{x:L,y:y,width:w,height:bh,rx:3,fill:r[3]?"var(--explore)":"var(--low)"});
+      el(svg,"text",{x:L+w+6,y:y+bh/2+4,class:"strong"},r[1].toFixed(2));
+      el(svg,"text",{x:L+w+44,y:y+bh/2+4},r[2]);
+    });
+  })();
+
+  // chart 7: E22
+  (function(){
+    var svg=document.getElementById("c7"),W=900,H=200,L=150,R=70;
+    svg.setAttribute("viewBox","0 0 "+W+" "+H);
+    var max=1400,tx=L+(W-L-R)*1000/max;
+    [["TIL-25 mantis",130],["TIL-27 ice warship",1200],["TIL-29 heart",1143]].forEach(function(r,i){
+      var y=16+i*50,w=(W-L-R)*r[1]/max;
+      el(svg,"text",{x:L-10,y:y+22,"text-anchor":"end",class:"strong"},r[0]);
+      el(svg,"rect",{x:L,y:y,width:w,height:32,rx:4,fill:r[1]>=1000?"var(--good)":"var(--bad)"});
+      el(svg,"text",{x:L+w+8,y:y+22,class:"strong"},fmt(r[1]));
+    });
+    el(svg,"line",{x1:tx,x2:tx,y1:8,y2:168,stroke:"var(--fg)","stroke-width":1.5,"stroke-dasharray":"5 4"});
+    el(svg,"text",{x:tx,y:H-8,"text-anchor":"middle",class:"strong"},"pass line 1,000");
+  })();
+
+  // funnel
+  (function(){
+    var f=document.getElementById("funnel");
+    var reached=reach.reduce(function(a,b){return a+b},0);
+    var data=[["IG views",36815],["Accounts reached (sum per reel)",reached],["Likes",159],["Reposts",13],["Saves",3],["Shares (sends)",0],["New IG followers this week",0]];
+    data.forEach(function(r){
+      var row=document.createElement("div");row.className="fr";
+      var a=document.createElement("span");a.textContent=r[0];
+      var bw=document.createElement("div");
+      var b=document.createElement("div");b.className="bar";
+      b.style.width=Math.max(0.4,r[1]/36815*100)+"%";
+      if(r[1]===0)b.style.background="var(--bad)";
+      bw.appendChild(b);
+      var v=document.createElement("span");v.className="v";v.textContent=fmt(r[1]);
+      row.appendChild(a);row.appendChild(bw);row.appendChild(v);f.appendChild(row);
+    });
+  })();
+})();
+</script>

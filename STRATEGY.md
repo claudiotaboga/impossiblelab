@@ -980,3 +980,41 @@ NEXT BUILD INSTRUCTION (9 Dec 2026, Claudio in chat: "similar format as whatif w
 NEXT BUILD INSTRUCTION (10 Dec 2026, Claudio in chat: "Go back to normal format everyday"): **every reel from the 11 Dec slot uses the normal 15 s Blender format** again; this supersedes the 9 Dec What-If NEXT BUILD INSTRUCTION and its 480p line (What-If r1 TIL-33: 114 IG reach at 25 h, hook hold 46.8 %). Template = TIL-31 / TIL-32: pipeline/ (voice.py af_heart 1.10 → timeline.py → scene.py Blender/Cycles 540×960 → overlay.py → audio_mix.py → encode), config.py 15.0 s; series pill + 2-line title, 2–3 fact chips, FOLLOW pill, THE REAL SCIENCE card with red disclaimer line, TOMORROW end card that binds the next build's topic, FOLLOW @the.impossible.lab pill, E22 POV hand in the first 0.5 s, loop to the hook framing. No Higgsfield. Content rules kept: winner-family topic gate (you/your body + kitchen or everyday object + outcome that sounds wrong), W-lane (myth-buster verdict + source in caption), and the hook states the surprising verdict inside the first 2 s (A1). 11 Dec slot = TIL-32 (READY); 11 Dec build = TIL-36 from the winner-family shortlist (first item buildable from Blender primitives; X1-b head heat first). TIL-35 (What-If turkey) parked. The 13 Dec weekly check compares TIL-32/36+ with the TIL-23..31 median; What-If is closed (TIL-33/34 reads kept for the record).
 - Production run 11 Dec 2026 (16:07–17:55 EET): guard filled the slot (TIL-32 paper boat, first normal-format reel after What-If, on time). Store 250779 pruned (32). Stats: TIL-34 (What-If r2) 1,065 IG reach at 24 h = median; TIL-31 990 at 71 h; 0 shares in 35 reels. Adjustment: none (10 Dec NEXT BUILD INSTRUCTION applied). Built **TIL-36 = X1-b "you don't lose most heat through your head"** (normal 15 s Blender, W-lane verdict + BMJ source) into READY for 12 Dec; end card binds **TIL-37 = I6 "Does hot water freeze faster?"**.
 - Production run 12 Dec 2026 (16:07–17:00 EET): guard filled the slot (TIL-36 head-heat myth, on time). Store 250779 pruned (31). Stats: TIL-32 (normal format back) 1,023 IG reach at 25 h = 0.93× median, hook hold 59.0 %; 0 shares in 36 reels. Adjustment: none (10 Dec NEXT BUILD INSTRUCTION applied). Built **TIL-37 = I6 "Hot water doesn't freeze faster"** (normal 15 s Blender, W-lane verdict + Sci. Rep. 2016 source) into READY for 13 Dec; end card binds **TIL-38 = I11 "How much of your ice cube is hidden?"**.
+
+### Weekly check 13 Dec 2026 (Sunday 11:07 EET; covers 6 Dec 11:02 → 13 Dec 10:07 CET)
+Capture: Make 8451991 (exec 7f11a48a…) + 8451995 (c1def3a7…) 13 Dec 10:07 CET; competitors 8550000 (c43b8da3…) 10:08 CET. Store 250779 pruned in three passes (30 + 30 + 23 superseded rows) and the 9 comp-* rows deleted. TIL-01..10 IG = their last captures (1–11 Dec, frozen).
+**KPIs:** breakouts 0 (max ÷ median: IG views 2.3×, reach 2.1×, YT 1.7×) · IG shares per 1,000 reach **0** (13 Dec target > 0 **missed**) · follows+subs per 1,000 reach ≈ 0.45 this week (3 / ≈ 6.6 k reach on the week's reels; target ≥ 1) · totals **72,258** views (IG 36,815 + YT 35,443 per-video sum; channel counter 35,336), **+16,889** vs 6 Dec (IG +8,931, YT +7,958) · IG followers 7 (0) · YT subs 12 (+3; not attributable to one reel) · IG likes 159, reposts 13, saves 3, comments 0.
+
+| Reel | Age | IG views / reach | Hook hold | Watch (ratio) | Shares / saves (per 1,000 reach) | YT views / likes |
+|---|---|---|---|---|---|---|
+| TIL-23 ship | 331 h | 1,664 / 1,177 | 66.7 % | 9.6 s (64 %) | 0 / 0 | 1,195 / 15 |
+| TIL-24 lightning | 307 h | 1,410 / 1,048 | 62.5 % | 8.4 s (56 %) | 0 / 0 | 332 / 0 |
+| TIL-25 mantis | 283 h | 168 / 130 | 72.2 % | 8.6 s (57 %) | 0 / 0 | 1,409 / 1 |
+| TIL-26 phone | 259 h | 245 / 189 | 59.3 % | 7.3 s (49 %) | 0 / 0 | 1,217 / 5 |
+| TIL-27 ice warship | 211 h | 1,739 / 1,200 | 61.7 % | 9.2 s (61 %) | 0 / 0 | 265 / 6 |
+| TIL-28 avalanche | 185 h | 1,432 / 1,054 | 62.2 % | 8.7 s (58 %) | 0 / 0 | 1,451 / 15 |
+| TIL-29 heart | 163 h | 1,625 / 1,143 | 69.1 % | 9.1 s (61 %) | 0 / 0 | 1,156 / 10 |
+| TIL-30 sound | 139 h | 1,490 / 1,100 | 68.1 % | 9.2 s (61 %) | 0 / 0 | 1,943 / 13 |
+| TIL-31 microwave (E27) | 114 h | 1,425 / 992 | 56.4 % | 8.3 s (55 %) | 0 / 0 | 692 / 5 |
+| TIL-33 coffee (What-If) | 91 h | 120 / 116 | 47.3 % | 6.7 s (22 % of 30 s) | 0 / 0 | 228 / 8 |
+| TIL-34 spoons (What-If, W) | 67 h | 1,197 / 1,075 | 68.0 % | 12.5 s (42 % of 30 s) | 0 / 0 | 1,229 / 27 |
+| TIL-32 paper boat | 43 h | 1,462 / 1,024 | 59.0 % | 9.2 s (61 %) | 0 / 1 (0 / 0.98) | 1,209 / 7 |
+| TIL-36 head heat (W) | 19 h | 1,564 / 1,093 | 65.0 % | 9.4 s (63 %) | 0 / 0 | 1,154 / 5 |
+Medians over 35 reels: IG views 1,410, reach 1,024, hook hold 62.4 %, watch 9.0 s, YT 1,139. Follows / profile visits / retention curves per reel: not available.
+
+**Findings**
+1. **Reach plateau.** 8 of 9 reels TIL-27..36 sit at 992–1,200 IG reach (the exception: TIL-33, 30 s What-If, 116); nothing above 2.1× median since the start. High confidence on the pattern; "no sends → no wider distribution" is a hypothesis.
+2. **Conversion is the bottleneck.** 0 shares on 35 reels / 26 k summed reach; IG followers flat at 7. High confidence.
+3. **E22 passes** (TIL-25 130, TIL-27 1,200, TIL-29 1,143: 2 of 3 ≥ 1,000; mean hook hold 67.7 % vs 62.4 %). Retain the hand as the standing opening. Low–medium confidence on causality (topic confound).
+
+**Experiment status:** E22 PASS → closed, retained. E19 mid gate: CORE (25, 27, 29, 30, 32) median reach 1,100, max ÷ median 1.09×; EXPLORE/W (24, 26, 28, 31, 36) 1,048, 1.03×; 0 vs 0 breakouts → gate **not triggered**, mix unchanged. W-lane vs CORE: not judged (only one W reel ≥ 48 h, in the What-If format) → 20 Dec. E27: 0 shares on TIL-31 / 34 / 32 so far → read 20 Dec. E16: ≈ 0.45 per 1,000, no lift. E25: starts TIL-38. Pivot gate 27 Dec: on course to trigger (0 breakouts, 0 shares since TIL-24).
+
+NEXT BUILD INSTRUCTION (from 13 Dec 2026 weekly check; holds the builds 13 Dec → 19 Dec, i.e. TIL-38..TIL-44, posts 14–20 Dec): **change ONE variable = E25, a named second person in the hook.** The spoken first line AND the on-screen title involve the viewer's everyday object/body AND one specific other person they know by role (your dad, your flatmate, your barista…), with the surprising verdict still inside 2 s (A1) and the hook ≤ 7 words (e.g. TIL-38: "Your friend's ice hides 90 %."; verify the figure first). The statement must be true; no "send/tag/share" wording on screen or in voice, no real people, never mocking. Constants: normal 15 s Blender format, E22 hand (now standing after its pass), W-lane verdict + source in caption, caption v2 share line naming the same person, follow invite, disclaimer line, 16:00 slot. Topics: TIL-38 = I11 ice cube (binding), then the shortlist I10, X2-c, I3, V12, I7, N1, N2 (skip space; end cards keep binding the next one). E26 / E28 / E23 wait. Primary metric: IG shares per 1,000 reach at ≥ 48 h (baseline 0 in 35 reels). Review: 20 Dec weekly check on TIL-38..41; signal = ≥ 2 shares across them with median reach ≥ 900; TIL-42..44 keep E25 until that check rules, and no rule becomes permanent without a retest.
+
+### Week 5 (6–13 Dec 2026), written 13 Dec
+- **Output:** 7 reels (TIL-29, 30, 31, 33, 34, 32, 36); 0 missed; 1 late (TIL-31, ~49 min, guard did not publish). READY holds TIL-37 for today 16:00. Format changed twice (What-If 9–10 Dec, back to normal from 11 Dec).
+- **Worked:** winner-family topics + hand in frame hold ≈ 1.1 k reach; TIL-29/30 hook hold ≈ 68–69 %; YT subs +3.
+- **Did not work:** sends (0), IG follows (0), What-If r1 (116 reach).
+- **Bottleneck:** a reason to send. Not production, not the hook.
+- **Next week:** E25 on TIL-38..44; read W-lane, E27 and E25 on 20 Dec. No new playbook version (evidence does not support one).
+

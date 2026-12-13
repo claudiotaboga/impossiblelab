@@ -16,33 +16,23 @@ What-If (TIL-33/34/35) STOPPED. Spec: STRATEGY.md "NEXT BUILD INSTRUCTION (10 De
 Verified science, sources in meta.json · "⚠️ Don't try this." on caption + card (✅ only for harmless self-tests) · follow invite in video end + caption 🔔 line · caption v2 (share line + series line, no bait) · safe content (no graphic harm, no brands/real people) · no planets/space · W-lane rules (body / everyday myth-buster, named second person, verdict + source in caption, amplify hits in 48 h) · never resend locked/registered episodes, never clear locks, webhook URL never in the repo.
 
 ## Active experiments
-- What-If CLOSED (Claudio). Record: r1 TIL-33 115 IG reach at 73 h (hook hold 46.8 %); r2 TIL-34 1,074 at 48 h.
-- Normal-format return: TIL-32 = 1,023 IG reach at 25 h (0.93× the TIL-23..31 median ≈ 1,100; hook hold 59.0 % vs 62.4 %; watch 61 %). TIL-36 (12 Dec), TIL-37 (13 Dec) next. 13 Dec weekly check reads them.
-- W-lane: TIL-34 r1, TIL-36 r2, TIL-37 r3 (verdict + source in caption). Primary: IG shares per 1,000 reach at 24 h (baseline 0 in 36 reels).
-- E19 portfolio / Playbook v3 targets: ≥ 1 breakout by 27 Dec; shares/1,000 reach > 0 by 13 Dec (not met). Mid gate 13 Dec, pivot gate 27 Dec. Finding 12 Dec: every non-space reel since TIL-27 lands in the same 990–1,200 reach band → plateau (input for the gates).
+- **E25** (TIL-38..44, below). E22 PASS (standing). E19: gate not triggered, mix unchanged. W-lane + E27: read 20 Dec. What-If closed.
+- Targets: ≥ 1 breakout and shares ≥ 1 per 1,000 reach by 27 Dec (now 0); pivot gate 27 Dec on course to trigger.
+
+## NEXT BUILD (13 Dec weekly check, TIL-38..44): E25
+Spoken line 1 + on-screen title involve the everyday object AND one specific other person by role (your dad / friend / barista), verdict ≤ 2 s, hook ≤ 7 words, true, no send/tag wording; caption share line names the same person. All else unchanged. E22 hand = PASS, standing. Full text: STRATEGY.md "NEXT BUILD INSTRUCTION (from 13 Dec 2026 weekly check". Read 20 Dec on TIL-38..41.
 
 ## Winner family (rule D)
 Top IG reels: olive-oil pool 3,285 · mercury pool 1,779 · ice warship 1,739 · coffee 1,731 · toast 1,663 · push a ship 1,664 · egg 1,661 · heart 1,625 · candle 1,584. Low tier (≤ 600 reach): space, bacteria, mantis, phone self-test. Rule: YOU/your body + a kitchen or everyday object/liquid + an outcome that sounds wrong. Shortlist (EPISODES.md): I11 (TIL-38, binding) · I10 · X2-c · I3 · V12 · I7 · N1 · N2 (8 untaken).
 
-## Latest numbers (guard capture 12 Dec 15:01–15:02 CET)
-IG followers 7 · YT subs 11 · YT channel 33,704 views · IG views (latest per reel) ≈ 35,250 · 0 shares in 36 reels (1 save on TIL-32) · 0 breakouts.
-| Reel | Age | IG views / reach | Hook hold | Watch (ratio) | YT |
-|---|---|---|---|---|---|
-| TIL-28 avalanche | 7 d | 1,432 / 1,054 | 62.2 % | 8.7 s (58 %) | 1,449 |
-| TIL-29 heart | 6 d | 1,625 / 1,143 | 69.1 % | 9.1 s (61 %) | 1,156 |
-| TIL-30 sound | 5 d | 1,490 / 1,100 | 68.1 % | 9.2 s (61 %) | 1,943 |
-| TIL-31 microwave | 4 d | 1,425 / 992 | 56.4 % | 8.3 s (55 %) | 689 |
-| TIL-33 caffeine (What-If r1) | 73 h | 119 / 115 | 46.8 % | 6.7 s (22 %) | 228 |
-| TIL-34 spoons (What-If r2) | 48 h | 1,196 / 1,074 | 68.1 % | 12.5 s (42 %) | 1,206 |
-| TIL-32 paper boat | 25 h | 1,462 / 1,023 | 59.0 % | 9.2 s (61 %) | 1,076 |
-| TIL-36 head heat | 1 h | 0 / 0 | – | – | 0 |
+## Latest numbers (weekly capture 13 Dec 10:07 CET)
+IG followers 7 · YT subs 12 · views 72,258 (IG 36,815 + YT 35,443) · 0 shares in 35 IG reels · 0 breakouts · median IG reach 1,024, hook hold 62.4 %, YT 1,139. Reels TIL-27..36 (except What-If TIL-33, 116) sit at 990–1,200 reach.
 
 ## Checkpoint rule (Claudio, 9 Dec)
 No capture in a checkpoint window → read the first capture ≥ 44 h after posting (free), state the actual age; never add snapshot runs for checkpoints. Make 8451991 fails loudly on an IG API error; still verify new IG rows exist after each run.
 
 ## Checkpoints due next
-13 Dec: TIL-29 7 d · TIL-34 72 h · TIL-36 24 h. 14 Dec: TIL-30 7 d · TIL-32 72 h · TIL-37 24 h. 15 Dec: TIL-31 7 d · TIL-36 72 h. Filled 12 Dec: TIL-28 7 d, TIL-33 72 h, TIL-32 24 h.
+14 Dec: TIL-30 7 d · TIL-32 72 h · TIL-37 24 h. 15 Dec: TIL-31 7 d · TIL-36 72 h. Filled 13 Dec (weekly): TIL-29 7 d, TIL-34 72 h, TIL-36 24 h (19 h).
 
 ## Pending Claudio decisions
-- Proposal: make IG insights scenario 8451991 fail loudly on 0 media (loud-failure fix approved 9 Dec — verify on the next runs).
-- Higgsfield credits unused since the format return; no top-up needed.
+- None. Heads-up sent 13 Dec: pivot gate 27 Dec on course to trigger (0 breakouts, 0 shares since TIL-24).
