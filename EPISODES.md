@@ -39,13 +39,13 @@
 | 32 | TIL-32 | 11 Dec 2026 16:00:48 (on time; webhook 16:00:08; publish-only run; from READY) | Paper boat vs cargo ship: why both float | Paper boat. Cargo ship. Same trick. | 15.0 s | a2bce7e475594ee6a76925b79358ff10 · FB f92d24154d6d412fb01c031536cc27d6 | [Dgz5L_XAo7V](https://www.instagram.com/reel/Dgz5L_XAo7V/) | [kP8CHalNNAs](https://youtube.com/shorts/kP8CHalNNAs) |
 | 36 | TIL-36 | 12 Dec 2026 16:00:45 (on time; webhook 16:00:06; publish-only run; from READY) | You don't lose most of your heat through your head | Most heat doesn't leave your head. | 15.0 s | 13b1f6beb48445ec92644f8a2ae67fe3 · FB ef617620507541c08ee77b04e3fa8e55 | IG [Dg2d-ojJzW-](https://www.instagram.com/reel/Dg2d-ojJzW-/) | YT [A66JKLLWAL0](https://youtube.com/shorts/A66JKLLWAL0) |
 | 37 | TIL-37 | 13 Dec 2026 16:00:47 (on time; webhook 16:00:03; publish-only run; from READY) | Hot water doesn't freeze faster | Hot water doesn't freeze faster. | 15.0 s | 5e3c2ace533449c397bdcf5eb96b44e7 · FB 7e05ac95e395429f8bdbea5bfa0578fe | IG [Dg5CxjdBFw-](https://www.instagram.com/reel/Dg5CxjdBFw-/) | YT [kkjFfBEmPmI](https://youtube.com/shorts/kkjFfBEmPmI) |
+| 38 | TIL-38 | 14 Dec 2026 16:01:37 (on time; webhook 16:00:08; publish-only run; from READY) | Your friend's ice is 92 % hidden | Your friend's ice is ninety-two percent hidden. | 15.0 s | 769ab64f90f54869a8dd31bd3d22c8c7 · FB 3781b18df135479caf3bd67b73a3bf23 | [Dg7nrMcTLRq](https://www.instagram.com/reel/Dg7nrMcTLRq/) | [F25MQgTfuGw](https://youtube.com/shorts/F25MQgTfuGw) |
 
 ## READY TO PUBLISH
 Buffer: the daily run publishes the first entry here at 16:00 EET (its `meta.json` is final and its video is already hosted), moves it to the register, then builds the next episode into this section.
 
 | Episode ID | Folder | Premise | Hook line | Length | SHA-256 | Built |
 |---|---|---|---|---|---|---|
-| TIL-38 | episodes/38-ice-cube-hidden | Your friend's ice is 92 % hidden (I11, binding; W-lane, E25 r1) | Your friend's ice is ninety-two percent hidden. | 15.0 s | 53b9fdd4625d9c139e7a101ca938617d6e53c27756c47dceab4c3ee332e0ec32 | 13 Dec 2026 (production run; raw URL 200 + SHA verified) |
 
 **PARKED (not for the guard):** TIL-35 turkey myth (episodes/35-turkey-whatif, What-If 30 s, SHA 9c1025d9…, QA pass) — parked 10 Dec by Claudio's "Go back to normal format everyday"; not to be published unless Claudio asks.
 
