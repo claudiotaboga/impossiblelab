@@ -1,0 +1,55 @@
+{
+ "voice": "af_heart",
+ "speed": 1.1,
+ "lines": [
+  {
+   "i": 1,
+   "text": "Ice doesn't burst your dad's pipes.",
+   "start": 0.2,
+   "end": 1.949,
+   "dur": 1.749
+  },
+  {
+   "i": 2,
+   "text": "Freezing water swells about nine percent.",
+   "start": 2.149,
+   "end": 4.183,
+   "dur": 2.034
+  },
+  {
+   "i": 3,
+   "text": "An ice plug seals the pipe.",
+   "start": 4.383,
+   "end": 5.853,
+   "dur": 1.47
+  },
+  {
+   "i": 4,
+   "text": "More ice squeezes the trapped water.",
+   "start": 6.053,
+   "end": 7.72,
+   "dur": 1.667
+  },
+  {
+   "i": 5,
+   "text": "Over a hundred times a car tyre.",
+   "start": 7.92,
+   "end": 9.531,
+   "dur": 1.611
+  },
+  {
+   "i": 6,
+   "text": "So where does it split?",
+   "start": 9.731,
+   "end": 10.751,
+   "dur": 1.02
+  },
+  {
+   "i": 7,
+   "text": "Where the water is, not the ice.",
+   "start": 10.951,
+   "end": 12.487,
+   "dur": 1.536
+  }
+ ]
+}

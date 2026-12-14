@@ -1,0 +1,43 @@
+{
+ "episode_id": "TIL-39",
+ "status": "ready",
+ "qa_passed": true,
+ "width": 1080,
+ "height": 1920,
+ "duration_seconds": 15.0,
+ "title": "Can ice burst a pipe? Not where you think",
+ "video_url": "https://raw.githubusercontent.com/claudiotaboga/impossiblelab/main/episodes/39-ice-pipe-burst/video.mp4",
+ "caption": "Ice doesn't burst your dad's pipes. The trapped water does. 🧊🔧\n\nWater swells about 9 % as it freezes (≈ 0.9999 → 0.917 g/cm³). Once an ice plug seals a pipe, more ice keeps squeezing the water trapped between the plug and a closed tap. Water barely compresses, so its pressure climbs into the thousands of psi (in a University of Illinois test, a ¾″ copper pipe burst at about 4,000 psi, over 100× a typical ≈ 35 psi car tyre), and the pipe splits where that water is, often away from the ice itself. Sources: Gordon 1996, Building Research Council, University of Illinois; USGS Water Science School.\n\nSend this to the dad who drains the pipes every winter.\n\nTomorrow: can quicksand really swallow you? 🔔 Follow @the.impossible.lab (or subscribe on YouTube) so you don't miss it.\n\n⚠️ Don't try this. Never thaw a frozen pipe with an open flame: shut off the water and call a plumber.\n\n#science #physics #frozenpipes #winter #homeimprovement #mythbusting #stem #theimpossiblelab",
+ "sources": [
+  "https://ideals.illinois.edu/items/54859 (Gordon, J. R. 1996, An Investigation into Freezing and Bursting Water Pipes in Residential Construction, Building Research Council, UIUC, RR 96-1: bursting is due to elevated water pressure in a confined section after an ice blockage, not ice pushing the pipe wall)",
+  "https://leancrew.com/all-this/2026/01/freezing-pipes/ (summary of the Gordon report: 3/4-inch copper test pipe pressure rose to about 4,000 psi, then bulged and burst)",
+  "https://www.jlconline.com/how-to/plumbing/understanding-how-water-pipes-freeze_o (JLC: relocated water pushed toward the end of the line is where bursts happen)",
+  "https://www.usgs.gov/water-science-school/science/water-density (USGS: water 0.99987 g/cm3 at 0 C; ice about 9 % less dense)",
+  "https://rwu.pressbooks.pub/webboceanography/chapter/14-2-icebergs/ (Webb, Introduction to Oceanography 14.2: ice about 0.917 g/cm3)",
+  "https://blog.nationwide.com/recommended-tire-pressure/ (Nationwide: 35 psi recommended-pressure example; check the vehicle label)"
+ ],
+ "experiment": "E25 r2: named second person (your dad) in spoken hook + title; primary metric IG shares per 1,000 reach at >= 48 h (baseline 0 in 38 reels); read 20 Dec weekly check",
+ "qa": {
+  "duration_s": 15.0,
+  "resolution": "1080x1920",
+  "video": "H.264 High yuv420p, 24 fps, faststart",
+  "audio": "AAC LC 128k 48 kHz stereo",
+  "max_1s_video_mbps": 3.08,
+  "loudness_lufs": -14.1,
+  "true_peak_dbfs": -1.8,
+  "loop_raw_frame_diff": 0.04,
+  "frames_inspected": [
+   "0.3 (hand grips pipe, title readable)",
+   "3.2 (cold spot + chip 1)",
+   "5.2 (ice plug + FOLLOW)",
+   "6.5/7.0 (trapped water, readout, TAP CLOSED)",
+   "8.6 (+3,700 psi, chip 2)",
+   "10.0 (+4,000 psi, bulge)",
+   "10.6 (split + spray)",
+   "11.8 (SPLITS HERE, ICE: INTACT, chip 3)",
+   "13.5 (card + red disclaimer + TOMORROW + FOLLOW)",
+   "14.95 (hand back = loop)"
+  ],
+  "checks": "captions in sync, max 2 rows; chips clear of subject; disclaimer on card and caption; follow line in caption; card numbers match Gordon 1996 / USGS / Webb / Nationwide; fixes: TAP CLOSED + ICE: INTACT labels enlarged/moved (cut off and blurry in cut 1, re-rendered 125 frames)"
+ }
+}
