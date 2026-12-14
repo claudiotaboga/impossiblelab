@@ -1020,3 +1020,5 @@ NEXT BUILD INSTRUCTION (from 13 Dec 2026 weekly check; holds the builds 13 Dec �
 
 
 - Production run 13 Dec 2026 (16:07–17:45 EET): guard filled the slot (TIL-37 hot water, on time 16:00:47). Store 250779 pruned (28). Stats: TIL-36 at 25 h 1,098 IG reach (1.0× median), hook hold 64.8 %; 0 shares in 37 reels. Adjustment: none (13 Dec E25 instruction applied). Built **TIL-38 = I11 "Your friend's ice is 92 % hidden"** (E25 r1, normal 15 s Blender) into READY for 14 Dec; end card binds **TIL-39 = I10 "Can ice burst a steel pipe?"**.
+
+- Production run 14 Dec 2026 (16:07–17:50 EET): guard filled the slot (TIL-38 ice cube, 16:01:37). Store 250779 pruned (27). Stats: TIL-37 at 23 h 1,257 IG reach (1.14× median), hook hold 69.5 %, watch 72 %, 2 saves; 0 shares in 38 reels. Adjustment: none (13 Dec E25 instruction applied, r2). Built **TIL-39 = I10 "Ice doesn't burst your dad's pipes"** (normal 15 s Blender) into READY for 15 Dec; end card binds **TIL-40 = X2-c "Can quicksand swallow you?"**. Render ≈ 55 min + 20 min label fix (2 CPUs, ~18 s/frame per process).
