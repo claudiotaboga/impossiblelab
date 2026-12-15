@@ -40,13 +40,13 @@
 | 36 | TIL-36 | 12 Dec 2026 16:00:45 (on time; webhook 16:00:06; publish-only run; from READY) | You don't lose most of your heat through your head | Most heat doesn't leave your head. | 15.0 s | 13b1f6beb48445ec92644f8a2ae67fe3 · FB ef617620507541c08ee77b04e3fa8e55 | IG [Dg2d-ojJzW-](https://www.instagram.com/reel/Dg2d-ojJzW-/) | YT [A66JKLLWAL0](https://youtube.com/shorts/A66JKLLWAL0) |
 | 37 | TIL-37 | 13 Dec 2026 16:00:47 (on time; webhook 16:00:03; publish-only run; from READY) | Hot water doesn't freeze faster | Hot water doesn't freeze faster. | 15.0 s | 5e3c2ace533449c397bdcf5eb96b44e7 · FB 7e05ac95e395429f8bdbea5bfa0578fe | IG [Dg5CxjdBFw-](https://www.instagram.com/reel/Dg5CxjdBFw-/) | YT [kkjFfBEmPmI](https://youtube.com/shorts/kkjFfBEmPmI) |
 | 38 | TIL-38 | 14 Dec 2026 16:01:37 (on time; webhook 16:00:08; publish-only run; from READY) | Your friend's ice is 92 % hidden | Your friend's ice is ninety-two percent hidden. | 15.0 s | 769ab64f90f54869a8dd31bd3d22c8c7 · FB 3781b18df135479caf3bd67b73a3bf23 | [Dg7nrMcTLRq](https://www.instagram.com/reel/Dg7nrMcTLRq/) | [F25MQgTfuGw](https://youtube.com/shorts/F25MQgTfuGw) |
+| 39 | TIL-39 | 15 Dec 2026 16:01 (on time; webhook 16:00:04, exec 16:00:07–16:00:59; publish-only run; from READY) | Ice doesn't burst your dad's pipes: the trapped water does (I10, W-lane, E25 r2) | Ice doesn't burst your dad's pipes. | 15.0 s | 951f39e37c7046168ac82c893a75aee9 · FB 6a9037504faa41879003dc7fe54c9494 | IG link pending (store 250779 listing capped at 100; fill in the next build run after pruning) | YT link pending (same) |
 
 ## READY TO PUBLISH
 Buffer: the daily run publishes the first entry here at 16:00 EET (its `meta.json` is final and its video is already hosted), moves it to the register, then builds the next episode into this section.
 
 | Episode ID | Folder | Premise | Hook line | Length | SHA-256 | Built |
 |---|---|---|---|---|---|---|
-| TIL-39 | episodes/39-ice-pipe-burst | Ice doesn't burst your dad's pipes: the trapped water does (I10, W-lane, E25 r2) | Ice doesn't burst your dad's pipes. | 15.0 s | 37e314d21d4cdb8b97875cf9c50ed41e15396ce3862544c04c31d8915aa849ad | 14 Dec 2026 (production run; raw URL verified 200 + SHA) |
 
 **PARKED (not for the guard):** TIL-35 turkey myth (episodes/35-turkey-whatif, What-If 30 s, SHA 9c1025d9…, QA pass) — parked 10 Dec by Claudio's "Go back to normal format everyday"; not to be published unless Claudio asks.
 
