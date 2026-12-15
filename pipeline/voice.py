@@ -4,13 +4,13 @@ from kokoro_onnx import Kokoro
 from config import VOICE, VOICE_SPEED
 
 LINES = [
-    "Paper boat. Cargo ship. Same trick.",
-    "Steel is eight times heavier than water.",
-    "But a hull is mostly air.",
-    "It sinks until it shoves aside its own weight.",
-    "Your boat: one teaspoon.",
-    "The ship: over two hundred thousand tonnes.",
-    "The catch? Paper drinks water.",
+    "Quicksand can't swallow your brother.",
+    "It's about twice as dense as him.",
+    "So he sinks to his waist, then floats.",
+    "But yanking one foot free?",
+    "That can take the force to lift a car.",
+    "So how does he escape?",
+    "Wiggle slowly. Water loosens the sand.",
 ]
 
 k = Kokoro("models/kokoro-v1.0.onnx", "models/voices-v1.0.bin")

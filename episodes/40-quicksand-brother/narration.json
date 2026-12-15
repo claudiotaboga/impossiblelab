@@ -1,0 +1,55 @@
+{
+ "voice": "af_heart",
+ "speed": 1.1,
+ "lines": [
+  {
+   "i": 1,
+   "text": "Quicksand can't swallow your brother.",
+   "start": 0.2,
+   "end": 1.756,
+   "dur": 1.556
+  },
+  {
+   "i": 2,
+   "text": "It's about twice as dense as him.",
+   "start": 1.956,
+   "end": 3.613,
+   "dur": 1.657
+  },
+  {
+   "i": 3,
+   "text": "So he sinks to his waist, then floats.",
+   "start": 3.813,
+   "end": 5.722,
+   "dur": 1.909
+  },
+  {
+   "i": 4,
+   "text": "But yanking one foot free?",
+   "start": 5.922,
+   "end": 7.243,
+   "dur": 1.321
+  },
+  {
+   "i": 5,
+   "text": "That can take the force to lift a car.",
+   "start": 7.443,
+   "end": 9.098,
+   "dur": 1.655
+  },
+  {
+   "i": 6,
+   "text": "So how does he escape?",
+   "start": 9.298,
+   "end": 10.342,
+   "dur": 1.044
+  },
+  {
+   "i": 7,
+   "text": "Wiggle slowly. Water loosens the sand.",
+   "start": 10.542,
+   "end": 12.803,
+   "dur": 2.261
+  }
+ ]
+}

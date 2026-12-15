@@ -1,0 +1,43 @@
+{
+ "episode_id": "TIL-40",
+ "status": "ready",
+ "qa_passed": true,
+ "width": 1080,
+ "height": 1920,
+ "duration_seconds": 15.0,
+ "title": "Can quicksand swallow you? Not completely",
+ "video_url": "https://raw.githubusercontent.com/claudiotaboga/impossiblelab/main/episodes/40-quicksand-brother/video.mp4",
+ "caption": "Quicksand can't swallow your brother. 🏜️🦶\n\nQuicksand is about twice as dense as a human body (≈ 2 vs ≈ 1 g/cm³), so he'd sink to about his waist and then float. The trap is getting out: the sand packs tight around his feet, and pulling one foot out at 1 cm per second would take roughly 10,000 N, about the force needed to lift a medium-sized car (lab-based estimate). The way out is slow: wriggle the legs so water flows back in and loosens the sand. Sources: Khaldoun et al. 2005, Nature 437, 635; National Geographic 2005.\n\nSend this to the brother who grew up scared of quicksand.\n\nTomorrow: is the air in your room faster than a jet? 🔔 Follow @the.impossible.lab (or subscribe on YouTube) so you don't miss it.\n\n⚠️ Don't try this. Real quicksand can hold you in place while the tide comes in: stay off it and call for help.\n\n#science #physics #quicksand #mythbusting #brothers #didyouknow #stem #theimpossiblelab",
+ "sources": [
+  "https://www.nature.com/doifinder/10.1038/437635a (Khaldoun, Eiser, Wegdam, Bonn 2005, Liquefaction of quicksand under stress, Nature 437, 635: quicksand 2 g/ml; 1 g/ml objects float; a human should sink about halfway; pulling a foot out at 1 cm/s needs some 10^4 N)",
+  "https://www.nature.com/news/2005/050926/full/news050926-9.html (Nature News: force equals that needed to lift a medium-sized car)",
+  "https://www.nationalgeographic.com/science/article/quicksand-science-why-it-traps-how-to-escape/ (density 2 vs 1 g/ml; sinking to about the waist; wriggle the legs to let water in; rising tide is the real danger)"
+ ],
+ "experiment": "E25 r3: named second person (your brother) in spoken hook + title; primary metric IG shares per 1,000 reach at >= 48 h (baseline 0 in 38 reels); read 20 Dec weekly check",
+ "qa": {
+  "duration_s": 15.0,
+  "resolution": "1080x1920",
+  "video": "H.264 High yuv420p, 24 fps, faststart",
+  "audio": "AAC LC 128k 48 kHz stereo",
+  "max_1s_video_mbps": 3.03,
+  "loudness_lufs": -14.1,
+  "true_peak_dbfs": -1.9,
+  "loop_raw_frame_diff": 0.0002,
+  "frames_inspected": [
+   "0.3",
+   "1.5",
+   "2.9",
+   "4.4",
+   "5.2",
+   "6.5",
+   "8.2",
+   "9.8",
+   "11.2",
+   "12.4",
+   "13.2",
+   "14.2",
+   "14.95"
+  ],
+  "checks": "captions in sync, max 2 rows; title fits; chips and labels clear of subject and captions; disclaimer on card + caption; follow line in caption; card numbers match Khaldoun 2005 / Nat Geo 2005"
+ }
+}

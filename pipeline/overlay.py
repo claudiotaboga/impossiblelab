@@ -10,22 +10,22 @@ def font(w, s): return ImageFont.truetype(F + f"Inter-{w}.otf", s)
 AMBER = (255, 176, 46); WHITE = (255, 255, 255); INK = (18, 12, 6)
 
 # ---- per-episode content: the only block to change for a new episode ----
-EP_NUM = 32   # CORE V13 (lane D), E22 hand constant
-TITLE = ["PAPER BOAT VS", "CARGO SHIP"]
+EP_NUM = 40   # W-lane X2-c, E25 r3, E22 hand constant
+TITLE = ["QUICKSAND CAN'T", "SWALLOW YOUR BROTHER"]
 FACTS = [  # (start, end, text) — times match the narration lines
-    (2.55, 4.35, "STEEL ≈ 8× HEAVIER THAN WATER"),
-    (6.15, 8.15, "FLOAT = PUSH ASIDE YOUR OWN WEIGHT"),
-    (9.95, 11.90, "LOADED GIANT: ≈ 16 m BELOW THE WATER"),
+    (4.75, 5.80, "BUOYANCY STOPS HIM HALFWAY"),
+    (7.60, 9.20, "FOOT OUT AT 1 cm/s ≈ LIFTING A CAR"),
+    (11.40, 12.80, "SLOW WIGGLE LETS WATER IN"),
 ]
-CARD_SUB = "Archimedes' principle · Britannica"
-CARD = [("Steel", "7.75–8.05 g/cm³", "water ≈ 1.00 g/cm³ · Physics Factbook"),
-        ("A4 paper boat", "≈ 5 g", "80 g/m² × 0.0624 m² → pushes aside ≈ 5 mL"),
-        ("≈ 400 m container ship", "197,362 t", "cargo capacity (DWT) · draught 16 m"),
+CARD_SUB = "Khaldoun et al., Nature 437, 635 (2005)"
+CARD = [("Density", "≈ 2 vs 1 g/cm³", "quicksand vs human body"),
+        ("You sink", "≈ halfway", "to about the waist · Nat Geo 2005"),
+        ("Foot out at 1 cm/s", "≈ 10,000 N", "lab estimate ≈ lifting a medium car"),
        ]
-DISCLAIMER = "Don't try this: stay away from harbour and canal edges."
+DISCLAIMER = "Don't try this: a rising tide can still drown you."
 DISC_COLOR = (255, 120, 90)   # red "Don't try this."
-NEXT = "TOMORROW: STEEL SPOON VS WOODEN SPOON"   # binds TIL-33 = X4-b (EXPLORE, E27 r2)
-NEXT_START = 13.85
+NEXT = "TOMORROW: IS YOUR AIR FASTER THAN A JET?"   # binds TIL-41 = I3
+NEXT_START = 13.35
 
 # ---- follow invite (Claudio, 20 Nov 2026: "invite the viewer to subscribe to the channel") — house rule, every reel ----
 # Shown mid-reel, while most viewers are still watching (avg watch ≈ 9 s; the 13.5 s end card is seen by few),
@@ -74,6 +74,7 @@ def frame(f):
     # title: big for the hook, then smaller
     k = ease((t - 1.3) / 0.5)
     size = int(84 - 26 * k); y0 = 250 - 10 * k
+    while size > 40 and max(font("Black", size).getlength(x) for x in TITLE) > 960: size -= 1
     tf = font("Black", size)
     for i, row in enumerate(TITLE):
         shadow_text(img, (W / 2, y0 + i * size * 1.12), row, tf, WHITE if i == 0 else AMBER)
