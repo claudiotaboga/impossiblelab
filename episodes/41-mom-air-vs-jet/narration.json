@@ -1,0 +1,55 @@
+{
+ "voice": "af_heart",
+ "speed": 1.1,
+ "lines": [
+  {
+   "i": 1,
+   "text": "Your mom's kitchen air outruns a jet.",
+   "start": 0.2,
+   "end": 2.214,
+   "dur": 2.014
+  },
+  {
+   "i": 2,
+   "text": "Its molecules fly nearly twice as fast.",
+   "start": 2.414,
+   "end": 4.605,
+   "dur": 2.191
+  },
+  {
+   "i": 3,
+   "text": "So why no wind?",
+   "start": 4.805,
+   "end": 5.769,
+   "dur": 0.964
+  },
+  {
+   "i": 4,
+   "text": "They crash billions of times a second.",
+   "start": 5.969,
+   "end": 7.814,
+   "dur": 1.845
+  },
+  {
+   "i": 5,
+   "text": "In every direction, so it cancels.",
+   "start": 8.014,
+   "end": 9.874,
+   "dur": 1.86
+  },
+  {
+   "i": 6,
+   "text": "And the smell of dinner?",
+   "start": 10.074,
+   "end": 11.007,
+   "dur": 0.933
+  },
+  {
+   "i": 7,
+   "text": "Alone, it crawls. Drafts carry it.",
+   "start": 11.207,
+   "end": 13.193,
+   "dur": 1.986
+  }
+ ]
+}

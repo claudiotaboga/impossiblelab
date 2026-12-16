@@ -10,22 +10,21 @@ def font(w, s): return ImageFont.truetype(F + f"Inter-{w}.otf", s)
 AMBER = (255, 176, 46); WHITE = (255, 255, 255); INK = (18, 12, 6)
 
 # ---- per-episode content: the only block to change for a new episode ----
-EP_NUM = 40   # W-lane X2-c, E25 r3, E22 hand constant
-TITLE = ["QUICKSAND CAN'T", "SWALLOW YOUR BROTHER"]
+EP_NUM = 41   # W-lane I3, E25 r4, E22 hand constant
+TITLE = ["YOUR MOM'S KITCHEN AIR", "OUTRUNS A JET"]
 FACTS = [  # (start, end, text) — times match the narration lines
-    (4.75, 5.80, "BUOYANCY STOPS HIM HALFWAY"),
-    (7.60, 9.20, "FOOT OUT AT 1 cm/s ≈ LIFTING A CAR"),
-    (11.40, 12.80, "SLOW WIGGLE LETS WATER IN"),
+    (6.35, 7.85, "≈ 7 BILLION HITS PER SECOND, EACH"),
+    (10.15, 11.15, "SMELLS ARE MOLECULES TOO"),
 ]
-CARD_SUB = "Khaldoun et al., Nature 437, 635 (2005)"
-CARD = [("Density", "≈ 2 vs 1 g/cm³", "quicksand vs human body"),
-        ("You sink", "≈ halfway", "to about the waist · Nat Geo 2005"),
-        ("Foot out at 1 cm/s", "≈ 10,000 N", "lab estimate ≈ lifting a medium car"),
+CARD_SUB = "Nitrogen, the main gas in air, at room temperature"
+CARD = [("Air molecule", "≈ 470 m/s", "average at 20–25 °C · CSU East Bay"),
+        ("Airliner cruise", "≈ 250 m/s", "Boeing 747 · Physics Factbook"),
+        ("Collisions", "≈ 7 billion/s", "each, at 1 atm · CSU East Bay"),
        ]
-DISCLAIMER = "Don't try this: a rising tide can still drown you."
+DISCLAIMER = "Don't try this: never sniff-test a gas leak."
 DISC_COLOR = (255, 120, 90)   # red "Don't try this."
-NEXT = "TOMORROW: IS YOUR AIR FASTER THAN A JET?"   # binds TIL-41 = I3
-NEXT_START = 13.35
+NEXT = "TOMORROW: YOUR LIFE IN HEARTBEATS"   # binds TIL-42 = V12
+NEXT_START = 13.60
 
 # ---- follow invite (Claudio, 20 Nov 2026: "invite the viewer to subscribe to the channel") — house rule, every reel ----
 # Shown mid-reel, while most viewers are still watching (avg watch ≈ 9 s; the 13.5 s end card is seen by few),

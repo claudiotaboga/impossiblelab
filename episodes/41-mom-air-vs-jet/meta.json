@@ -1,0 +1,51 @@
+{
+ "episode_id": "TIL-41",
+ "status": "ready",
+ "qa_passed": true,
+ "width": 1080,
+ "height": 1920,
+ "duration_seconds": 15.0,
+ "title": "Is the air in your kitchen faster than a jet?",
+ "video_url": "https://raw.githubusercontent.com/claudiotaboga/impossiblelab/main/episodes/41-mom-air-vs-jet/video.mp4",
+ "caption": "Your mom's kitchen air outruns a jet. ✈️🍲\n\nThe nitrogen molecules around you average about 470 m/s at room temperature. An airliner cruises at about 250 m/s. You feel no wind because each molecule is knocked off course about 7 billion times a second and they fly in every direction at once, so it all cancels out. That is also why the smell of dinner barely spreads by itself: drafts and air currents do the carrying. (It's the molecules that are fast, not the air as a whole.) Sources: CSU East Bay Chemistry; OpenStax College Physics 13.4; The Physics Factbook; MathBench, University of Maryland.\n\nSend this to the mom who can tell you're hungry from the next room.\n\nTomorrow: your life, counted in heartbeats. 🔔 Follow @the.impossible.lab (or subscribe on YouTube) so you don't miss it.\n\n⚠️ Don't try this. Never sniff-test a gas leak: if you smell gas in a kitchen, leave first, then call for help.\n\n#science #physics #airmolecules #kitchenscience #mom #didyouknow #stem #theimpossiblelab",
+ "sources": [
+  "https://chemistry.csueastbay.edu/~pfleming/chem/351/chap02/mean_free_path.htm (N2 at 25 °C, 1 atm: average speed 474 m/s, about 7.1e9 collisions per second, mean free path 66.8 nm)",
+  "https://openstax.org/books/college-physics-2e/pages/13-4-kinetic-theory-atomic-and-molecular-explanation-of-pressure-and-temperature (N2 rms speed 511 m/s at 20 °C; molecules move in all directions with equal likelihood, so no macroscopic air movement)",
+  "https://hypertextbook.com/facts/2002/JobyJosekutty.shtml (The Physics Factbook: Boeing 747 cruise 241-260 m/s)",
+  "https://mathbench.umd.edu/modules/cell-processes_diffusion/page13.htm (perfume: diffusion over a metre is glacial, air currents carry the scent)",
+  "Own calculation: mean speed sqrt(8RT/(pi M)) for N2 at 20 °C = 471 m/s"
+ ],
+ "experiment": "E25 r4: named second person (your mom) in spoken hook + title; primary metric IG shares per 1,000 reach at >= 48 h (baseline 0 in 39 reels); read 20 Dec weekly check",
+ "qa": {
+  "duration_s": 15.0,
+  "resolution": "1080x1920",
+  "video": "H.264 High yuv420p, 24 fps, faststart",
+  "audio": "AAC LC 128k 48 kHz stereo",
+  "max_1s_video_mbps": 4.6,
+  "loudness_lufs": -14.0,
+  "true_peak_dbfs": -2.0,
+  "loop_raw_frame_diff": 0.0007,
+  "frames_inspected": [
+   "0.0",
+   "0.3",
+   "1.5",
+   "2.5",
+   "4.5",
+   "5.4",
+   "6.3",
+   "7.5",
+   "7.8",
+   "9.0",
+   "9.7",
+   "10.4",
+   "11.7",
+   "12.1",
+   "12.7",
+   "13.2",
+   "13.8",
+   "14.6",
+   "14.96"
+  ],
+  "checks": "captions in sync, max 2 rows; title fits; chips and labels clear of subject and captions; disclaimer on card + caption; follow line in caption; card numbers match CSU East Bay / Physics Factbook"
+ }
+}
