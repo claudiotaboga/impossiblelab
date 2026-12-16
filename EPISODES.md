@@ -41,13 +41,13 @@
 | 37 | TIL-37 | 13 Dec 2026 16:00:47 (on time; webhook 16:00:03; publish-only run; from READY) | Hot water doesn't freeze faster | Hot water doesn't freeze faster. | 15.0 s | 5e3c2ace533449c397bdcf5eb96b44e7 · FB 7e05ac95e395429f8bdbea5bfa0578fe | IG [Dg5CxjdBFw-](https://www.instagram.com/reel/Dg5CxjdBFw-/) | YT [kkjFfBEmPmI](https://youtube.com/shorts/kkjFfBEmPmI) |
 | 38 | TIL-38 | 14 Dec 2026 16:01:37 (on time; webhook 16:00:08; publish-only run; from READY) | Your friend's ice is 92 % hidden | Your friend's ice is ninety-two percent hidden. | 15.0 s | 769ab64f90f54869a8dd31bd3d22c8c7 · FB 3781b18df135479caf3bd67b73a3bf23 | [Dg7nrMcTLRq](https://www.instagram.com/reel/Dg7nrMcTLRq/) | [F25MQgTfuGw](https://youtube.com/shorts/F25MQgTfuGw) |
 | 39 | TIL-39 | 15 Dec 2026 16:01 (on time; webhook 16:00:04, exec 16:00:07–16:00:59; publish-only run; from READY) | Ice doesn't burst your dad's pipes: the trapped water does (I10, W-lane, E25 r2) | Ice doesn't burst your dad's pipes. | 15.0 s | 951f39e37c7046168ac82c893a75aee9 · FB 6a9037504faa41879003dc7fe54c9494 | [Dg-MW6xxF2X](https://www.instagram.com/reel/Dg-MW6xxF2X/) | [DFXYq_clMdo](https://youtube.com/shorts/DFXYq_clMdo) |
+| 40 | TIL-40 | 16 Dec 2026 16:01 (on time; webhook 16:00:04, exec from 16:00:05; publish-only run; from READY) | Quicksand can't swallow your brother (X2-c, W-lane, E25 r3) | Quicksand can't swallow your brother. | 15.0 s | bacdd9c83efb4e94a8697412fd3247a1 · FB d452106c694e463aae499efe41238572 | [DhAxJfMQQQV](https://www.instagram.com/reel/DhAxJfMQQQV/) | [YBt2EIrIli8](https://youtube.com/shorts/YBt2EIrIli8) |
 
 ## READY TO PUBLISH
 Buffer: the daily run publishes the first entry here at 16:00 EET (its `meta.json` is final and its video is already hosted), moves it to the register, then builds the next episode into this section.
 
 | Episode ID | Folder | Premise | Hook line | Length | SHA-256 | Built |
 |---|---|---|---|---|---|---|
-| TIL-40 | episodes/40-quicksand-brother | Quicksand can't swallow your brother (X2-c, W-lane, E25 r3) | Quicksand can't swallow your brother. | 15.0 s | b5f6813b4dcd45020f8a4a476b36a480aa2844f1d19c85a5909af601a952ded4 | 15 Dec 2026 (production run; raw URL verified 200 + SHA) |
 
 **PARKED (not for the guard):** TIL-35 turkey myth (episodes/35-turkey-whatif, What-If 30 s, SHA 9c1025d9…, QA pass) — parked 10 Dec by Claudio's "Go back to normal format everyday"; not to be published unless Claudio asks.
 
