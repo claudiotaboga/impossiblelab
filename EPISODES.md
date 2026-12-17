@@ -42,13 +42,13 @@
 | 38 | TIL-38 | 14 Dec 2026 16:01:37 (on time; webhook 16:00:08; publish-only run; from READY) | Your friend's ice is 92 % hidden | Your friend's ice is ninety-two percent hidden. | 15.0 s | 769ab64f90f54869a8dd31bd3d22c8c7 · FB 3781b18df135479caf3bd67b73a3bf23 | [Dg7nrMcTLRq](https://www.instagram.com/reel/Dg7nrMcTLRq/) | [F25MQgTfuGw](https://youtube.com/shorts/F25MQgTfuGw) |
 | 39 | TIL-39 | 15 Dec 2026 16:01 (on time; webhook 16:00:04, exec 16:00:07–16:00:59; publish-only run; from READY) | Ice doesn't burst your dad's pipes: the trapped water does (I10, W-lane, E25 r2) | Ice doesn't burst your dad's pipes. | 15.0 s | 951f39e37c7046168ac82c893a75aee9 · FB 6a9037504faa41879003dc7fe54c9494 | [Dg-MW6xxF2X](https://www.instagram.com/reel/Dg-MW6xxF2X/) | [DFXYq_clMdo](https://youtube.com/shorts/DFXYq_clMdo) |
 | 40 | TIL-40 | 16 Dec 2026 16:01 (on time; webhook 16:00:04, exec from 16:00:05; publish-only run; from READY) | Quicksand can't swallow your brother (X2-c, W-lane, E25 r3) | Quicksand can't swallow your brother. | 15.0 s | bacdd9c83efb4e94a8697412fd3247a1 · FB d452106c694e463aae499efe41238572 | [DhAxJfMQQQV](https://www.instagram.com/reel/DhAxJfMQQQV/) | [YBt2EIrIli8](https://youtube.com/shorts/YBt2EIrIli8) |
+| 41 | TIL-41 | 17 Dec 2026 16:00 (on time; webhook 16:00:04, exec from 16:00:06; publish-only run; from READY) | Your mom's kitchen air outruns a jet (I3, W-lane, E25 r4) | Your mom's kitchen air outruns a jet. | 15.0 s | 89e22e99036b479d96ec48eeb6028205 · FB 3a328a2bd37d4959af77a8c16224625e | [DhDV8YlSIjQ](https://www.instagram.com/reel/DhDV8YlSIjQ/) | [sFmvdmFiEWA](https://youtube.com/shorts/sFmvdmFiEWA) |
 
 ## READY TO PUBLISH
 Buffer: the daily run publishes the first entry here at 16:00 EET (its `meta.json` is final and its video is already hosted), moves it to the register, then builds the next episode into this section.
 
 | Episode ID | Folder | Premise | Hook line | Length | SHA-256 | Built |
 |---|---|---|---|---|---|---|
-| TIL-41 | episodes/41-mom-air-vs-jet | Your mom's kitchen air outruns a jet (I3, W-lane, E25 r4) | Your mom's kitchen air outruns a jet. | 15.0 s | f9f75bd701427c4333eb724b4dc0333a5bfa2a8e82c667ea26a666da9dfa265b | 16 Dec 2026 |
 
 **PARKED (not for the guard):** TIL-35 turkey myth (episodes/35-turkey-whatif, What-If 30 s, SHA 9c1025d9…, QA pass) — parked 10 Dec by Claudio's "Go back to normal format everyday"; not to be published unless Claudio asks.
 
