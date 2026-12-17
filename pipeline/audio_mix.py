@@ -151,20 +151,18 @@ def tinkles(t0, dur, k=10):  # falling shards
 def pop(g=1.0, f=None):  # popcorn pop: short bright snap + small body
     n = int(0.09 * SR); tt = np.arange(n) / SR; f = f or rng.uniform(500, 1100)
     return (hp(rng.standard_normal(n), 1800) * np.exp(-tt * 90) * 0.9 + np.sin(2 * np.pi * f * tt) * np.exp(-tt * 60) * 0.6) * g
-# ---- episode 41 SFX: air molecules vs airliner ----
+# ---- episode 42 SFX: footsteps, hearts into a jar, counters, clock ----
 c2, c3, c4, c5, c6 = B["cuts"]; t2, t3, t4, t5, t6, t7 = B["t"]
-def zip_by(dur=0.42, f0=900, f1=2600):  # molecule zipping past
-    n = int(dur * SR); tt = np.arange(n) / SR; u = tt / dur
-    return (np.sin(2 * np.pi * np.cumsum(f0 + (f1 - f0) * u) / SR) * 0.25 + whoosh(dur, 1200, 5000)[:n] * 0.8) * np.sin(np.linspace(0, np.pi, n)) ** 1.3
-put(sfx, rumble(2.2), 0.0, 0.10)                                          # distant jet
-for k in range(3): put(sfx, zip_by(), 0.10 + 0.62 * k, 0.30)
-put(sfx, beep(1200, 0.12), c2 + 0.08, 0.25); put(sfx, zip_by(1.3, 500, 1900), c2 + 0.15, 0.26); put(sfx, rumble(1.9), c2 + 0.1, 0.12)
-put(sfx, tick(), t3 + 0.35, 0.20)
-for k, h in enumerate(B["hits"]): put(sfx, plink(1500 + 130 * (k % 5), 0.16), h, 0.22)   # collisions
-put(sfx, whoosh(0.5, 400, 2400), c5, 0.16); put(sfx, whoosh(0.4, 2400, 400, False), t5 + 1.1, 0.16); put(sfx, thud(0.35, 65), t5 + 1.45, 0.30)
-put(sfx, bubbling(2.0), c6, 0.12)
-put(sfx, wind(1.5), B["t_draft"], 0.35)
-for t_cut in (c2, c3, c4, c6): put(sfx, whoosh(0.35, 1800, 500, False), t_cut - 0.15, 0.08)
+for k in range(6): put(sfx, thud(0.16, 85), 0.10 + k / 2.8, 0.30); put(sfx, hp(rng.standard_normal(2400), 2500) * np.exp(-np.arange(2400) / SR * 70), 0.10 + k / 2.8, 0.05)
+for k in range(9): put(sfx, plink(1300 + 90 * (k % 4), 0.18), 0.22 + 0.20 * k, 0.16)      # hearts landing in the jar
+heartbeat(c2 + 0.05, c3 - 0.2, 110, 110); counter(c2 + 0.05, c2 + 1.6, 22, 900, 1700, 0.12)
+for k in range(8): put(sfx, plink(800 + 110 * k, 0.22), c3 + 0.10 + 0.17 * k, 0.20)          # decade jars filling
+for k in range(4): put(sfx, thud(0.16, 90), c4 + 0.05 + k / 3.4, 0.30)
+heartbeat(c4 + 0.05, c5 - 0.2, 165, 165)
+for k in range(8): put(sfx, tick(), c5 + 0.10 + 0.21 * k, 0.16)
+put(sfx, thud(0.25, 48), c5 + 0.15, 0.45); put(sfx, thud(0.25, 48), c5 + 1.03, 0.45)
+put(sfx, bubbling(1.2), c6 + 0.05, 0.16); put(sfx, plink(1700, 0.4), t7 + 0.55, 0.35); put(sfx, thud(0.35, 65), t7 + 0.55, 0.25)
+for t_cut in (c2, c3, c4, c5, c6): put(sfx, whoosh(0.35, 1800, 500, False), t_cut - 0.15, 0.08)
 put(sfx, thud(0.4, 60), CARD_START, 0.6); put(sfx, whoosh(0.3, 800, 3000), CARD_START - 0.25, 0.2)
 amb = lp(rng.standard_normal(N), 300) * 0.010
 

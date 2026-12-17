@@ -10,20 +10,22 @@ def font(w, s): return ImageFont.truetype(F + f"Inter-{w}.otf", s)
 AMBER = (255, 176, 46); WHITE = (255, 255, 255); INK = (18, 12, 6)
 
 # ---- per-episode content: the only block to change for a new episode ----
-EP_NUM = 41   # W-lane I3, E25 r4, E22 hand constant
-TITLE = ["YOUR MOM'S KITCHEN AIR", "OUTRUNS A JET"]
+EP_NUM = 42   # W-lane V12, E25 r5, E22 hand constant
+TITLE = ["RUNNING SAVES YOUR", "DAD'S HEARTBEATS"]
 FACTS = [  # (start, end, text) — times match the narration lines
-    (6.35, 7.85, "≈ 7 BILLION HITS PER SECOND, EACH"),
-    (10.15, 11.15, "SMELLS ARE MOLECULES TOO"),
+    (4.70, 6.20, "≈ 2.6–2.9 BILLION BEATS"),
+    (6.55, 7.80, "EXTRA, ONLY WHILE YOU RUN"),
+    (8.15, 9.95, "24 H AVERAGE: 68 VS 76 BPM"),
 ]
-CARD_SUB = "Nitrogen, the main gas in air, at room temperature"
-CARD = [("Air molecule", "≈ 470 m/s", "average at 20–25 °C · CSU East Bay"),
-        ("Airliner cruise", "≈ 250 m/s", "Boeing 747 · Physics Factbook"),
-        ("Collisions", "≈ 7 billion/s", "each, at 1 atm · CSU East Bay"),
+CARD_SUB = "24-h monitors, training included: 109 athletes, 38 others"
+CARD = [("Beats in a day", "≈ 100,000", "Cleveland Clinic"),
+        ("Beats in a life", "2.6–2.9 bn", "Cleveland Clinic · Live Science"),
+        ("Athletes", "11,520 fewer", "a day, 68 vs 76 bpm · JACC Advances 2025"),
        ]
-DISCLAIMER = "Don't try this: never sniff-test a gas leak."
+DISCLAIMER = "Don't try this: no sudden all-out sprints if unfit."
 DISC_COLOR = (255, 120, 90)   # red "Don't try this."
-NEXT = "TOMORROW: YOUR LIFE IN HEARTBEATS"   # binds TIL-42 = V12
+NEXT = "TOMORROW: DOES A SKATE MELT THE ICE?"   # binds TIL-43 = I7
+LOW_LINES = {2}   # two-row captions that start 40 px lower (clears the 3D counter); {} by default
 NEXT_START = 13.60
 
 # ---- follow invite (Claudio, 20 Nov 2026: "invite the viewer to subscribe to the channel") — house rule, every reel ----
@@ -82,7 +84,7 @@ def frame(f):
     for (a, b, txt) in FACTS:
         if a <= t <= b:
             al = min(ease((t - a) / 0.25), ease((b - t) / 0.25))
-            pill(img, W / 2, 470 + 20 * (1 - al), txt, font("ExtraBold", 40), (20, 60, 160), WHITE, a=al)
+            pill(img, W / 2, 440 + 20 * (1 - al), txt, font("ExtraBold", 40), (20, 60, 160), WHITE, a=al)
 
     # word-by-word captions
     d = ImageDraw.Draw(img)
@@ -95,7 +97,7 @@ def frame(f):
             if ends: shown = shown[ends[-1] + 1:]
             rows = wrap(shown, cf, W - 160, d)
             rows = rows[-2:]   # never more than 2 caption rows (a 3rd row touched the FOLLOW pill in ep. 24)
-            yb = 1330 - (len(rows) - 1) * 40
+            yb = 1330 - (len(rows) - 1) * (0 if l["i"] in LOW_LINES else 40)
             for ri, row in enumerate(rows):
                 xs = sum(d.textlength(w["w"] + " ", font=cf) for w in row) - d.textlength(" ", font=cf)
                 x = W / 2 - xs / 2

@@ -1,0 +1,55 @@
+{
+ "voice": "af_heart",
+ "speed": 1.1,
+ "lines": [
+  {
+   "i": 1,
+   "text": "Running saves your dad's heartbeats.",
+   "start": 0.2,
+   "end": 1.942,
+   "dur": 1.742
+  },
+  {
+   "i": 2,
+   "text": "Hearts beat 100,000 times a day.",
+   "start": 2.142,
+   "end": 4.273,
+   "dur": 2.131
+  },
+  {
+   "i": 3,
+   "text": "Nearly three billion in a lifetime.",
+   "start": 4.473,
+   "end": 6.157,
+   "dur": 1.684
+  },
+  {
+   "i": 4,
+   "text": "A run burns extra beats.",
+   "start": 6.357,
+   "end": 7.775,
+   "dur": 1.418
+  },
+  {
+   "i": 5,
+   "text": "But fit hearts idle slower, all day.",
+   "start": 7.975,
+   "end": 9.876,
+   "dur": 1.901
+  },
+  {
+   "i": 6,
+   "text": "So who uses fewer?",
+   "start": 10.076,
+   "end": 11.091,
+   "dur": 1.015
+  },
+  {
+   "i": 7,
+   "text": "Athletes. Eleven thousand fewer a day.",
+   "start": 11.291,
+   "end": 13.325,
+   "dur": 2.034
+  }
+ ]
+}

@@ -4,13 +4,13 @@ from kokoro_onnx import Kokoro
 from config import VOICE, VOICE_SPEED
 
 LINES = [
-    "Your mom's kitchen air outruns a jet.",
-    "Its molecules fly nearly twice as fast.",
-    "So why no wind?",
-    "They crash billions of times a second.",
-    "In every direction, so it cancels.",
-    "And the smell of dinner?",
-    "Alone, it crawls. Drafts carry it.",
+    "Running saves your dad's heartbeats.",
+    "Hearts beat 100,000 times a day.",
+    "Nearly three billion in a lifetime.",
+    "A run burns extra beats.",
+    "But fit hearts idle slower, all day.",
+    "So who uses fewer?",
+    "Athletes. Eleven thousand fewer a day.",
 ]
 
 k = Kokoro("models/kokoro-v1.0.onnx", "models/voices-v1.0.bin")
