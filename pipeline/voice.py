@@ -4,13 +4,13 @@ from kokoro_onnx import Kokoro
 from config import VOICE, VOICE_SPEED
 
 LINES = [
-    "Running saves your dad's heartbeats.",
-    "Hearts beat 100,000 times a day.",
-    "Nearly three billion in a lifetime.",
-    "A run burns extra beats.",
-    "But fit hearts idle slower, all day.",
-    "So who uses fewer?",
-    "Athletes. Eleven thousand fewer a day.",
+    "Your sister's skates don't melt ice.",
+    "Her blade presses a hundred atmospheres.",
+    "That lowers melting by one degree.",
+    "Hockey ice is minus nine.",
+    "Loose, friction-warmed surface molecules do it.",
+    "Slipperiest ice?",
+    "Minus seven. Speed rinks use it.",
 ]
 
 k = Kokoro("models/kokoro-v1.0.onnx", "models/voices-v1.0.bin")

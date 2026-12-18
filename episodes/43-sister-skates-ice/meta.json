@@ -1,0 +1,48 @@
+{
+ "episode_id": "TIL-43",
+ "status": "ready",
+ "qa_passed": true,
+ "width": 1080,
+ "height": 1920,
+ "duration_seconds": 15.0,
+ "title": "Do ice skates really melt the ice?",
+ "video_url": "https://raw.githubusercontent.com/claudiotaboga/impossiblelab/main/episodes/43-sister-skates-ice/video.mp4",
+ "caption": "Your sister's skates don't melt the ice. ⛸️🧊\n\nA blade presses roughly 100 atmospheres into the ice (an estimate: about 1 kN on about 1 cm² of steel). Pressure lowers ice's melting point by only about 0.0075 °C per atmosphere, so that's roughly −1 °C. But hockey ice is kept near −9 °C and figure-skating ice near −5.5 °C, so pressure can't be the trick. What makes ice slippery is its surface: a thin layer of loosely bound molecules that friction warms as the blade slides. Friction is lowest around −7 °C, the temperature speed-skating rinks use. Verdict: pressure melting is a myth for skating (the exact surface mechanism is still being studied). Sources: Rosenberg, Physics Today 2005; Weber et al., J. Phys. Chem. Lett. 2018; Bore, Persson & Sveinsson, Phys. Rev. Lett. 2026.\n\nFor the sister who spends every weekend on the ice.\n\nTomorrow: do wet clothes really steal your heat? 🔔 Follow @the.impossible.lab (or subscribe on YouTube) so you don't miss it.\n\n⚠️ Don't try this. Never step onto thin or natural ice to test it: only skate where the ice is checked and supervised.\n\n#science #iceskating #hockey #physics #ice #didyouknow #stem #theimpossiblelab",
+ "sources": [
+  "https://physicstoday.aip.org/features/why-is-ice-slippery (Rosenberg, Why is ice slippery?, Physics Today 58(12) 2005: Joly 1886 466 atm -> -3.5 C; best ice -5.5 C figure skating, -9 C hockey; pressure melting can't explain skating at low temperatures)",
+  "https://www.animations.physics.unsw.edu.au/jw/freezing-point-depression-boiling-point-elevation.htm (J. Wolfe, UNSW: 1 kN on ~100 mm2 ~ 10 MPa ~ 100 atm -> about 1 C melting-point drop; estimate)",
+  "https://phys.org/news/2018-05-slipperiness-ice.html (Weber et al., J Phys Chem Lett 2018, doi 10.1021/acs.jpclett.8b01188: mobile surface molecules; lowest friction about -7 C, used at speed skating rinks)",
+  "https://journals.aps.org/prl/abstract/10.1103/9wv5-ypdm (Bore, Persson & Sveinsson, Why Ice Is So Slippery, PRL 137, 216201, 2026: premelting film made slippery by frictional heating)"
+ ],
+ "experiment": "E25 r6: named second person (your sister) in spoken hook + title; primary metric IG shares per 1,000 reach at >= 48 h (baseline 0 in 42 reels)",
+ "qa": {
+  "duration_s": 15.0,
+  "resolution": "1080x1920",
+  "video": "H.264 High yuv420p, 24 fps, faststart",
+  "audio": "AAC LC 128k 48 kHz stereo",
+  "max_1s_video_mbps": 3.13,
+  "loudness_lufs": -14.1,
+  "true_peak_dbfs": -1.7,
+  "loop_raw_frame_diff": 0.007,
+  "frames_inspected": [
+   "0.0",
+   "0.3",
+   "1.8",
+   "2.6",
+   "3.6",
+   "4.8",
+   "5.8",
+   "6.6",
+   "7.5",
+   "8.4",
+   "9.6",
+   "10.8",
+   "12.0",
+   "12.5",
+   "12.9",
+   "13.9",
+   "14.95"
+  ],
+  "checks": "captions in sync with the narration timeline, max 2 rows; title readable at 0.3 s; chips and 3D labels clear of the title band and the subject; thermometer: melt marker 0 -> -1 C, rink ice -9 C; card numbers match Rosenberg / UNSW / Weber / PRL 2026; disclaimer on card + caption; follow line in caption; loop returns to the hook framing with the hand and cup back"
+ }
+}

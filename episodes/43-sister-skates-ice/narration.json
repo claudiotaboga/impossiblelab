@@ -1,0 +1,51 @@
+[
+ {
+  "i": 1,
+  "text": "Your sister's skates don't melt ice.",
+  "file": "vo/line1.wav",
+  "dur": 1.736,
+  "sr": 24000
+ },
+ {
+  "i": 2,
+  "text": "Her blade presses a hundred atmospheres.",
+  "file": "vo/line2.wav",
+  "dur": 2.031,
+  "sr": 24000
+ },
+ {
+  "i": 3,
+  "text": "That lowers melting by one degree.",
+  "file": "vo/line3.wav",
+  "dur": 1.715,
+  "sr": 24000
+ },
+ {
+  "i": 4,
+  "text": "Hockey ice is minus nine.",
+  "file": "vo/line4.wav",
+  "dur": 1.485,
+  "sr": 24000
+ },
+ {
+  "i": 5,
+  "text": "Loose, friction-warmed surface molecules do it.",
+  "file": "vo/line5.wav",
+  "dur": 2.35,
+  "sr": 24000
+ },
+ {
+  "i": 6,
+  "text": "Slipperiest ice?",
+  "file": "vo/line6.wav",
+  "dur": 0.955,
+  "sr": 24000
+ },
+ {
+  "i": 7,
+  "text": "Minus seven. Speed rinks use it.",
+  "file": "vo/line7.wav",
+  "dur": 1.948,
+  "sr": 24000
+ }
+]

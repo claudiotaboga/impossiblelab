@@ -10,22 +10,22 @@ def font(w, s): return ImageFont.truetype(F + f"Inter-{w}.otf", s)
 AMBER = (255, 176, 46); WHITE = (255, 255, 255); INK = (18, 12, 6)
 
 # ---- per-episode content: the only block to change for a new episode ----
-EP_NUM = 42   # W-lane V12, E25 r5, E22 hand constant
-TITLE = ["RUNNING SAVES YOUR", "DAD'S HEARTBEATS"]
+EP_NUM = 43   # W-lane I7, E25 r6, E22 hand constant
+TITLE = ["SKATES DON'T MELT", "YOUR SISTER'S ICE"]
 FACTS = [  # (start, end, text) — times match the narration lines
-    (4.70, 6.20, "≈ 2.6–2.9 BILLION BEATS"),
-    (6.55, 7.80, "EXTRA, ONLY WHILE YOU RUN"),
-    (8.15, 9.95, "24 H AVERAGE: 68 VS 76 BPM"),
+    (2.40, 4.10, "≈ 1 kN ON ≈ 1 CM² OF BLADE"),
+    (4.60, 6.10, "≈ −0.0075 °C PER ATMOSPHERE"),
+    (8.20, 10.30, "PREMELTED FILM + FRICTION HEAT"),
 ]
-CARD_SUB = "24-h monitors, training included: 109 athletes, 38 others"
-CARD = [("Beats in a day", "≈ 100,000", "Cleveland Clinic"),
-        ("Beats in a life", "2.6–2.9 bn", "Cleveland Clinic · Live Science"),
-        ("Athletes", "11,520 fewer", "a day, 68 vs 76 bpm · JACC Advances 2025"),
+CARD_SUB = "Pressure melting can't explain skating below about −1 °C"
+CARD = [("Blade, ≈ 100 atm", "≈ −1 °C", "estimate · J. Wolfe, UNSW Physics"),
+        ("Rink ice", "−5.5 / −9 °C", "figure / hockey · Rosenberg, Physics Today 2005"),
+        ("Least friction", "≈ −7 °C", "Weber et al., JPCL 2018 · Bore et al., PRL 2026"),
        ]
-DISCLAIMER = "Don't try this: no sudden all-out sprints if unfit."
+DISCLAIMER = "Don't try this: never step onto thin or natural ice."
 DISC_COLOR = (255, 120, 90)   # red "Don't try this."
-NEXT = "TOMORROW: DOES A SKATE MELT THE ICE?"   # binds TIL-43 = I7
-LOW_LINES = {2}   # two-row captions that start 40 px lower (clears the 3D counter); {} by default
+NEXT = "TOMORROW: DO WET CLOTHES STEAL YOUR HEAT?"   # binds TIL-44 = N1
+LOW_LINES = set()   # two-row captions that start 40 px lower; empty by default
 NEXT_START = 13.60
 
 # ---- follow invite (Claudio, 20 Nov 2026: "invite the viewer to subscribe to the channel") — house rule, every reel ----
