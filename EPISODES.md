@@ -43,13 +43,13 @@
 | 39 | TIL-39 | 15 Dec 2026 16:01 (on time; webhook 16:00:04, exec 16:00:07–16:00:59; publish-only run; from READY) | Ice doesn't burst your dad's pipes: the trapped water does (I10, W-lane, E25 r2) | Ice doesn't burst your dad's pipes. | 15.0 s | 951f39e37c7046168ac82c893a75aee9 · FB 6a9037504faa41879003dc7fe54c9494 | [Dg-MW6xxF2X](https://www.instagram.com/reel/Dg-MW6xxF2X/) | [DFXYq_clMdo](https://youtube.com/shorts/DFXYq_clMdo) |
 | 40 | TIL-40 | 16 Dec 2026 16:01 (on time; webhook 16:00:04, exec from 16:00:05; publish-only run; from READY) | Quicksand can't swallow your brother (X2-c, W-lane, E25 r3) | Quicksand can't swallow your brother. | 15.0 s | bacdd9c83efb4e94a8697412fd3247a1 · FB d452106c694e463aae499efe41238572 | [DhAxJfMQQQV](https://www.instagram.com/reel/DhAxJfMQQQV/) | [YBt2EIrIli8](https://youtube.com/shorts/YBt2EIrIli8) |
 | 41 | TIL-41 | 17 Dec 2026 16:00 (on time; webhook 16:00:04, exec from 16:00:06; publish-only run; from READY) | Your mom's kitchen air outruns a jet (I3, W-lane, E25 r4) | Your mom's kitchen air outruns a jet. | 15.0 s | 89e22e99036b479d96ec48eeb6028205 · FB 3a328a2bd37d4959af77a8c16224625e | [DhDV8YlSIjQ](https://www.instagram.com/reel/DhDV8YlSIjQ/) | [sFmvdmFiEWA](https://youtube.com/shorts/sFmvdmFiEWA) |
+| 42 | TIL-42 | 18 Dec 2026 16:00 (on time; webhook 16:00:07, exec from 16:00:09; publish-only run; from READY) | Running saves your dad's heartbeats (V12, W-lane, E25 r5) | Running saves your dad's heartbeats. | 15.0 s | e193b1a154724cc68fe95dd4f22b0fc9 · FB 7563764ff81644aba2194276871a85be | [DhF6xNRKSRo](https://www.instagram.com/reel/DhF6xNRKSRo/) | [DLDeNgGCFms](https://youtube.com/shorts/DLDeNgGCFms) |
 
 ## READY TO PUBLISH
 Buffer: the daily run publishes the first entry here at 16:00 EET (its `meta.json` is final and its video is already hosted), moves it to the register, then builds the next episode into this section.
 
 | Episode ID | Folder | Premise | Hook line | Length | SHA-256 | Built |
 |---|---|---|---|---|---|---|
-| TIL-42 | episodes/42-dad-heartbeats | Running saves your dad's heartbeats (V12, W-lane, E25 r5) | Running saves your dad's heartbeats. | 15.0 s | 566c19c7ebd73ef28ddc1d43143cfffa1ed4619192bf55c73f537235f97d2be5 | 17 Dec 2026 |
 
 **PARKED (not for the guard):** TIL-35 turkey myth (episodes/35-turkey-whatif, What-If 30 s, SHA 9c1025d9…, QA pass) — parked 10 Dec by Claudio's "Go back to normal format everyday"; not to be published unless Claudio asks.
 
