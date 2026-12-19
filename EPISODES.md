@@ -44,13 +44,13 @@
 | 40 | TIL-40 | 16 Dec 2026 16:01 (on time; webhook 16:00:04, exec from 16:00:05; publish-only run; from READY) | Quicksand can't swallow your brother (X2-c, W-lane, E25 r3) | Quicksand can't swallow your brother. | 15.0 s | bacdd9c83efb4e94a8697412fd3247a1 · FB d452106c694e463aae499efe41238572 | [DhAxJfMQQQV](https://www.instagram.com/reel/DhAxJfMQQQV/) | [YBt2EIrIli8](https://youtube.com/shorts/YBt2EIrIli8) |
 | 41 | TIL-41 | 17 Dec 2026 16:00 (on time; webhook 16:00:04, exec from 16:00:06; publish-only run; from READY) | Your mom's kitchen air outruns a jet (I3, W-lane, E25 r4) | Your mom's kitchen air outruns a jet. | 15.0 s | 89e22e99036b479d96ec48eeb6028205 · FB 3a328a2bd37d4959af77a8c16224625e | [DhDV8YlSIjQ](https://www.instagram.com/reel/DhDV8YlSIjQ/) | [sFmvdmFiEWA](https://youtube.com/shorts/sFmvdmFiEWA) |
 | 42 | TIL-42 | 18 Dec 2026 16:00 (on time; webhook 16:00:07, exec from 16:00:09; publish-only run; from READY) | Running saves your dad's heartbeats (V12, W-lane, E25 r5) | Running saves your dad's heartbeats. | 15.0 s | e193b1a154724cc68fe95dd4f22b0fc9 · FB 7563764ff81644aba2194276871a85be | [DhF6xNRKSRo](https://www.instagram.com/reel/DhF6xNRKSRo/) | [DLDeNgGCFms](https://youtube.com/shorts/DLDeNgGCFms) |
+| 43 | TIL-43 | 19 Dec 2026 16:00 (on time; webhook 16:00:05, exec from 16:00:06; publish-only run; from READY) | Skates don't melt your sister's ice (I7, W-lane, E25 r6) | Your sister's skates don't melt ice. | 15.0 s | bc9a30960c7347d6889af1f0f34c94bc · FB f0309f54d3d54e2d98e7d9fb75aa1742 | [DhIfjFqShG0](https://www.instagram.com/reel/DhIfjFqShG0/) | [_DM4F8ORhEg](https://youtube.com/shorts/_DM4F8ORhEg) |
 
 ## READY TO PUBLISH
 Buffer: the daily run publishes the first entry here at 16:00 EET (its `meta.json` is final and its video is already hosted), moves it to the register, then builds the next episode into this section.
 
 | Episode ID | Folder | Premise | Hook line | Length | SHA-256 | Built |
 |---|---|---|---|---|---|---|
-| TIL-43 | episodes/43-sister-skates-ice | Skates don't melt your sister's ice (I7, W-lane, E25 r6) | Your sister's skates don't melt ice. | 15.0 s | 6f41713e97edcee1a918b98aa43396990b282745082aa879662f6d5e2d7a3f4a | 18 Dec 2026 (production run; raw URL 200 + SHA verified) |
 
 **PARKED (not for the guard):** TIL-35 turkey myth (episodes/35-turkey-whatif, What-If 30 s, SHA 9c1025d9…, QA pass) — parked 10 Dec by Claudio's "Go back to normal format everyday"; not to be published unless Claudio asks.
 
