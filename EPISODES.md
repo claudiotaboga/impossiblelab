@@ -51,6 +51,7 @@ Buffer: the daily run publishes the first entry here at 16:00 EET (its `meta.jso
 
 | Episode ID | Folder | Premise | Hook line | Length | SHA-256 | Built |
 |---|---|---|---|---|---|---|
+| TIL-44 | episodes/44-dad-wet-shirt-heat | Your dad's wet shirt steals his heat (N1, W-lane, E25 r7) | Your dad's wet shirt steals his heat. | 15.0 s | ea988dcc0f1a2645b735b7eadf3f231caf06668e84baf297409e3288177ed30a | 19 Dec 2026 (production run; raw URL verified 200 + SHA) |
 
 **PARKED (not for the guard):** TIL-35 turkey myth (episodes/35-turkey-whatif, What-If 30 s, SHA 9c1025d9…, QA pass) — parked 10 Dec by Claudio's "Go back to normal format everyday"; not to be published unless Claudio asks.
 
