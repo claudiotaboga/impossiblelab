@@ -4,13 +4,13 @@ from kokoro_onnx import Kokoro
 from config import VOICE, VOICE_SPEED
 
 LINES = [
-    "Your sister's skates don't melt ice.",
-    "Her blade presses a hundred atmospheres.",
-    "That lowers melting by one degree.",
-    "Hockey ice is minus nine.",
-    "Loose, friction-warmed surface molecules do it.",
-    "Slipperiest ice?",
-    "Minus seven. Speed rinks use it.",
+    "Your dad's wet shirt steals his heat.",
+    "Dry cloth traps still air.",
+    "Water floods those gaps.",
+    "It carries heat over twenty times better.",
+    "Drying costs even more.",
+    "One glass of water off his shirt?",
+    "Up to two hours of his body heat.",
 ]
 
 k = Kokoro("models/kokoro-v1.0.onnx", "models/voices-v1.0.bin")

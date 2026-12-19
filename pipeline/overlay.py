@@ -10,23 +10,23 @@ def font(w, s): return ImageFont.truetype(F + f"Inter-{w}.otf", s)
 AMBER = (255, 176, 46); WHITE = (255, 255, 255); INK = (18, 12, 6)
 
 # ---- per-episode content: the only block to change for a new episode ----
-EP_NUM = 43   # W-lane I7, E25 r6, E22 hand constant
-TITLE = ["SKATES DON'T MELT", "YOUR SISTER'S ICE"]
+EP_NUM = 44   # W-lane N1, E25 r7, E22 hand constant
+TITLE = ["WET SHIRT STEALS", "YOUR DAD'S HEAT"]
 FACTS = [  # (start, end, text) — times match the narration lines
-    (2.40, 4.10, "≈ 1 kN ON ≈ 1 CM² OF BLADE"),
-    (4.60, 6.10, "≈ −0.0075 °C PER ATMOSPHERE"),
-    (8.20, 10.30, "PREMELTED FILM + FRICTION HEAT"),
+    (2.30, 3.60, "DRY FABRIC = TRAPPED STILL AIR"),
+    (5.35, 7.25, "WATER 0.60 vs AIR 0.026 W/m·K"),
+    (9.10, 10.70, "≈ 2,430 J TO DRY EACH GRAM"),
 ]
-CARD_SUB = "Pressure melting can't explain skating below about −1 °C"
-CARD = [("Blade, ≈ 100 atm", "≈ −1 °C", "estimate · J. Wolfe, UNSW Physics"),
-        ("Rink ice", "−5.5 / −9 °C", "figure / hockey · Rosenberg, Physics Today 2005"),
-        ("Least friction", "≈ −7 °C", "Weber et al., JPCL 2018 · Bore et al., PRL 2026"),
+CARD_SUB = "Water fills the air gaps in fabric — then drying pulls heat"
+CARD = [("Heat conduction, water vs air", "≈ 23×", "0.598 vs 0.026 W/m·K · Engineering ToolBox"),
+        ("Drying 250 ml off a shirt", "≈ 610 kJ", "2,430 kJ/kg at 30 °C · Engineering ToolBox"),
+        ("Resting body heat ≈ 90 W", "≤ 1.9 h", "if all from the body · HyperPhysics (GSU)"),
        ]
-DISCLAIMER = "Don't try this: never step onto thin or natural ice."
+DISCLAIMER = "Don't try this: get out of wet clothes in the cold."
 DISC_COLOR = (255, 120, 90)   # red "Don't try this."
-NEXT = "TOMORROW: DO WET CLOTHES STEAL YOUR HEAT?"   # binds TIL-44 = N1
+NEXT = "TOMORROW: DOES COLD WEATHER GIVE YOU A COLD?"   # binds TIL-45 = N2
 LOW_LINES = set()   # two-row captions that start 40 px lower; empty by default
-NEXT_START = 13.60
+NEXT_START = 13.45
 
 # ---- follow invite (Claudio, 20 Nov 2026: "invite the viewer to subscribe to the channel") — house rule, every reel ----
 # Shown mid-reel, while most viewers are still watching (avg watch ≈ 9 s; the 13.5 s end card is seen by few),

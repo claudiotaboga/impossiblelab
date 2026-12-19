@@ -1,0 +1,51 @@
+[
+ {
+  "i": 1,
+  "text": "Your dad's wet shirt steals his heat.",
+  "file": "vo/line1.wav",
+  "dur": 1.705,
+  "sr": 24000
+ },
+ {
+  "i": 2,
+  "text": "Dry cloth traps still air.",
+  "file": "vo/line2.wav",
+  "dur": 1.37,
+  "sr": 24000
+ },
+ {
+  "i": 3,
+  "text": "Water floods those gaps.",
+  "file": "vo/line3.wav",
+  "dur": 1.332,
+  "sr": 24000
+ },
+ {
+  "i": 4,
+  "text": "It carries heat over twenty times better.",
+  "file": "vo/line4.wav",
+  "dur": 2.079,
+  "sr": 24000
+ },
+ {
+  "i": 5,
+  "text": "Drying costs even more.",
+  "file": "vo/line5.wav",
+  "dur": 1.36,
+  "sr": 24000
+ },
+ {
+  "i": 6,
+  "text": "One glass of water off his shirt?",
+  "file": "vo/line6.wav",
+  "dur": 1.608,
+  "sr": 24000
+ },
+ {
+  "i": 7,
+  "text": "Up to two hours of his body heat.",
+  "file": "vo/line7.wav",
+  "dur": 1.703,
+  "sr": 24000
+ }
+]

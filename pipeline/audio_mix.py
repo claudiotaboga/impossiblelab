@@ -153,16 +153,14 @@ def pop(g=1.0, f=None):  # popcorn pop: short bright snap + small body
     return (hp(rng.standard_normal(n), 1800) * np.exp(-tt * 90) * 0.9 + np.sin(2 * np.pi * f * tt) * np.exp(-tt * 60) * 0.6) * g
 # ---- episode 43 SFX: blade glides, press, thermometer ticks, jittering molecules ----
 c2, c3, c4, c5, c6 = B["cuts"]; t2, t3, t4, t5, t6, t7 = B["t"]; TL = B["t_loop"]
-def glide(dur, g=1.0):  # steel on ice: band-passed hiss swelling with each push
-    n = int(dur * SR); tt = np.arange(n) / SR
-    return bp(rng.standard_normal(n), 2500, 7000) * (0.35 + 0.65 * np.sin(np.pi * ((tt * 1.1) % 1.0)) ** 2) * np.clip(tt / 0.1, 0, 1) * np.clip((dur - tt) / 0.1, 0, 1) * g
-put(sfx, glide(c2 - 0.05), 0.0, 0.10); put(sfx, glide(DUR - TL), TL, 0.10)
-put(sfx, glide(TL - c6), c6, 0.12)
-put(sfx, rumble(1.0), c2 + 0.25, 0.25); put(sfx, creak(0.4), c2 + 0.55, 0.20); put(sfx, thud(0.3, 60), c2 + 0.50, 0.40)
-counter(c3 + 0.35, c3 + 1.25, 8, 1500, 1100, 0.10)
-counter(c4 + 0.10, c4 + 0.70, 14, 1300, 600, 0.10); put(sfx, clink(2600, 0.5), c4 + 0.75, 0.18)
-put(sfx, sizzle(c6 - c5 - 0.2), c5 + 0.1, 0.10); put(sfx, glide(c6 - c5 - 0.3, 0.8), c5 + 0.2, 0.10)
-put(sfx, plink(1700, 0.4), t7 + 0.10, 0.30); put(sfx, thud(0.30, 65), t7 + 0.10, 0.22)
+put(sfx, rain(c2 - 0.02), 0.0, 0.55); put(sfx, rain(DUR - TL), TL, 0.55)
+put(sfx, shimmer(1.2), 0.5, 0.25)
+put(sfx, whoomph(0.8), c2 + 0.10, 0.18)
+put(sfx, gloop(0.9), c3 + 0.20, 0.30); put(sfx, plink(1300, 0.4), c3 + 0.55, 0.20)
+counter(c4 + 0.30, c4 + 1.60, 18, 900, 1800, 0.08)
+put(sfx, whistle(c6 - c5 - 0.2), c5 + 0.1, 0.06); put(sfx, shimmer(1.0), c5 + 0.2, 0.22)
+put(sfx, plink(1500, 0.35), c6 + 0.30, 0.25); put(sfx, whistle(1.6), c6 + 0.5, 0.04)
+counter(t7 + 0.10, t7 + 1.60, 16, 1500, 700, 0.10); put(sfx, thud(0.30, 65), t7 + 0.60, 0.22)
 for t_cut in (c2, c3, c4, c5, c6): put(sfx, whoosh(0.35, 1800, 500, False), t_cut - 0.15, 0.08)
 put(sfx, thud(0.4, 60), CARD_START, 0.6); put(sfx, whoosh(0.3, 800, 3000), CARD_START - 0.25, 0.2)
 amb = lp(rng.standard_normal(N), 300) * 0.010

@@ -1,0 +1,51 @@
+{
+ "episode_id": "TIL-44",
+ "status": "ready",
+ "qa_passed": true,
+ "width": 1080,
+ "height": 1920,
+ "duration_seconds": 15.0,
+ "title": "Do wet clothes really steal your heat?",
+ "video_url": "https://raw.githubusercontent.com/claudiotaboga/impossiblelab/main/episodes/44-dad-wet-shirt-heat/video.mp4",
+ "caption": "Your dad's wet shirt steals his heat. 🌧️👕\n\nDry fabric keeps you warm by trapping still air between its fibres. Rain floods those gaps with water, and water conducts heat about 23× better than air (0.598 vs 0.026 W/m·K). Then the shirt dries on him, and evaporating water takes about 2,430 J per gram. Drying one glass (250 ml) off a shirt uses roughly 610 kJ: up to about 1.9 hours of a resting body's ≈ 90 W heat output, if all of it came from the body (in reality part of it comes from the air). Verdict: true. Wet clothes chill you twice, by conduction and by drying. Sources: Engineering ToolBox (thermal conductivity; heat of vaporization of water), HyperPhysics, Georgia State University (resting heat ≈ 90 W), University of Minnesota Sea Grant (water cools a person at least 24× faster than air).\n\nFor the dad who never takes an umbrella.\n\nTomorrow: does cold weather really give you a cold? 🔔 Follow @the.impossible.lab (or subscribe on YouTube) so you don't miss it.\n\n⚠️ Don't try this. Staying in wet clothes in the cold can lead to hypothermia: get into dry layers as soon as you can.\n\n#science #physics #rain #bodyheat #didyouknow #mythbusting #stem #theimpossiblelab",
+ "sources": [
+  "https://www.engineeringtoolbox.com/water-liquid-gas-thermal-conductivity-temperature-pressure-d_2012.html (liquid water k = 0.598 W/m K at 20 C, 0.6145 at 30 C)",
+  "https://engineeringtoolbox.com/thermal-conductivity-d_429.html (air 0.0262 W/m K at 25 C; cotton 0.04) -> ratio ~23x",
+  "https://www.seagrant.umn.edu/coastal_communities/hypothermia (UMN Sea Grant: water can cool a person at least 24 times faster than air)",
+  "https://engineeringtoolbox.com/water-properties-d_1573.html (heat of vaporization 2429.8 kJ/kg at 30 C -> 250 g ~ 607 kJ)",
+  "https://hyperphysics.gsu.edu/hbase/thermo/coobod.html (HyperPhysics GSU: basal metabolism heat loss about 90 W -> 607 kJ / 90 W ~ 1.9 h, upper bound if all evaporation heat came from the body)",
+  "https://www.pubmed.gov/18084775/ (Broede et al. 2008 Eur J Appl Physiol: wet mid layer reduced clothing insulation 9-16 % in their set-up; insulation loss varies, so no % claimed on screen)"
+ ],
+ "experiment": "E25 r7: named second person (your dad) in spoken hook + title; primary metric IG shares per 1,000 reach at >= 48 h (TIL-42: 6.1, first shares since TIL-24)",
+ "qa": {
+  "duration_s": 15.0,
+  "resolution": "1080x1920",
+  "video": "H.264 High yuv420p, 24 fps (360 frames), faststart",
+  "audio": "AAC LC 128k 48 kHz stereo",
+  "max_1s_video_mbps": 3.49,
+  "loudness_lufs": -14.0,
+  "true_peak_dbfs": -1.8,
+  "loop_raw_frame_diff": 0.014,
+  "frames_inspected": [
+   "0.0",
+   "0.3",
+   "1.8",
+   "2.6",
+   "3.4",
+   "4.4",
+   "5.6",
+   "6.6",
+   "7.8",
+   "9.4",
+   "10.4",
+   "11.4",
+   "11.9",
+   "12.3",
+   "12.9",
+   "13.8",
+   "14.95"
+  ],
+  "render": "360 frames in ~72 min (2 processes, ~22-26 s/frame each) + 39-frame label fix (~7 min)",
+  "checks": "captions in sync with the narration timeline, max 2 rows; title readable at 0.3 s; your hand + towel in frame from frame 0 (E22); chips and 3D labels clear of the title band and the subject; UP TO 2 h label moved in front of the steam (re-rendered 274-312); card numbers match Engineering ToolBox / HyperPhysics; disclaimer on card + caption; follow line in caption; TOMORROW + FOLLOW pills readable; loop returns to the hook framing with the hand and towel back"
+ }
+}
