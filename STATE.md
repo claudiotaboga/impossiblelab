@@ -22,7 +22,7 @@ Verified science, sources in meta.json · "⚠️ Don't try this." on caption + 
 - E31 (Claudio yes): one reel, first-hour pinned reply by Claudio. Pivot draft: reports/pivot-proposal-DRAFT-2026-12-27.md.
 
 ## NEXT BUILD (20 Dec weekly check, TIL-45..51)
-Order: TIL-45 = N2 (binding), then N11 knuckles, N12 sugar, N13 gum, N14 dim-light reading, N15 5-second rule, N16 shaving (EPISODES.md; verify every figure; kitchen N3..N10 wait). Constants: normal 15 s Blender, E22 hand, verdict ≤ 2 s, source in caption, caption v2 share line + follow invite, disclaimer, safe content, no medical advice. Hook may use a person by role where natural, not required. Full text: STRATEGY.md "NEXT BUILD INSTRUCTION (from 20 Dec 2026 weekly check".
+Order: TIL-45 = N2 (binding), then N11 knuckles, N12 sugar, N13 gum, N14 dim-light reading, N15 5-second rule, N16 shaving (EPISODES.md; verify every figure; kitchen N3..N10 wait). Constants: normal 15 s Blender, E22 hand, verdict ≤ 2 s, source in caption, caption v2 share line + follow invite, disclaimer, safe content, no medical advice. Hook may use a person by role where natural, not required. Full text: STRATEGY.md (20 Dec).
 
 ## Winner family (rule D)
 Top IG: olive-oil pool 3,285 · hot water 1,944 · mercury 1,779 · ice warship 1,739 · coffee 1,731. Low tier: space, bacteria, mantis, ice cube. Rule: YOU/your body + a kitchen or everyday object/liquid + an outcome that sounds wrong. Shortlist (EPISODES.md): N2 (TIL-45, binding) · N3 salt in pasta water · N4 freezer shrinks ice · N5 glass condensation · N6 chilli · N7 onions · N8 mint · N9 flat soda · N10 cold drink cools you little (9 untaken).
