@@ -19,6 +19,8 @@ Verified science, sources in meta.json · "⚠️ Don't try this." on caption + 
 ## Active experiments
 - **E29 care-stake premise (TIL-45..51)** selected 20 Dec: verdict corrects a belief viewers would repeat to/about someone they care about (parent, sibling, child; body/health/everyday safety) with a quotable number. Signal on 27 Dec: ≥ 2 shares across TIL-45..48 with median reach ≥ 900. E25 closed (not passed), E27 closed, E22 standing, W-lane content rules standing (no reach lift). Pivot gate 27 Dec: 0 breakouts holds; proposal to Claudio.
 
+- E31 (Claudio 20 Dec yes): ONE reel (suggest TIL-45), first-hour pinned reply by Claudio; per-reel follows not offered by IG for Reels (scenario unchanged). Pivot draft: reports/pivot-proposal-DRAFT-2026-12-27.md.
+
 ## NEXT BUILD (20 Dec weekly check, TIL-45..51)
 Order: TIL-45 = N2 (binding), then N11 knuckles, N12 sugar, N13 gum, N14 dim-light reading, N15 5-second rule, N16 shaving (EPISODES.md; verify every figure; kitchen N3..N10 wait). Constants: normal 15 s Blender, E22 hand, verdict ≤ 2 s, source in caption, caption v2 share line + follow invite, disclaimer, safe content, no medical advice. Hook may use a person by role where natural, not required. Full text: STRATEGY.md "NEXT BUILD INSTRUCTION (from 20 Dec 2026 weekly check".
 
