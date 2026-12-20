@@ -56,6 +56,14 @@ Buffer: the daily run publishes the first entry here at 16:00 EET (its `meta.jso
 **PARKED (not for the guard):** TIL-35 turkey myth (episodes/35-turkey-whatif, What-If 30 s, SHA 9c1025d9…, QA pass) — parked 10 Dec by Claudio's "Go back to normal format everyday"; not to be published unless Claudio asks.
 
 ## Topic queue
+
+**20 Dec weekly check — E29 CARE-STAKE ORDER (TIL-45..51, posts 21–27 Dec):** TIL-45 = N2 (binding), then N11 → N16 below; the kitchen items N3..N10 wait. Every figure is a starting claim: verify against the named source, hedge where evidence is mixed, no medical advice (see-a-doctor line where health is touched), safe content, Blender-primitive buildable.
+- N11. **[A] Cracking your dad's knuckles doesn't give him arthritis**: Unger's 60-year self-experiment (one hand cracked, one not; Ig Nobel 2009, *Arthritis & Rheumatism* 1998 letter) + DeWeber 2011 (*J Am Board Fam Med*, no association). Verify both; hand + knuckle cutaway, sound pop = gas bubble.
+- N12. **[A] Sugar doesn't make your little brother hyper**: Wolraich 1995 JAMA meta-analysis of 23 double-blind trials found no effect of sugar on children's behaviour or cognition; parents' expectation drives the perception (Hoover & Milich 1994). Verify; cupcake + child figure primitive.
+- N13. **[A] Swallowed gum doesn't sit in your stomach for 7 years**: gum base is indigestible but passes through the gut like other indigestible matter, usually within days (verify NIH/Cleveland Clinic/paediatric source); rare blockage cases in children eating lots.
+- N14. **[A] Reading in dim light won't ruin your mom's eyes**: AAO: dim light causes temporary eye strain/dry eyes, not permanent damage. Verify the AAO page; lamp + page primitive.
+- N15. **[C] The 5-second rule is a myth, and so is the 1-second one**: Schaffner lab, Rutgers 2016 (*Applied & Environmental Microbiology*): bacteria transfer within < 1 s, amount depends on moisture/surface. Verify; toast on tile/carpet, "Don't try this".
+- N16. **[A] Shaving doesn't make your brother's hair grow back thicker**: Lynfield & MacWilliams 1970 and Clin Dermatol reviews: no change in growth rate or thickness; blunt tip feels coarser. Verify; hair-shaft cross-section primitive.
 Take the first item that is not in the register. Every premise must be buildable from Blender primitives, safe to show, and its science checkable. Verify every number before use; the notes are starting points, not facts.
 
 E5 (13 Nov): next three topics put stakes on the viewer's own body or an everyday object/food; take them in this order before the numbered list.

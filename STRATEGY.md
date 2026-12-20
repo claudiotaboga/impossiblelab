@@ -167,6 +167,13 @@ One adjustment per day at most, logged in the experiment table with its hypothes
 | 29 Nov 11:08 | TIL-20 | 67.1 h | 1,583 | 1,083 | 70.3 % | 10.5 (70 % of 15 s) | 0 | 1 | 1,126 (14 likes) | 6 / 9 |
 | 29 Nov 11:08 | TIL-21 | 36.0 h | 1,662 | 1,145 | 60.5 % | 8.2 (55 % of 15 s) | 0 | 0 | 1,019 (15 likes) | 6 / 9 |
 | 29 Nov 11:08 | TIL-22 | 19.1 h | 186 | 137 | 62.0 % | 8.9 (59 % of 15 s) | 0 | 0 | 993 (5 likes) | 6 / 9 |
+| 20 Dec 10:07 | TIL-37 | 163.1 h | 1,944 | 1,260 | 69.6 % | 10.8 (72 % of 15 s) | 0 | 2 | 1,147 (9 likes) | 7 / 12 |
+| 20 Dec 10:07 | TIL-38 | 139.1 h | 130 | 104 | 60.6 % | 5.9 (39 % of 15 s) | 0 | 0 | 1,008 (8 likes) | 7 / 12 |
+| 20 Dec 10:07 | TIL-39 | 115.1 h | 1,359 | 1,129 | 70.3 % | 8.1 (54 % of 15 s) | 0 | 0 | 917 (7 likes) | 7 / 12 |
+| 20 Dec 10:07 | TIL-40 | 91.1 h | 2 | 2 | n/a (50 %, 2 plays) | 9.3 (62 % of 15 s, 2 plays) | 0 | 0 | 1,244 (6 likes) | 7 / 12 |
+| 20 Dec 10:07 | TIL-41 | 67.1 h | 763 | 608 | 63.7 % | 7.6 (51 % of 15 s) | 0 | 0 | 966 (2 likes) | 7 / 12 |
+| 20 Dec 10:07 | TIL-42 | 43.1 h | 704 | 513 | 64.3 % | 8.7 (58 % of 15 s) | 3 (+1 repost) | 0 | 1,139 (6 likes) | 7 / 12 |
+| 20 Dec 10:07 | TIL-43 | 19.1 h | 1,519 | 1,059 | 72.2 % | 12.4 (83 % of 15 s) | 0 | 0 | 1,038 (6 likes) | 7 / 12 |
 
 ## Findings log
 - **9 Nov (run for TIL-03), reels < 48 h old, provisional:**
@@ -1032,3 +1039,34 @@ NEXT BUILD INSTRUCTION (from 13 Dec 2026 weekly check; holds the builds 13 Dec �
 - Production run 18 Dec 2026 (16:07 EET): guard filled the slot (TIL-42 heartbeats, on time 16:00:09). Store 250779 pruned (48). Stats: TIL-41 (E25 r4) 605 IG reach at 24 h (0.57× median), hook hold 63.6 %, watch 51 %; TIL-40 still 2 at 48 h (single-post IG failure — TIL-41 distributed normally); 0 shares in 42 reels. Adjustment: none (13 Dec E25 instruction applied, r6; E25 stays flagged for 20 Dec). Built **TIL-43 = I7 "Your sister's skates don't melt ice"** (normal 15 s Blender, Physics Today 2005 / JPCL 2018 / PRL 2026) into READY for 19 Dec; end card binds **TIL-44 = N1 "Do wet clothes steal your heat?"**. Render ≈ 37 min for 360 frames, no re-renders.
 
 - Production run 19 Dec 2026 (16:07 EET): guard filled the slot (TIL-43 skates, on time 16:00:06). Store 250779 pruned (48). Stats: **TIL-42 (E25 r5, "your dad") 3 IG shares + 1 repost at 24 h = 6.1 per 1,000 reach — first shares since TIL-24**, reach 494 (0.47× median), hook hold 65.2 %, watch 58 %; TIL-40 72 h still 2 (YT 1,244); TIL-36 7 d 1,098. Adjustment: none (13 Dec E25 instruction applied, r7; role "your dad" repeated as the only data point with sends). Built **TIL-44 = N1 "Your dad's wet shirt steals his heat"** (normal 15 s Blender; Engineering ToolBox / HyperPhysics / UMN Sea Grant) into READY for 20 Dec; end card binds **TIL-45 = N2 "Does cold weather give you a cold?"**. Render ≈ 72 min + 7 min label fix (2 CPUs).
+
+### Weekly check 20 Dec 2026 (Sunday 11:07 EET; covers 13 Dec 10:07 → 20 Dec 10:07 CET)
+Capture: Make 8451991 (exec 324129ed…) + 8451995 (b7abc689…) 20 Dec 10:07–10:08 CET, no gaps (IG token OK, 42 reels, 42 YT rows); competitors 8550000 (bc878a0d…) 10:08 CET. Store 250779: 50 superseded 19 Dec rows + 9 comp-* rows deleted (84 left, one row per media). TIL-01..10 IG = their last captures (1–11 Dec, frozen). TIL-44 posts today 16:00 (READY) and is not in this read.
+**KPIs:** breakouts **0** (max ÷ median: IG views 2.57× [TIL-09, old], reach 2.13×; this week's best TIL-37 views 1.5×, reach 1.25×; YT 1.7×) · IG shares per 1,000 reach **0.64 on the week** (3 shares, all TIL-42, / 4,675 reach on TIL-37..43; target ≥ 1 by 27 Dec) · follows + subs per 1,000 reach **0** (IG followers 7, YT subs 12, both flat all week; target ≥ 1 **missed**) · totals **86,311** views (IG 43,247 + YT 43,064 per-video sum; YT channel counter 41,922), **+14,053** vs 13 Dec (IG +6,432, YT +7,621) · IG likes 191, saves 5, reposts 15, comments 0, shares 3 (42 reels, 30.8 k summed reach = 0.10 shares per 1,000).
+
+| Reel | Age | IG views / reach | Hook hold | Watch (ratio) | Shares / saves (per 1,000 reach) | YT views / likes |
+|---|---|---|---|---|---|---|
+| TIL-37 hot water (W) | 163 h | 1,944 / 1,260 | 69.6 % | 10.8 s (72 %) | 0 / 2 | 1,147 / 9 |
+| TIL-38 ice cube (E25 r1) | 139 h | 130 / 104 | 60.6 % | 5.9 s (39 %) | 0 / 0 | 1,008 / 8 |
+| TIL-39 dad's pipes (r2) | 115 h | 1,359 / 1,129 | 70.3 % | 8.1 s (54 %) | 0 / 0 | 917 / 7 |
+| TIL-40 quicksand (r3) | 91 h | 2 / 2 | n/a | n/a (2 plays) | 0 / 0 | 1,244 / 6 |
+| TIL-41 kitchen air (r4) | 67 h | 763 / 608 | 63.7 % | 7.6 s (51 %) | 0 / 0 | 966 / 2 |
+| TIL-42 dad's heartbeats (r5) | 43 h | 704 / 513 | 64.3 % | 8.7 s (58 %) | **3 / 0 (5.8)** + 1 repost | 1,139 / 6 |
+| TIL-43 sister's skates (r6) | 19 h | 1,519 / 1,059 | 72.2 % | 12.4 s (83 %) | 0 / 0 | 1,038 / 6 |
+Medians over 42 reels: IG views 1,278, reach 1,008, hook hold 62.8 %, YT 1,133. Per-reel follows / profile visits / retention curves: not available.
+
+**Findings**
+1. **E25 failed its pre-declared signal.** TIL-38..41: 0 shares, median reach 356 (bar: ≥ 2 shares, median ≥ 900). Across TIL-38..43: 3 shares on 1 of 6 reels, median reach 561 (the four reels that distributed normally: 513–1,129, median 834 vs the 1,058 CORE median). A named second person adds no reach and no consistent sends. High confidence on "no reach lift"; shares n = 1.
+2. **Only one reel was ever sent this month: TIL-42, "your dad's heartbeats" (5.8 shares per 1,000 reach at below-median reach).** Same "your dad" framing on TIL-39 and TIL-44 pending gave 0, so the person is not the trigger; the premise is a candidate (a number about the life/health of someone you love, which you would repeat to them). Low confidence (n = 1) → hypothesis E29, to be retested before any rule.
+3. **Retention is no longer the bottleneck.** TIL-43: hook hold 72.2 % and watch ratio 83 % (best of the normal format) yet reach 1,059 = median; TIL-39 70.3 %, TIL-37 69.6 %. The ceiling stays ≈ 1,100 reach per reel (21 of 42 reels ≥ 1,000, max 2,149; none above 2.2×) and 13 of 42 reels sit under 200 (2 of this week's 7: TIL-38 104, TIL-40 2). Bimodal: a reel either gets the ~1 k test batch or fails. "Test batch never expands because nobody sends" is a hypothesis, not proven. Medium confidence on the pattern.
+
+**Experiment status (verdicts):** **E25 → closed, NOT passed** (not made a rule; "your <person>" stays allowed in hook and in the caption share line, no longer required). **W-lane vs CORE → no reach advantage** (W-lane TIL-36..43 median reach 834, max ÷ median 1.5×, 0 breakouts, 3 shares; CORE TIL-23..31 median 1,058, 1.1×, 0 breakouts, 0 shares): W content rules kept as standing, not credited with lift. **E27 → closed, no signal** (0 shares on TIL-31 / 34 / 32; median reach 1,024 = baseline). **E16** (follow invite): 0 follows + subs this week, 0.0 per 1,000 reach, no lift measurable in 30 days; invite stays (Claudio's standing rule). E22 stays standing. E26 / E28 / E23 wait. **Pivot gate 27 Dec:** 0 breakouts since TIL-24 holds; the "0 shares" condition no longer holds (TIL-42) → proposal to Claudio below.
+
+NEXT BUILD INSTRUCTION (from 20 Dec 2026 weekly check; holds the builds 20 Dec → 26 Dec, i.e. TIL-45..TIL-51, posts 21–27 Dec): **change ONE variable = E29, care-stake premise.** The verdict corrects a belief a viewer would repeat to, or about, someone they care about at home (a parent's, a sibling's, a child's body, health or everyday safety), with one concrete number or action the viewer can quote. Order: TIL-45 = N2 cold weather / colds (binding, TIL-44 end card), then N11 knuckles, N12 sugar, N13 gum, N14 dim-light reading, N15 5-second rule, N16 shaving (EPISODES.md; verify every figure, hedge where evidence is mixed, cite the source in the caption; N3..N10 kitchen items wait). Applies to TIL-45..51 only. Constants: normal 15 s Blender format, E22 hand, verdict inside 2 s (A1), W-lane source in caption, caption v2 (share line naming the same kind of person + series line with the follow invite), follow invite on card, disclaimer line, 16:00 slot, safe content (no medical advice: "what the evidence shows", see-a-doctor line where health is touched). The hook may use a person by role where natural (E25 no longer required). Primary metric: IG shares per 1,000 reach at ≥ 48 h (baseline 3 in 42 reels = 0.10; TIL-42 5.8). Review: 27 Dec weekly check on TIL-45..48 (≥ 67 h old): signal = ≥ 2 shares across them with median reach ≥ 900; if met, retest on TIL-49..51 before any rule; if 0–1 shares, drop E29 and the pivot proposal goes to Claudio for 27 Dec. TIL-44 (wet shirt, care-stake, E25 r7) is the pre-read.
+
+### Week 6 (13–20 Dec 2026), written 20 Dec
+- **Output:** 7 reels (TIL-37..43), all on time, 0 missed, 0 late; READY holds TIL-44 for today 16:00.
+- **Worked:** retention (TIL-43 83 % watch, hook hold 72 %); first IG shares since TIL-24 (TIL-42, 3); YT +7.6 k views (≈ 1 k per reel, stable).
+- **Did not work:** E25 (no reach lift, 2 of 6 reels distribution failures), follows (0), breakouts (0), IG ceiling ≈ 1.1 k reach.
+- **Bottleneck:** distribution after the first test batch (reason to send), not hook or production.
+- **Next week:** E29 care-stake premises on TIL-45..51; read on 27 Dec together with the pivot gate. No new playbook version (E29 is a single data point away from a hypothesis).

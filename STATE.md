@@ -5,7 +5,7 @@ Updated: 19 Dec 2026 ~18:20 EET (production run). History: CAMPAIGN_LOG / STRATE
 - **DAILY** (Claudio, 5 Dec). Guard task posts 16:00 EET (fires 15:54) and captures stats; build task 16:07: checks the slot (fallback publish only if empty after 16:05), reads the guard capture (store 250779), builds one reel into READY.
 - 19 Dec: guard published **TIL-43** skates 16:00 — exec bc9a3096…, FB f0309f54…, IG DhIfjFqShG0, YT _DM4F8ORhEg.
 - READY now: **TIL-44** "Your dad's wet shirt steals his heat" (N1, E25 r7; SHA ea988dcc…; raw URL verified 200 + SHA) → guard slot **Sun 20 Dec 16:00**. TIL-35 What-If turkey PARKED (do not publish unless Claudio asks).
-- Next build (20 Dec 16:07): **TIL-45 = N2 "Does cold weather give you a cold?" — BINDING** (TIL-44 end card). Verdict: cold alone doesn't infect you, viruses do (verify CDC / NHS; hedge: cold nasal air may weaken defences — verify before use). E25 hook with a person by role + verdict ≤ 2 s, unless the 20 Dec weekly check changes the instruction. Its TOMORROW card binds TIL-46 = N3.
+- Next build (20 Dec 16:07): **TIL-45 = N2 "Does cold weather give you a cold?" — BINDING** (TIL-44 end card). Verdict: cold alone doesn't infect you, viruses do (verify CDC / NHS; hedge: cold nasal air may weaken defences — verify before use). **20 Dec weekly check changed the instruction: E29 care-stake premise (see NEXT BUILD below); E25 closed, not required.** Its TOMORROW card binds TIL-46 = N11 (knuckles).
 - Store 250779: 48 superseded rows deleted 19 Dec, 84 left.
 
 ## FORMAT (Claudio, 10 Dec: "Go back to normal format everyday") — normal 15 s Blender
@@ -17,11 +17,10 @@ What-If (TIL-33/34/35) STOPPED. Spec: STRATEGY.md "NEXT BUILD INSTRUCTION (10 De
 Verified science, sources in meta.json · "⚠️ Don't try this." on caption + card (✅ only for harmless self-tests) · follow invite in video end + caption 🔔 line · caption v2 (share line + series line, no bait) · safe content (no graphic harm, no brands/real people) · no planets/space · W-lane rules (body / everyday myth-buster, named second person, verdict + source in caption, amplify hits in 48 h) · never resend locked/registered episodes, never clear locks, webhook URL never in the repo.
 
 ## Active experiments
-- **E25** (TIL-38..44) — read at the 20 Dec weekly check: IG reach r1–r5 = 104 / 1,127 / 2 / 608 / 494; **TIL-42 (r5, "your dad") = first IG shares since TIL-24: 3 shares + 1 repost at 24 h (6.1 / 1,000 reach)**. TIL-44 repeats "your dad". TIL-40's ≈ 0 was a single-post IG failure. E22 PASS (standing). W-lane + E27: read 20 Dec.
-- Targets: ≥ 1 breakout and shares ≥ 1 per 1,000 reach by 27 Dec (TIL-42 alone meets the share rate; weekly basis still < 1). Pivot gate 27 Dec: the "0 shares" condition is now broken by TIL-42; 0 breakouts still holds.
+- **E29 care-stake premise (TIL-45..51)** selected 20 Dec: verdict corrects a belief viewers would repeat to/about someone they care about (parent, sibling, child; body/health/everyday safety) with a quotable number. Signal on 27 Dec: ≥ 2 shares across TIL-45..48 with median reach ≥ 900. E25 closed (not passed), E27 closed, E22 standing, W-lane content rules standing (no reach lift). Pivot gate 27 Dec: 0 breakouts holds; proposal to Claudio.
 
-## NEXT BUILD (13 Dec weekly check, TIL-38..44): E25 — r1–r7 built (TIL-44 last under this instruction)
-Spoken line 1 + on-screen title involve the everyday object AND one specific other person by role, verdict ≤ 2 s, hook ≤ 7 words, true, no send/tag wording; caption share line names the same person. Full text: STRATEGY.md "NEXT BUILD INSTRUCTION (from 13 Dec 2026 weekly check". The 20 Dec weekly check writes the next instruction (TIL-45 onwards).
+## NEXT BUILD (20 Dec weekly check, TIL-45..51)
+Order: TIL-45 = N2 (binding), then N11 knuckles, N12 sugar, N13 gum, N14 dim-light reading, N15 5-second rule, N16 shaving (EPISODES.md; verify every figure; kitchen N3..N10 wait). Constants: normal 15 s Blender, E22 hand, verdict ≤ 2 s, source in caption, caption v2 share line + follow invite, disclaimer, safe content, no medical advice. Hook may use a person by role where natural, not required. Full text: STRATEGY.md "NEXT BUILD INSTRUCTION (from 20 Dec 2026 weekly check".
 
 ## Winner family (rule D)
 Top IG: olive-oil pool 3,285 · hot water 1,944 · mercury 1,779 · ice warship 1,739 · coffee 1,731. Low tier: space, bacteria, mantis, ice cube. Rule: YOU/your body + a kitchen or everyday object/liquid + an outcome that sounds wrong. Shortlist (EPISODES.md): N2 (TIL-45, binding) · N3 salt in pasta water · N4 freezer shrinks ice · N5 glass condensation · N6 chilli · N7 onions · N8 mint · N9 flat soda · N10 cold drink cools you little (9 untaken).
