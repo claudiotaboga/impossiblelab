@@ -1,0 +1,44 @@
+[
+ {
+  "i": 1,
+  "text": "Cold alone can't give you colds.",
+  "file": "vo/line1.wav",
+  "dur": 1.639,
+  "sr": 24000
+ },
+ {
+  "i": 2,
+  "text": "Over two hundred viruses do.",
+  "file": "vo/line2.wav",
+  "dur": 1.524,
+  "sr": 24000
+ },
+ {
+  "i": 3,
+  "text": "Winter crowds us indoors.",
+  "file": "vo/line3.wav",
+  "dur": 1.384,
+  "sr": 24000
+ },
+ {
+  "i": 4,
+  "text": "And a chilled nose fights back weaker.",
+  "file": "vo/line4.wav",
+  "dur": 1.808,
+  "sr": 24000
+ },
+ {
+  "i": 5,
+  "text": "In the lab, five degrees colder cut almost half its virus fighters.",
+  "file": "vo/line5.wav",
+  "dur": 3.682,
+  "sr": 24000
+ },
+ {
+  "i": 6,
+  "text": "So mom's coat warning? Half right.",
+  "file": "vo/line6.wav",
+  "dur": 1.935,
+  "sr": 24000
+ }
+]

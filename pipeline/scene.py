@@ -1,4 +1,4 @@
-"""The Impossible Lab #44 - your dad's wet shirt steals his heat (N1, W-lane, E25 r7).
+"""The Impossible Lab #45 - cold alone can't give you colds (N2, W-lane, E29 care-stake r1).
 Usage: python3 scene.py [start end [step]] | [f1,f2,...] | [f]  [--force]   (no args = all frames)
 """
 import bpy, addon_utils, math, random, sys, os, json, time
@@ -160,50 +160,51 @@ def open_cyl(loc, r, d, m, name, thick=0.006, verts=40):
     return o
 def alpha(m, a): bsdf(m).inputs["Alpha"].default_value = a; return m
 
-# ================= episode 44: your dad's wet shirt steals his heat (N1, W-lane, E25 r7) =================
-# Hook: dad in the rain, soaked shirt, orange heat wisps leave his chest; YOUR hand holds out a dry towel (E22).
-# L2: fabric cross-section, fibres + still-air pockets, heat dots stall. L3: water floods the gaps. L4: heat dots race through, x23.
-# L5: dad under shelter, steam rising off the shirt. L6: glass of water + wet shirt on a table, glass drains as steam rises.
-# L7: wall clock races 2 hours, "UP TO 2 h". Loop back to the hook framing.
-M_WALL = mat("wall", (0.16, 0.20, 0.26), 0.85); M_GROUND = mat("ground", (0.05, 0.055, 0.065), 0.18)
+# ================= episode 45: cold alone can't give you colds (N2, W-lane, E29 r1) =================
+# Hook: dad in the snow, cold but healthy, "NO VIRUS, NO COLD"; YOUR hand holds out a scarf (E22).
+# L2: virus zoo (200+ kinds). L3: living room, family on a sofa, viruses drift between them, snow outside.
+# L4: nose-lining macro, blue antiviral vesicles stream out to meet red viruses. L5a: thermometer 37 -> 32 C, lining chills blue.
+# L5b: almost half the vesicles vanish (-42 %), viruses reach the wall. L6: dad wears the scarf, "HALF RIGHT". Loop to the hook framing.
+M_WALL = mat("wall", (0.16, 0.20, 0.26), 0.85); M_SNOW = noise_mat("snow", (0.80, 0.85, 0.95), (0.62, 0.70, 0.84), 25, 0.7)
 M_DOOR = mat("door", (0.35, 0.12, 0.06), 0.6); M_WIN = mat("win", (1.0, 0.7, 0.35), 0.5, 0, (1.0, 0.62, 0.25), 2.2)
 M_SKIN = mat("skin", (0.62, 0.40, 0.27), 0.55); M_SKIN2 = mat("skin2", (0.50, 0.30, 0.19), 0.55)
-M_SHIRT = mat("shirt", (0.020, 0.055, 0.14), 0.22)            # soaked: dark + glossy
+M_SHIRT = mat("shirt", (0.08, 0.30, 0.22), 0.7); M_SHIRT2 = mat("shirt2", (0.55, 0.20, 0.32), 0.7); M_SHIRT3 = mat("shirt3", (0.70, 0.55, 0.15), 0.7)
 M_PANTS = mat("pants", (0.16, 0.14, 0.12), 0.8); M_SHOE = mat("shoe", (0.08, 0.06, 0.05), 0.5)
 M_HAIR = mat("hair", (0.10, 0.08, 0.07), 0.25); M_EYE = mat("eye", (0.02, 0.02, 0.02), 0.3); M_SLEEVE = mat("sleeve", (0.62, 0.20, 0.10), 0.7)
-M_TOWEL = noise_mat("towel", (0.95, 0.80, 0.35), (0.85, 0.62, 0.20), 60, 0.95)
-M_RAIN = alpha(mat("rain", (0.7, 0.8, 1.0), 0.2, 0, (0.75, 0.85, 1.0), 1.2), 0.55)
-M_HOT = mat("hot", (1.0, 0.35, 0.02), 0.4, 0, (1.0, 0.30, 0.0), 4.0)
-M_STEAM = alpha(mat("steam", (0.95, 0.97, 1.0), 0.6, 0, (0.95, 0.97, 1.0), 0.45), 0.16)
-M_FIB = mat("fib", (0.88, 0.84, 0.74), 0.8); M_FIB2 = mat("fib2", (0.70, 0.66, 0.58), 0.8)
-M_AIR = alpha(mat("air", (0.85, 0.93, 1.0), 0.3, 0, (0.80, 0.92, 1.0), 0.9), 0.45)
-M_WAT = alpha(mat("wat", (0.05, 0.35, 0.85), 0.12, 0, (0.08, 0.42, 1.0), 0.7), 0.80)
-M_SKINL = mat("skinl", (0.75, 0.40, 0.30), 0.6, 0, (1.0, 0.35, 0.10), 0.9); M_COLD = mat("cold", (0.02, 0.05, 0.12), 0.9)
-M_DARK = mat("dark", (0.010, 0.016, 0.034), 0.95); M_WHITE = mat("lblw", (1, 1, 1), 0.4, 0, (1, 1, 1), 2.5); M_AMB = mat("lbla", (1.0, 0.36, 0.01), 0.4, 0, (1.0, 0.30, 0.0), 1.0)
-M_BLU = mat("lblb", (0.4, 0.7, 1.0), 0.4, 0, (0.35, 0.70, 1.0), 2.0)
-M_PLATE = mat("plate", (0.012, 0.016, 0.028), 0.9); M_FACE = mat("face", (0.92, 0.90, 0.84), 0.5); M_DKG = mat("dkg", (0.03, 0.035, 0.045), 0.5)
-M_TOP = mat("top", (0.55, 0.36, 0.20), 0.45); M_KWALL = mat("kwall", (0.32, 0.42, 0.48), 0.85); M_STEEL = mat("steel", (0.55, 0.57, 0.60), 0.3, 0.85)
-M_GLASS = liquid("glass", (0.96, 0.98, 1.0), (0.45, 0.55, 0.65), -0.10); M_WATG = liquid("watg", (0.55, 0.80, 1.0), (0.4, 0.6, 0.9), 0.05)
+M_SCARF = noise_mat("scarf", (0.85, 0.06, 0.05), (0.55, 0.02, 0.03), 40, 0.95)
+M_FLAKE = mat("flake", (0.95, 0.97, 1.0), 0.4, 0, (0.9, 0.95, 1.0), 0.8)
+M_VG = mat("vg", (0.10, 0.75, 0.25), 0.5, 0, (0.05, 0.6, 0.15), 0.35); M_VR = mat("vr", (0.95, 0.12, 0.06), 0.5, 0, (0.9, 0.08, 0.02), 0.35)
+M_VP = mat("vp", (0.55, 0.20, 0.95), 0.5, 0, (0.45, 0.1, 0.9), 0.35); M_SPK = mat("spk", (0.95, 0.85, 0.55), 0.5)
+M_TIS = noise_mat("tis", (0.85, 0.36, 0.38), (0.62, 0.20, 0.24), 14, 0.45); M_TISC = noise_mat("tisc", (0.45, 0.50, 0.75), (0.28, 0.32, 0.55), 14, 0.45)
+M_VES = mat("ves", (0.25, 0.65, 1.0), 0.3, 0, (0.15, 0.55, 1.0), 1.2)
+M_COLD = mat("cold", (0.02, 0.05, 0.12), 0.9)
+M_WHITE = mat("lblw", (1, 1, 1), 0.4, 0, (1, 1, 1), 2.5); M_AMB = mat("lbla", (1.0, 0.36, 0.01), 0.4, 0, (1.0, 0.30, 0.0), 1.0)
+M_BLU = mat("lblb", (0.4, 0.7, 1.0), 0.4, 0, (0.35, 0.70, 1.0), 2.0); M_GRN = mat("lblg", (0.3, 1.0, 0.4), 0.4, 0, (0.2, 1.0, 0.3), 1.5)
+M_PLATE = mat("plate", (0.012, 0.016, 0.028), 0.9); M_DKG = mat("dkg", (0.03, 0.035, 0.045), 0.5)
+M_KWALL = mat("kwall", (0.42, 0.36, 0.30), 0.85); M_SOFA = mat("sofa", (0.20, 0.28, 0.45), 0.8); M_FLOOR = mat("floor", (0.30, 0.20, 0.12), 0.5)
+M_NWIN = mat("nwin", (0.10, 0.18, 0.40), 0.5, 0, (0.08, 0.16, 0.45), 1.0); M_LAMP = mat("lamp", (1.0, 0.8, 0.5), 0.5, 0, (1.0, 0.7, 0.35), 3.0)
+M_GLASS = liquid("glass", (0.96, 0.98, 1.0), (0.45, 0.55, 0.65), -0.10); M_MERC = mat("merc", (0.9, 0.05, 0.03), 0.3, 0, (0.9, 0.05, 0.02), 1.2)
 
 world = bpy.data.worlds.new("w"); S.world = world; world.use_nodes = True
 WBG = world.node_tree.nodes["Background"]; WBG.inputs[0].default_value = (0.30, 0.36, 0.48, 1); WBG.inputs[1].default_value = 0.45
 S.view_settings.exposure = 0.55
 
 # ---------- timing ----------
-t2, t3, t4, t5, t6, t7 = (L[i]["start"] for i in range(2, 8)); tc = CARD_START; T_LOOP = tc + 0.45
+t2, t3, t4, t5, t6 = (L[i]["start"] for i in range(2, 7)); tc = CARD_START; T_LOOP = tc + 0.45
 C2, C3, C4, C5, C6 = t2 - 0.08, t3 - 0.08, t4 - 0.08, t5 - 0.08, t6 - 0.08
+T5B = t5 + 1.75   # "cut almost half its virus fighters"
 
-# ---------- street at night (hook) ----------
+# ---------- snowy street (hook + L6) ----------
 ST = empty("st")
-box((0, 1.4, 1.8), (8, 0.1, 3.8), M_WALL, "hwall", ST); box((0, 0, -0.02), (8, 7, 0.04), M_GROUND, "ground", ST)
+box((0, 1.4, 1.8), (8, 0.1, 3.8), M_WALL, "hwall", ST); box((0, 0, -0.02), (8, 7, 0.04), M_SNOW, "ground", ST)
 box((0.95, 1.34, 1.05), (0.80, 0.04, 2.1), M_DOOR, "door", ST); box((-1.10, 1.34, 1.55), (0.80, 0.04, 0.70), M_WIN, "window", ST)
 box((-1.10, 1.32, 1.55), (0.04, 0.03, 0.70), M_DKG, "wbar", ST); box((-1.10, 1.32, 1.55), (0.80, 0.03, 0.04), M_DKG, "wbar", ST)
-box((0.95, 1.10, 2.22), (1.10, 0.55, 0.05), M_DKG, "awning", ST)
-for k in range(5): noshadow(box((-0.9 + 0.45 * k, -0.4 + 0.25 * (k % 3), 0.0005), (0.35, 0.22, 0.001), M_RAIN, "puddle", ST))
+box((0.95, 1.10, 2.22), (1.10, 0.55, 0.05), M_DKG, "awning", ST); box((0.95, 1.10, 2.26), (1.10, 0.55, 0.04), M_SNOW, "awsnow", ST)
+for k in range(4): box((-1.6 + 0.9 * k, 1.30, 0.06), (0.7, 0.15, 0.12), M_SNOW, "drift", ST)
 
 # ---------- dad (origin = soles, faces -y) ----------
-DAD = empty("dad"); TOR = empty("tor", (0, 0, 0.90), DAD)
 def el_(loc, sc, m, name, parent, seg=24): o = sphere(loc, 1.0, m, name, parent, seg); o.scale = sc; return o
+DAD = empty("dad"); TOR = empty("tor", (0, 0, 0.90), DAD)
 el_((0, 0, 0.02), (0.150, 0.115, 0.12), M_PANTS, "pelvis", TOR)
 el_((0, 0, 0.27), (0.178, 0.128, 0.285), M_SHIRT, "torso", TOR, 28)
 cyl_between((-0.145, 0, 0.455), (0.145, 0, 0.455), 0.066, M_SHIRT, TOR, "shoulders", True, 16)
@@ -212,13 +213,13 @@ HED = empty("hed", (0, 0, 0.675), TOR)
 el_((0, 0, 0), (0.096, 0.106, 0.124), M_SKIN, "headd", HED, 28); el_((0, 0.030, 0.034), (0.104, 0.108, 0.106), M_HAIR, "hair", HED, 28)
 for sx in (-1, 1):
     sphere((sx * 0.036, -0.098, 0.008), 0.0130, M_EYE, "eyed", HED, 12)
-    cyl_between((sx * 0.016, -0.103, 0.036), (sx * 0.054, -0.094, 0.046), 0.0055, M_HAIR, HED, "brow", True, 8)   # worried brows
+    cyl_between((sx * 0.018, -0.103, 0.040), (sx * 0.054, -0.096, 0.040), 0.0055, M_HAIR, HED, "brow", True, 8)
     el_((sx * 0.099, 0.0, -0.005), (0.014, 0.022, 0.030), M_SKIN, "ear", HED, 12)
     cyl_between((0, -0.112, -0.034), (sx * 0.036, -0.101, -0.044), 0.0095, M_HAIR, HED, "stache", True, 8)
-sphere((0, -0.112, -0.014), 0.0165, M_SKIN, "nosed", HED, 12)
+NOSE = sphere((0, -0.112, -0.014), 0.0165, mat("nosered", (0.80, 0.30, 0.25), 0.5), "nosed", HED, 12)
 for k in range(5):
-    a, b = -0.024 + k * 0.0096, -0.024 + (k + 1) * 0.0096; zf = lambda x: -0.080 - 9.0 * x * x            # frown
-    cyl_between((a, -0.092, zf(a)), (b, -0.092, zf(b)), 0.0045, M_EYE, HED, "mouth", False, 6)
+    a, b = -0.024 + k * 0.0096, -0.024 + (k + 1) * 0.0096; zf = lambda x: -0.078 + 9.0 * x * x   # smile
+    cyl_between((a, -0.092, zf(a) - 0.006), (b, -0.092, zf(b) - 0.006), 0.0045, M_EYE, HED, "mouth", False, 6)
 LEG, ARM = [], []
 for sx in (-1, 1):
     h = empty("hip", (sx * 0.085, 0, 0), TOR); k = empty("knee", (0, 0, -0.42), h); LEG.append((h, k))
@@ -232,17 +233,18 @@ def pose(f, legs, arms, pz=0.90, lean=0.0):
     for i, ((h, k), (a, b, s)) in enumerate(zip(LEG, legs)): sx = -1 if i == 0 else 1; jset(h, -a + lean, -sx * s, f); jset(k, b, 0, f)
     for i, ((h, k), A) in enumerate(zip(ARM, arms)): sx = -1 if i == 0 else 1; a, b, s = A[:3]; jset(h, -a, -sx * s, f); jset(k, -b, -sx * (A[3] if len(A) > 3 else 0), f)
     TOR.location = (0, 0, pz); TOR.keyframe_insert("location", frame=f); jset(TOR, lean, 0, f)
-WISP = [sphere((0, 0, 0), 1.0, M_HOT, "wisp", None, 12) for _ in range(14)]
-for o in WISP: noshadow(o)
-STEAM = [sphere((0, 0, 0), 1.0, M_STEAM, "steam", None, 14) for _ in range(16)]
-for o in STEAM: noshadow(o)
-RAIN = [(cyl_between((0, 0, 0), (0, 0, 0.22), 0.0035, M_RAIN, None, "rain", False, 6), random.uniform(-1.3, 1.3), random.uniform(-1.2, 1.0), random.random()) for _ in range(80)]
-for o, *_ in RAIN: noshadow(o)
+# scarf worn in L6 (child of the torso)
+SCARF = empty("scarf", (0, 0, 0.50), TOR)
+bpy.ops.mesh.primitive_torus_add(major_radius=0.070, minor_radius=0.032, location=(0, 0, 0)); o = bpy.context.object; o.name = "scarfring"; bpy.ops.object.shade_smooth(); link(o, M_SCARF, SCARF)
+box((0.05, -0.085, -0.16), (0.07, 0.025, 0.26), M_SCARF, "scarftail", SCARF)
+FLAKES = [(sphere((0, 0, 0), 1.0, M_FLAKE, "flake", None, 8), random.uniform(-1.4, 1.4), random.uniform(-1.3, 1.0), random.random(), random.uniform(0.008, 0.016)) for _ in range(70)]
+for o, *_ in FLAKES: noshadow(o)
+BREATH = [sphere((0, 0, 0), 1.0, alpha(mat("breath", (0.95, 0.97, 1.0), 0.6, 0, (0.95, 0.97, 1.0), 0.4), 0.18), "breath", None, 12) for _ in range(6)]
+for o in BREATH: noshadow(o)
 
-# ---------- your hand holding out a dry towel (E22) ----------
+# ---------- your hand holding out a scarf (E22) ----------
 HAND = empty("hand"); TP = V((0.15, -2.30, 1.22))
-box(tuple(TP), (0.24, 0.10, 0.09), M_TOWEL, "towel", HAND)
-box(tuple(TP + V((0, -0.002, -0.07))), (0.22, 0.09, 0.06), M_TOWEL, "towel2", HAND)
+box(tuple(TP + V((0, 0, -0.01))), (0.22, 0.09, 0.05), M_SCARF, "hscarf", HAND); box(tuple(TP + V((0, -0.002, -0.06))), (0.21, 0.085, 0.05), M_SCARF, "hscarf2", HAND)
 PLM = TP + V((0.05, 0.0, -0.115)); el_(PLM, (0.075, 0.060, 0.024), M_SKIN2, "palm", HAND, 20)
 for k in range(4):
     x = PLM.x - 0.055 + 0.032 * k; p0 = V((x, PLM.y - 0.040, PLM.z)); p1 = V((x, TP.y - 0.058, TP.z - 0.05)); p2 = V((x, TP.y - 0.058, TP.z - 0.005))
@@ -250,106 +252,138 @@ for k in range(4):
 FA0 = PLM + V((0.03, -0.01, -0.01)); FA1 = FA0 + V((0.30, -0.35, -0.45)); cyl_between(FA0, FA1, 0.034, M_SKIN2, HAND, "forearm", True, 18); cyl_between(FA0 + (FA1 - FA0) * 0.30, FA1, 0.050, M_SLEEVE, HAND, "cuff", True, 18)
 AWAY = V((0.55, -0.10, -0.55))
 
-# ---------- fabric cross-section (x = 20) ----------
-MC = V((20, 0, 1.25)); MAC = empty("mac")
-noshadow(box((20, 0.6, 1.40), (6, 0.05, 6), M_COLD, "mback", MAC))
-box((20, 0.0, 0.93), (1.6, 0.9, 0.16), M_SKINL, "skinl", MAC)
-FIB = []
-for r in range(3):
-    for c in range(8):
-        x = 20 - 0.56 + 0.16 * c + (0.08 if r % 2 else 0); z = 1.11 + 0.135 * r
-        if x > 20.62: continue
-        FIB.append(cyl((x, 0, z), 0.066, 0.30, M_FIB if (r + c) % 2 else M_FIB2, "fib", (math.radians(90), 0, 0), 20, MAC))
-POCK = []
-for r in range(2):
-    for c in range(7):
-        x = 20 - 0.48 + 0.16 * c + (0.08 if r % 2 else 0) - 0.08 * (r % 2) * 0 ; z = 1.11 + 0.0675 + 0.135 * r
-        x = 20 - 0.56 + 0.16 * c + 0.08 if r == 0 else 20 - 0.56 + 0.16 * c + 0.08
-        xs = x if r == 0 else x
-        POCK.append((sphere((xs, -0.16, z), 1.0, M_AIR, "air", None, 16), V((xs, -0.16, z))))
-for o, _ in POCK: noshadow(o)
-WFILL = empty("wfill", (20, 0.0, 1.03)); noshadow(box((0, 0, 0.5), (1.32, 0.28, 1.0), M_WAT, "wbox", WFILL))   # local unit box, scaled in z
-DOTS = [(sphere((0, 0, 0), 1.0, M_HOT, "dot", None, 10), random.uniform(-0.55, 0.55), random.random()) for _ in range(22)]
-for o, *_ in DOTS: noshadow(o)
-L_AIR = label("STILL AIR", (20, -0.35, 1.56), 0.085, M_WHITE); L_WAT = label("WATER", (20, -0.35, 1.56), 0.085, M_BLU)
-L_X = label("≈ 23× AIR", (20, -0.35, 1.56), 0.095, M_AMB); L_SK = label("WARM SKIN", (20, -0.50, 0.80), 0.060, M_WHITE)
+# ---------- virus meshes (one joined mesh per colour, instanced by copy) ----------
+def fib(n):
+    pts = []
+    for i in range(n):
+        y = 1 - 2 * (i + 0.5) / n; r = math.sqrt(1 - y * y); a = i * 2.39996
+        pts.append(V((r * math.cos(a), y, r * math.sin(a))))
+    return pts
+def virus_mesh(name, mb):
+    bpy.ops.object.select_all(action="DESELECT")
+    core = sphere((0, 0, 0), 1.0, mb, name, None, 20); parts = [core]
+    for p in fib(26):
+        parts.append(cyl_between(p * 0.95, p * 1.32, 0.07, M_SPK, None, "spk", False, 6))
+        parts.append(sphere(p * 1.36, 0.13, M_SPK, "tip", None, 8))
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in parts: o.select_set(True)
+    bpy.context.view_layer.objects.active = core; bpy.ops.object.join(); return core
+VMESH = [virus_mesh("vg", M_VG), virus_mesh("vr", M_VR), virus_mesh("vp", M_VP)]
+for o in VMESH: o.location = (0, 0, -50)
+def vcopy(i, name="vir"):
+    o = VMESH[i % 3].copy(); o.name = name; S.collection.objects.link(o); return o
 
-# ---------- table set (x = 40): glass + wet shirt + clock ----------
-TB = empty("tb"); TZ = 0.95
-box((40, 0.55, 1.4), (4, 0.06, 3.2), M_KWALL, "kwall", TB); box((40, 0, -0.02), (4, 3, 0.04), M_GROUND, "kfloor", TB)
-box((40, 0.0, TZ - 0.02), (1.3, 0.70, 0.04), M_TOP, "table", TB); box((40, 0.0, (TZ - 0.04) / 2), (1.15, 0.55, TZ - 0.04), M_DKG, "tcab", TB)
-GP = V((39.84, -0.10, TZ)); GH = 0.17; GR = 0.058
-g = open_cyl((0, 0, GH / 2), GR, GH, M_GLASS, "glass", 0.004, 36); g.location = GP + V((0, 0, GH / 2)); g.parent = TB; noshadow(g)
-GW = empty("gw", GP + V((0, 0, 0.006))); noshadow(cyl((0, 0, 0.5), GR * 0.90, 1.0, M_WAT, "gwat", verts=32, parent=GW))
-SP = V((40.13, -0.06, TZ))
-box(tuple(SP + V((0, 0, 0.025))), (0.24, 0.22, 0.05), M_SHIRT, "fshirt", TB); box(tuple(SP + V((0, -0.06, 0.055))), (0.20, 0.08, 0.012), M_SHIRT, "fcollar", TB)
-CLK = empty("clk", (40.0, 0.50, 1.30))
-cyl((0, -0.01, 0), 0.125, 0.03, M_DKG, "crim", (math.radians(90), 0, 0), 40, CLK); cyl((0, -0.02, 0), 0.112, 0.03, M_FACE, "cface", (math.radians(90), 0, 0), 40, CLK)
-for k in range(12):
-    a = math.radians(30 * k); sphere((0.094 * math.sin(a), -0.037, 0.094 * math.cos(a)), 0.0065, M_EYE, "tick", CLK, 8)
-HH = empty("hh", (0, 0, 0), CLK); MH = empty("mh", (0, 0, 0), CLK)
-cyl_between((0, -0.040, 0), (0, -0.040, 0.058), 0.0065, M_EYE, HH, "hhand", True, 8); cyl_between((0, -0.046, 0), (0, -0.046, 0.088), 0.004, M_EYE, MH, "mhand", True, 8)
-L_ML = label("250 ML", (39.84, -0.30, 1.19), 0.050, M_WHITE); L_2H = label("UP TO ≈ 2 h", (40.0, -0.22, 1.13), 0.042, M_AMB)
+# ---------- virus zoo (x = 20) ----------
+VZ = empty("vz"); noshadow(box((20, 1.2, 1.3), (6, 0.05, 6), M_COLD, "vback", VZ))
+ZOO = []
+for k in range(19):
+    i = k % 3; r = 0.05 + 0.03 * random.random() if k else 0.16
+    p = V((20, 0, 1.05)) if k == 0 else V((20 + random.uniform(-0.62, 0.62), random.uniform(-0.1, 0.6), 1.06 + random.uniform(-0.38, 0.36)))
+    o = vcopy(1 if k == 0 else i, "zoo"); ZOO.append((o, p, r, random.uniform(0, 6.28)))
+L_200 = label("200+ KINDS", (20, -0.35, 1.58), 0.085, M_AMB); L_RH = label("RHINOVIRUS", (20, -0.35, 0.80), 0.050, M_WHITE)
+
+# ---------- living room (x = 40) ----------
+LR = empty("lr")
+box((40, 0.75, 1.5), (4, 0.06, 3.0), M_KWALL, "lwall", LR); box((40, 0, -0.02), (4, 3, 0.04), M_FLOOR, "lfloor", LR)
+box((40.75, 0.70, 1.45), (0.60, 0.04, 0.55), M_NWIN, "lwin", LR); box((40.75, 0.68, 1.45), (0.03, 0.03, 0.55), M_DKG, "lwb", LR); box((40.75, 0.68, 1.45), (0.60, 0.03, 0.03), M_DKG, "lwb", LR)
+for k in range(10): sphere((40.50 + 0.5 * random.random(), 0.66, 1.20 + 0.5 * random.random()), 0.010, M_FLAKE, "wflake", LR, 6)
+box((40, 0.42, 0.25), (1.50, 0.40, 0.50), M_SOFA, "sofab", LR); box((40, 0.62, 0.62), (1.50, 0.12, 0.55), M_SOFA, "sofabk", LR)
+for sx in (-1, 1): box((40 + sx * 0.80, 0.40, 0.42), (0.12, 0.46, 0.34), M_SOFA, "arm", LR)
+cyl((39.05, 0.45, 0.75), 0.015, 1.5, M_DKG, "lampst", parent=LR); sphere((39.05, 0.45, 1.55), 0.12, M_LAMP, "lampsh", LR, 16)
+PEOPLE = []
+for k, (x, m, hc) in enumerate([(39.55, M_SHIRT2, M_HAIR), (40.0, M_SHIRT, M_HAIR), (40.45, M_SHIRT3, mat("hair2", (0.45, 0.28, 0.12), 0.3))]):
+    P = empty("pp", (x, 0.30, 0.50), LR)
+    el_((0, 0, 0.26), (0.16, 0.12, 0.26), m, "ptor", P, 20); el_((0, 0, 0.64), (0.10, 0.11, 0.12), M_SKIN if k != 2 else M_SKIN2, "phead", P, 20)
+    el_((0, 0.03, 0.68), (0.106, 0.112, 0.105), hc, "phair", P, 20)
+    for sx in (-1, 1):
+        sphere((sx * 0.036, -0.10, 0.645), 0.012, M_EYE, "peye", P, 8)
+        cyl_between((sx * 0.08, -0.02, 0.0), (sx * 0.08, -0.36, 0.0), 0.055, M_PANTS, P, "pleg", True, 10)
+        cyl_between((sx * 0.08, -0.36, 0.0), (sx * 0.08, -0.38, -0.42), 0.045, M_PANTS, P, "pshin", True, 10)
+    PEOPLE.append(P)
+DRIFT = [(vcopy(k, "drift"), random.random(), k) for k in range(9)]
+L_IN = label("SHARED AIR", (40, -0.30, 1.40), 0.075, M_WHITE)
+
+# ---------- nose lining macro (x = 60) ----------
+NZ = empty("nz"); noshadow(box((60, 1.0, 1.3), (6, 0.05, 6), M_COLD, "nback", NZ))
+TIS = box((59.45, 0.2, 1.25), (0.50, 0.8, 2.2), M_TIS, "tis", NZ); TISC = box((59.45, 0.2, 1.25), (0.50, 0.8, 2.2), M_TISC, "tisc", NZ)
+for k in range(7): sphere((59.70, 0.0, 0.70 + 0.18 * k), 0.06, M_TIS, "bump", NZ, 12)
+VES = [(sphere((0, 0, 0), 1.0, M_VES, "ves", None, 10), random.uniform(0.66, 1.44), random.random(), k) for k in range(40)]
+for o, *_ in VES: noshadow(o)
+NV = [(vcopy(1, "nv"), 0.72 + 0.135 * k, random.random()) for k in range(6)]
+TH = empty("th", (60.48, -0.10, 1.05))
+o = open_cyl((0, 0, 0.0), 0.030, 0.62, M_GLASS, "tube", 0.004, 24); o.location = (60.48, -0.10, 1.05); o.parent = TH; noshadow(o)
+sphere((60.48, -0.10, 0.73), 0.045, M_MERC, "bulb", TH, 16)
+COL = empty("col", (60.48, -0.10, 0.75)); cyl((0, 0, 0.5), 0.016, 1.0, M_MERC, "colm", verts=16, parent=COL)
+L_FIGHT = label("VIRUS FIGHTERS", (60.0, -0.45, 1.60), 0.060, M_BLU)
+L_37 = label("NOSE 37 °C", (60.0, -0.45, 1.60), 0.060, M_WHITE); L_32 = label("NOSE 32 °C", (60.0, -0.45, 1.60), 0.060, M_BLU)
+L_42 = label("−42 %", (60.05, -0.45, 1.60), 0.090, M_AMB)
+L_HALF = label("HALF RIGHT", (0.24, -0.45, 1.56), 0.055, M_AMB); L_NOV = label("NO VIRUS = NO COLD", (-0.62, -0.45, 1.52), 0.060, M_GRN)
 def plate(o):
     bpy.context.view_layer.update(); bb = [V(c) for c in o.bound_box]; x0, x1 = min(b.x for b in bb), max(b.x for b in bb); y0, y1 = min(b.y for b in bb), max(b.y for b in bb); p = o.data.size * 0.30
     noshadow(box(((x0 + x1) / 2, (y0 + y1) / 2, -0.012), (x1 - x0 + 2 * p, y1 - y0 + 2 * p, 0.004), M_PLATE, "plate", o))
-for o in (L_AIR, L_WAT, L_X, L_SK, L_ML, L_2H): plate(o)
+for o in (L_200, L_RH, L_IN, L_FIGHT, L_37, L_32, L_42, L_HALF, L_NOV): plate(o)
 
 # ---------- lights ----------
 def area(name, loc, rot, e, size, col):
     o = bpy.data.objects.new(name, bpy.data.lights.new(name, "AREA")); o.data.energy = e; o.data.size = size; o.data.color = col
     o.location = loc; o.rotation_euler = [math.radians(a) for a in rot]; S.collection.objects.link(o); return o
-area("key", (-1.6, -2.6, 3.0), (50, 0, -35), 150, 1.6, (0.80, 0.88, 1.0)); area("fill", (1.9, -2.9, 1.5), (82, 0, 35), 45, 1.8, (1.0, 0.80, 0.60))
+area("key", (-1.6, -2.6, 3.0), (50, 0, -35), 170, 1.6, (0.85, 0.90, 1.0)); area("fill", (1.9, -2.9, 1.5), (82, 0, 35), 50, 1.8, (1.0, 0.82, 0.62))
 area("rim", (0.6, 1.0, 2.6), (-40, 0, 160), 60, 1.0, (0.7, 0.85, 1.0))
-area("mkey", (19.2, -2.0, 2.8), (50, 0, -22), 50, 1.6, (1.0, 0.92, 0.88))
-area("tkey", (39.2, -2.0, 2.6), (50, 0, -25), 120, 1.6, (1.0, 0.90, 0.78)); area("tfill", (41.2, -2.0, 1.6), (80, 0, 30), 35, 1.6, (0.8, 0.88, 1.0))
+area("vkey", (19.2, -2.0, 2.8), (50, 0, -22), 70, 1.6, (1.0, 0.95, 0.90))
+area("lkey", (39.2, -2.2, 2.6), (55, 0, -25), 140, 1.8, (1.0, 0.88, 0.72)); area("lfill", (41.2, -2.0, 1.4), (80, 0, 30), 40, 1.6, (0.8, 0.88, 1.0))
+area("nkey", (59.4, -2.0, 2.6), (50, 0, -15), 70, 1.6, (1.0, 0.95, 0.92))
 
 # ---------- animation ----------
-DX = -0.16
+DX = -0.10
 for f in range(0, N + 1):
     t = f / FPS
     hook = t < C2 or t >= T_LOOP; th = t if t < C2 else t - DUR
-    dry = C2 <= t < C3; flood = C3 <= t < C4; fast = C4 <= t < C5; drying = C5 <= t < C6; table = C6 <= t < T_LOOP
-    street = hook or drying; macro = dry or flood or fast
-    vis(ST, street, f); vis(DAD, street, f)
+    zoo = C2 <= t < C3; room = C3 <= t < C4; nose = C4 <= t < C6; half = C6 <= t < T_LOOP
+    street = hook or half
+    vis(ST, street, f); vis(DAD, street, f); vis(SCARF, half, f)
     DAD.location = (DX, 0, 0); DAD.keyframe_insert("location", frame=f)
-    sh = 1.6 * math.sin(t * 47) * (1 if street else 0)                    # shiver
-    pose(f, [(0, 0, 3), (0, 0, 3)], [(22 + sh, 95, 22, 40), (22 - sh, 95, 22, 40)], 0.90, 2.0 + 0.4 * math.sin(t * 31))
-    # rain (hook only)
-    for o, x, y, ph in RAIN:
-        z = 3.0 - ((ph + 1.9 * t) % 1.0) * 3.2; o.location = (x, y, z); o.keyframe_insert("location", frame=f); vis(o, hook, f)
-    # heat wisps leave the chest (hook) / steam (drying)
-    for k, o in enumerate(WISP):
-        q = ((th if hook else t) * 0.75 + k / 14) % 1.0; sx = (k % 4 - 1.5) * 0.07
-        p = V((DX + sx * (1 + 3.0 * q) + 0.10 * q * math.sin(k), -0.16 - 0.45 * q, 1.02 + 0.08 * (k % 3) + 0.30 * q))
-        o.location = p; o.keyframe_insert("location", frame=f); vis(o, hook, f, (0.022 * math.sin(math.pi * q) + 0.002,) * 3)
-    for k, o in enumerate(STEAM):
-        q = ((t - C5) * 0.9 + k / 16) % 1.0; sx = (k % 5 - 2) * 0.07
-        p = V((DX + sx * (1 + 2.2 * q) + 0.05 * math.sin(4 * q + k), -0.20 - 0.10 * q, 0.98 + 0.07 * (k % 4) + 0.42 * q))
-        if table: p = SP + V(((k % 5 - 2) * 0.04 + 0.04 * math.sin(4 * q + k), -0.02, 0.07 + 0.42 * q))
-        o.location = p; o.keyframe_insert("location", frame=f); vis(o, drying or table, f, ((0.042 if drying else 0.026) * (0.4 + q) * math.sin(math.pi * q) ** 0.5 + 0.001,) * 3)
-    # hand + towel
+    sh = 1.2 * math.sin(t * 47) * (1 if hook else 0)
+    if half: pose(f, [(0, 0, 3), (0, 0, 3)], [(8, 10, 10), (8, 10, 10)], 0.90, 0.0)
+    else: pose(f, [(0, 0, 3), (0, 0, 3)], [(22 + sh, 95, 22, 40), (22 - sh, 95, 22, 40)], 0.90, 1.5)
+    for o, x, y, ph, r in FLAKES:
+        z = 3.0 - ((ph + 0.32 * t) % 1.0) * 3.2; o.location = (x + 0.06 * math.sin(2 * t + ph * 9), y, z); o.keyframe_insert("location", frame=f); vis(o, street, f, (r,) * 3)
+    for k, o in enumerate(BREATH):
+        q = ((th if hook else t) * 0.9 + k / 6) % 1.0
+        o.location = (DX + 0.01 * k, -0.17 - 0.16 * q, 1.50 + 0.05 * q); o.keyframe_insert("location", frame=f); vis(o, False, f, (0.006 + 0.018 * q,) * 3)
     off = AWAY * (1 - smooth((t - T_LOOP) / (DUR - 0.12 - T_LOOP))) if t >= T_LOOP else AWAY * smooth((t - 1.75) / 0.30)
     HAND.location = off; HAND.keyframe_insert("location", frame=f); vis(HAND, hook, f)
-    # macro
-    vis(MAC, macro, f)
-    wl = 0.0 if dry else (smooth((t - C3 - 0.15) / 1.0) if flood else 1.0)
-    WFILL.scale = (1, 1, max(0.001, 0.42 * wl)); WFILL.keyframe_insert("scale", frame=f); vis(WFILL, (flood or fast), f, (1, 1, max(0.001, 0.42 * wl)))
-    for k, (o, p) in enumerate(POCK):
-        s = 0.047 * (1 - smooth((t - C3 - 0.10 - 0.04 * (k % 7)) / 0.6)) if not dry else 0.047 * (1 + 0.06 * math.sin(t * 6 + k))
-        o.location = p; o.keyframe_insert("location", frame=f); vis(o, macro and s > 0.002, f, (max(s, 0.0001),) * 3)
-    for k, (o, x, ph) in enumerate(DOTS):
-        if fast: q = ((t - C4) * 1.6 + ph) % 1.0; z = 1.00 + 0.95 * q; sc = 0.020
-        else: q = ((t - C2) * 0.45 + ph) % 1.0; z = 1.00 + 0.22 * q; sc = 0.020 * (1 - q) ** 0.7
-        o.location = (20 + x, -0.32, z); o.keyframe_insert("location", frame=f); vis(o, macro and k < (22 if fast else 10), f, (max(sc, 0.0001),) * 3)
-    vis(L_AIR, dry, f); vis(L_WAT, flood, f); vis(L_X, fast and t >= t4 + 0.9, f); vis(L_SK, False, f)
-    # table
-    vis(TB, table, f); vis(CLK, table, f)
-    lev = 0.86 - 0.80 * smooth((t - t6 - 0.3) / 2.6) if table else 0.86
-    GW.scale = (1, 1, max(0.002, GH * lev)); GW.keyframe_insert("scale", frame=f); vis(GW, table, f, (1, 1, max(0.002, GH * lev)))
-    hrs = 10.0 + 2.0 * smooth((t - t7 - 0.1) / 1.5) if table else 10.0
-    HH.rotation_euler = (0, math.radians(30 * hrs), 0); MH.rotation_euler = (0, math.radians(360 * (hrs % 1.0)), 0); HH.keyframe_insert("rotation_euler", frame=f); MH.keyframe_insert("rotation_euler", frame=f)
-    vis(L_ML, table and t < t7 + 0.1, f); vis(L_2H, table and t >= t7 + 0.55, f)
+    vis(L_NOV, False, f); vis(L_HALF, half and t6 + 1.05 <= t < tc, f)
+    # virus zoo
+    vis(VZ, zoo, f)
+    for k, (o, p, r, ph) in enumerate(ZOO):
+        u = t - C2
+        o.location = p + V((0.03 * math.sin(1.3 * u + ph), 0, 0.03 * math.cos(1.1 * u + ph))) if k else p
+        o.rotation_euler = (0.6 * u + ph, 0.4 * u, 0); o.keyframe_insert("location", frame=f); o.keyframe_insert("rotation_euler", frame=f)
+        vis(o, zoo and (k == 0 or u > 0.03 * k), f, (r,) * 3)
+    vis(L_200, zoo and t >= t2 + 0.4, f); vis(L_RH, zoo, f)
+    # living room
+    vis(LR, room, f)
+    for o, ph, k in DRIFT:
+        q = ((t - C3) * 0.35 + ph) % 1.0; x = 39.45 + 1.1 * q
+        o.location = (x, 0.12, 1.22 + 0.10 * math.sin(6.28 * q * 2 + k)); o.rotation_euler = (t * 0.8 + k, t * 0.5, 0)
+        o.keyframe_insert("location", frame=f); o.keyframe_insert("rotation_euler", frame=f); vis(o, room, f, (0.028,) * 3)
+    vis(L_IN, room and t >= t3 + 0.3, f)
+    # nose
+    vis(NZ, nose, f); vis(TH, False, f)
+    chill = smooth((t - t5 - 0.25) / 1.2) if nose else 0.0
+    vis(TIS, nose and chill < 0.5, f); vis(TISC, nose and chill >= 0.5, f)
+    COL.scale = (1, 1, max(0.002, 0.50 - 0.18 * chill)); COL.keyframe_insert("scale", frame=f); vis(COL, False, f, (1, 1, max(0.002, 0.50 - 0.18 * chill)))
+    cut = nose and t >= T5B
+    for o, zz, ph, k in VES:
+        q = ((t - C4) * 0.55 + ph) % 1.0; x = 59.72 + 0.62 * q
+        o.location = (x, -0.05 + 0.08 * math.sin(k), zz + 0.04 * math.sin(6 * q + k)); o.keyframe_insert("location", frame=f)
+        gone = cut and (k % 12) in (0, 2, 4, 6, 9) and smooth((t - T5B - 0.02 * k) / 0.25) > 0.5   # 5 of 12 = 42 %
+        vis(o, nose and not gone, f, (0.022 * math.sin(math.pi * q) ** 0.4 + 0.001,) * 3)
+    for o, zz, ph in NV:
+        reach = 0.30 if not cut else 0.30 - 0.22 * smooth((t - T5B) / 1.2)
+        x = 59.72 + reach + 0.36 + 0.05 * math.sin(2 * t + ph * 6); o.location = (x, -0.05, zz); o.rotation_euler = (t + ph, t * 0.7, 0)
+        o.keyframe_insert("location", frame=f); o.keyframe_insert("rotation_euler", frame=f); vis(o, nose, f, (0.045,) * 3)
+    vis(L_FIGHT, nose and t < t5, f); vis(L_37, nose and t5 <= t < t5 + 0.6, f); vis(L_32, nose and t5 + 0.6 <= t < T5B + 0.3, f); vis(L_42, cut and t >= T5B + 0.3, f)
 
 # ---------- camera ----------
 cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); S.collection.objects.link(cam); S.camera = cam
@@ -357,15 +391,16 @@ cam.data.sensor_fit = "VERTICAL"; cam.data.sensor_height = 24; cam.data.clip_end
 tgt = empty("tgt"); c = cam.constraints.new("TRACK_TO"); c.target = tgt; c.track_axis = "TRACK_NEGATIVE_Z"; c.up_axis = "UP_Y"
 def shot(x, zc, height, lift=0.12, y=0.0): return (V((x, y - height / 0.6857, zc + lift)), V((x, y, zc)))
 H0, H1 = shot(0.0, 1.20, 2.50), shot(0.0, 1.22, 2.40)
-A0, A1 = shot(20, 1.26, 1.95, 0.0), shot(20, 1.26, 1.85, 0.0)
-D0, D1 = shot(-0.12, 1.38, 1.95), shot(-0.12, 1.40, 1.85)
-T0, T1 = shot(40.0, 1.10, 1.30, 0.10), shot(40.0, 1.10, 1.24, 0.10)
-SEG = [(0.0, C2, H0, H1), (C2, C3, A0, A1), (C3, C5, A1, A0), (C5, C6, D0, D1), (C6, T_LOOP, T0, T1), (T_LOOP, DUR + 0.01, H0, H0)]
+Z0, Z1 = shot(20, 1.25, 1.95, 0.0), shot(20, 1.25, 1.75, 0.0)
+R0, R1 = shot(40.0, 1.00, 2.10, 0.15), shot(40.0, 1.00, 1.95, 0.15)
+N0, N1 = shot(60.0, 1.25, 1.95, 0.0), shot(60.0, 1.25, 1.80, 0.0)
+D0, D1 = shot(-0.10, 1.30, 2.10), shot(-0.10, 1.32, 2.00)
+SEG = [(0.0, C2, H0, H1), (C2, C3, Z0, Z1), (C3, C4, R0, R1), (C4, C6, N0, N1), (C6, T_LOOP, D0, D1), (T_LOOP, DUR + 0.01, H0, H0)]
 for f in range(0, N + 1):
     t = f / FPS; sg = next((s for s in SEG if s[0] <= t < s[1]), SEG[-1]); u = smooth((t - sg[0]) / (sg[1] - sg[0]))
     cam.location = sg[2][0].lerp(sg[3][0], u); cam.keyframe_insert("location", frame=f); tgt.location = sg[2][1].lerp(sg[3][1], u); tgt.keyframe_insert("location", frame=f)
 
-json.dump({"t_loop": T_LOOP, "t_card": tc, "cuts": [C2, C3, C4, C5, C6], "t": [t2, t3, t4, t5, t6, t7]}, open("/home/claude/reel/beats.json", "w"), indent=1)
+json.dump({"t_loop": T_LOOP, "t_card": tc, "cuts": [C2, C3, C4, C5, C6], "t": [t2, t3, t4, t5, t6], "t5b": T5B}, open("/home/claude/reel/beats.json", "w"), indent=1)
 for nm in os.environ.get("HIDE", "").split(","):
     for o in bpy.data.objects:
         if nm and o.name.startswith(nm): o.hide_render = True

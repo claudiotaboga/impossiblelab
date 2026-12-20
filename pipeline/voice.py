@@ -4,13 +4,12 @@ from kokoro_onnx import Kokoro
 from config import VOICE, VOICE_SPEED
 
 LINES = [
-    "Your dad's wet shirt steals his heat.",
-    "Dry cloth traps still air.",
-    "Water floods those gaps.",
-    "It carries heat over twenty times better.",
-    "Drying costs even more.",
-    "One glass of water off his shirt?",
-    "Up to two hours of his body heat.",
+    "Cold alone can't give you colds.",
+    "Over two hundred viruses do.",
+    "Winter crowds us indoors.",
+    "And a chilled nose fights back weaker.",
+    "In the lab, five degrees colder cut almost half its virus fighters.",
+    "So mom's coat warning? Half right.",
 ]
 
 k = Kokoro("models/kokoro-v1.0.onnx", "models/voices-v1.0.bin")

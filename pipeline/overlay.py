@@ -10,23 +10,23 @@ def font(w, s): return ImageFont.truetype(F + f"Inter-{w}.otf", s)
 AMBER = (255, 176, 46); WHITE = (255, 255, 255); INK = (18, 12, 6)
 
 # ---- per-episode content: the only block to change for a new episode ----
-EP_NUM = 44   # W-lane N1, E25 r7, E22 hand constant
-TITLE = ["WET SHIRT STEALS", "YOUR DAD'S HEAT"]
+EP_NUM = 45   # W-lane N2, E29 care-stake r1, E22 hand constant
+TITLE = ["COLD CAN'T GIVE", "YOU A COLD"]
 FACTS = [  # (start, end, text) — times match the narration lines
-    (2.30, 3.60, "DRY FABRIC = TRAPPED STILL AIR"),
-    (5.35, 7.25, "WATER 0.60 vs AIR 0.026 W/m·K"),
-    (9.10, 10.70, "≈ 2,430 J TO DRY EACH GRAM"),
+    (2.10, 3.60, "200+ VIRUSES · RHINOVIRUS IS #1"),
+    (3.85, 5.15, "WINTER = MORE TIME INDOORS, TOGETHER"),
+    (7.45, 11.00, "LAB: COLDER NOSE, −42 % VESICLES"),
 ]
-CARD_SUB = "Water fills the air gaps in fabric — then drying pulls heat"
-CARD = [("Heat conduction, water vs air", "≈ 23×", "0.598 vs 0.026 W/m·K · Engineering ToolBox"),
-        ("Drying 250 ml off a shirt", "≈ 610 kJ", "2,430 kJ/kg at 30 °C · Engineering ToolBox"),
-        ("Resting body heat ≈ 90 W", "≤ 1.9 h", "if all from the body · HyperPhysics (GSU)"),
+CARD_SUB = "Viruses cause colds — a chilled nose may defend less"
+CARD = [("Viruses that can cause a cold", "200+", "rhinoviruses most common · MedlinePlus (NIH), CDC"),
+        ("Nose, 15 min in 4.4 °C air", "−5 °C", "Huang et al. 2022 · J Allergy Clin Immunol"),
+        ("Antiviral vesicles (lab)", "−42 %", "same study · nasal tissue in the lab"),
        ]
-DISCLAIMER = "Don't try this: get out of wet clothes in the cold."
+DISCLAIMER = "Don't try this: don't chill yourself to test it."
 DISC_COLOR = (255, 120, 90)   # red "Don't try this."
-NEXT = "TOMORROW: DOES COLD WEATHER GIVE YOU A COLD?"   # binds TIL-45 = N2
+NEXT = "TOMORROW: YOUR VOICE ON A RECORDING"   # binds TIL-46 = N17
 LOW_LINES = set()   # two-row captions that start 40 px lower; empty by default
-NEXT_START = 13.45
+NEXT_START = 13.65
 
 # ---- follow invite (Claudio, 20 Nov 2026: "invite the viewer to subscribe to the channel") — house rule, every reel ----
 # Shown mid-reel, while most viewers are still watching (avg watch ≈ 9 s; the 13.5 s end card is seen by few),

@@ -151,17 +151,16 @@ def tinkles(t0, dur, k=10):  # falling shards
 def pop(g=1.0, f=None):  # popcorn pop: short bright snap + small body
     n = int(0.09 * SR); tt = np.arange(n) / SR; f = f or rng.uniform(500, 1100)
     return (hp(rng.standard_normal(n), 1800) * np.exp(-tt * 90) * 0.9 + np.sin(2 * np.pi * f * tt) * np.exp(-tt * 60) * 0.6) * g
-# ---- episode 43 SFX: blade glides, press, thermometer ticks, jittering molecules ----
-c2, c3, c4, c5, c6 = B["cuts"]; t2, t3, t4, t5, t6, t7 = B["t"]; TL = B["t_loop"]
-put(sfx, rain(c2 - 0.02), 0.0, 0.55); put(sfx, rain(DUR - TL), TL, 0.55)
-put(sfx, shimmer(1.2), 0.5, 0.25)
-put(sfx, whoomph(0.8), c2 + 0.10, 0.18)
-put(sfx, gloop(0.9), c3 + 0.20, 0.30); put(sfx, plink(1300, 0.4), c3 + 0.55, 0.20)
-counter(c4 + 0.30, c4 + 1.60, 18, 900, 1800, 0.08)
-put(sfx, whistle(c6 - c5 - 0.2), c5 + 0.1, 0.06); put(sfx, shimmer(1.0), c5 + 0.2, 0.22)
-put(sfx, plink(1500, 0.35), c6 + 0.30, 0.25); put(sfx, whistle(1.6), c6 + 0.5, 0.04)
-counter(t7 + 0.10, t7 + 1.60, 16, 1500, 700, 0.10); put(sfx, thud(0.30, 65), t7 + 0.60, 0.22)
-for t_cut in (c2, c3, c4, c5, c6): put(sfx, whoosh(0.35, 1800, 500, False), t_cut - 0.15, 0.08)
+# ---- episode 45 SFX: winter wind, virus pops, room hum, vesicle blips, chill, half-right thud ----
+c2, c3, c4, c5, c6 = B["cuts"]; t2, t3, t4, t5, t6 = B["t"]; TL = B["t_loop"]; T5B = B["t5b"]
+put(sfx, wind(c2 - 0.02, 1.0), 0.0, 0.35); put(sfx, wind(DUR - TL, 1.0), TL, 0.35)
+for k in range(8): put(sfx, pop(0.8), c2 + 0.15 + 0.12 * k, 0.10)
+put(sfx, rumble(c4 - c3), c3, 0.10)
+for k in range(10): put(sfx, plink(rng.uniform(1800, 2600), 0.15), c4 + 0.2 + 0.18 * k, 0.06)
+put(sfx, wind(1.2, 1.0), t5 + 0.2, 0.25); counter(t5 + 0.25, t5 + 1.40, 12, 1600, 800, 0.08)
+for k in range(5): put(sfx, pop(0.6, 400), T5B + 0.04 * k * 5, 0.10)
+put(sfx, wind(TL - c6, 1.0), c6, 0.25); put(sfx, thud(0.30, 65), t6 + 1.05, 0.22)
+for t_cut in (c2, c3, c4, c6): put(sfx, whoosh(0.35, 1800, 500, False), t_cut - 0.15, 0.08)
 put(sfx, thud(0.4, 60), CARD_START, 0.6); put(sfx, whoosh(0.3, 800, 3000), CARD_START - 0.25, 0.2)
 amb = lp(rng.standard_normal(N), 300) * 0.010
 

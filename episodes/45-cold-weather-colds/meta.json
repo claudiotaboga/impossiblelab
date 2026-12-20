@@ -1,0 +1,48 @@
+{
+ "episode_id": "TIL-45",
+ "status": "ready",
+ "qa_passed": true,
+ "width": 1080,
+ "height": 1920,
+ "duration_seconds": 15.0,
+ "title": "Does cold weather really give you a cold?",
+ "video_url": "https://raw.githubusercontent.com/claudiotaboga/impossiblelab/main/episodes/45-cold-weather-colds/video.mp4",
+ "caption": "Cold alone can't give you a cold. 🥶🦠\n\nColds are caused by viruses: more than 200 kinds can do it, and rhinoviruses are the most common (MedlinePlus/NIH, CDC). No virus, no cold, however freezing it is. Winter helps the viruses because we spend more time indoors, close together (Cleveland Clinic). And cold air may weaken your nose's defence: in a 2022 study, 15 minutes in 4.4 °C air cooled the inside of volunteers' noses by about 5 °C, and at that temperature nasal tissue in the lab released about 42 % fewer antiviral vesicles (Huang et al., J Allergy Clin Immunol). That's a lab result, not proof that a cold day makes you sick. Verdict: myth, with a twist. Sources: MedlinePlus (NIH), CDC, Cleveland Clinic, Huang et al. 2022.\n\nFor the mom who still says \"put a coat on or you'll catch a cold\".\n\nTomorrow: why your voice sounds so weird on a recording. 🔔 Follow @the.impossible.lab (or subscribe on YouTube) so you don't miss it.\n\n⚠️ Don't try this. Don't go out underdressed to test it: real cold can still cause hypothermia and frostbite. This isn't medical advice; if a cold gets worse or won't go away, see a doctor.\n\n#science #biology #commoncold #winter #didyouknow #mythbusting #stem #theimpossiblelab",
+ "sources": [
+  "https://www.medlineplus.gov/commoncold.html (MedlinePlus, NIH: more than 200 different viruses can cause a cold; rhinoviruses are the most common; colds more common in winter and spring)",
+  "https://www.cdc.gov/rhinoviruses/ (CDC: rhinoviruses are the most frequent cause of the common cold)",
+  "https://health.clevelandclinic.org/does-cold-weather-make-you-sick (Cleveland Clinic: the weather isn't infecting you; time indoors and dry air raise exposure and vulnerability)",
+  "https://sciencedaily.com/releases/2022/12/221206083120.htm (Huang, Taha, Nocera, Workman, Amiji, Bleier 2022, J Allergy Clin Immunol, 'Cold exposure impairs extracellular vesicle swarm-mediated nasal antiviral immunity': 15 min at 4.4 C lowered nasal temperature ~5 C; at that temperature EV secretion from nasal tissue fell ~42 % - lab result)"
+ ],
+ "qa": {
+  "duration_s": 15.0,
+  "resolution": "1080x1920",
+  "video": "H.264 High yuv420p, 24 fps (360 frames), faststart",
+  "audio": "AAC LC 128k 48 kHz stereo",
+  "max_1s_video_mbps": 3.63,
+  "loudness_lufs": -14.1,
+  "true_peak_dbfs": -2.0,
+  "loop_raw_frame_diff": 0.002,
+  "frames_inspected": [
+   "0.0",
+   "0.3",
+   "0.7",
+   "1.2",
+   "1.5",
+   "2.8",
+   "4.5",
+   "6.3",
+   "7.5",
+   "8.4",
+   "9.2",
+   "9.8",
+   "11.8",
+   "12.6",
+   "13.5",
+   "14.2",
+   "14.95"
+  ],
+  "render": "360 frames in ~40 min (2 processes, ~9-17 s/frame each, bpy 5.3.1) + 12-frame fix (~2 min)",
+  "checks": "title readable at 0.3 s; verdict spoken by 1.84 s; your hand + scarf in frame from frame 0 (E22); captions in sync, max 2 rows; chips/3D labels clear of the title band; HALF RIGHT label hidden under the card (re-rendered 317-328); card numbers match MedlinePlus / CDC / Huang et al. 2022; red disclaimer on card + caption; follow line in caption; FOLLOW pill 5.0-8.2 s; TOMORROW + FOLLOW pills readable; loop returns to the hook framing"
+ }
+}
