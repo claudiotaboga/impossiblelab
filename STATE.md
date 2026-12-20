@@ -5,7 +5,7 @@ Updated: 19 Dec 2026 ~18:20 EET (production run). History: CAMPAIGN_LOG / STRATE
 - **DAILY** (Claudio, 5 Dec). Guard task posts 16:00 EET (fires 15:54) and captures stats; build task 16:07: checks the slot (fallback publish only if empty after 16:05), reads the guard capture (store 250779), builds one reel into READY.
 - 19 Dec: guard published **TIL-43** skates 16:00 — exec bc9a3096…, FB f0309f54…, IG DhIfjFqShG0, YT _DM4F8ORhEg.
 - READY now: **TIL-44** "Your dad's wet shirt steals his heat" (N1, E25 r7; SHA ea988dcc…; raw URL verified 200 + SHA) → guard slot **Sun 20 Dec 16:00**. TIL-35 What-If turkey PARKED (do not publish unless Claudio asks).
-- Next build (20 Dec 16:07): **TIL-45 = N2 "Does cold weather give you a cold?" — BINDING** (TIL-44 end card). Verdict: cold alone doesn't infect you, viruses do (verify CDC / NHS; hedge: cold nasal air may weaken defences — verify before use). **20 Dec weekly check changed the instruction: E29 care-stake premise (see NEXT BUILD below); E25 closed, not required.** Its TOMORROW card binds TIL-46 = N11 (knuckles).
+- Next build (20 Dec 16:07): **TIL-45 = N2 "Does cold weather give you a cold?" — BINDING** (TIL-44 end card). Verdict: cold alone doesn't infect you, viruses do (verify CDC / NHS; hedge: cold nasal air may weaken defences — verify before use). **20 Dec weekly check changed the instruction: E29 care-stake premise (see NEXT BUILD below); E25 closed, not required.** Its TOMORROW card binds TIL-46 = N17 (voice).
 - Store 250779: pruned 20 Dec, 84 left.
 
 ## FORMAT (Claudio, 10 Dec: "Go back to normal format everyday") — normal 15 s Blender
@@ -22,7 +22,7 @@ Verified science, sources in meta.json · "⚠️ Don't try this." on caption + 
 - E31 (Claudio yes): one reel, first-hour pinned reply by Claudio. Pivot draft: reports/pivot-proposal-DRAFT-2026-12-27.md.
 
 ## NEXT BUILD (20 Dec weekly check, TIL-45..51)
-Order: TIL-45 = N2 (binding), then N11 knuckles, N12 sugar, N13 gum, N14 dim-light reading, N15 5-second rule, N16 shaving (EPISODES.md; verify every figure; kitchen N3..N10 wait). Constants: normal 15 s Blender, E22 hand, verdict ≤ 2 s, source in caption, caption v2 share line + follow invite, disclaimer, safe content, no medical advice. Hook may use a person by role where natural, not required. Full text: STRATEGY.md (20 Dec).
+Order: TIL-45 = N2 (binding), then N17 voice, N18 stomach lining, N19 skeleton (verified, wording limits in EPISODES.md), then N11..N16 (verify each); kitchen N3..N10 wait. Constants: normal 15 s Blender, E22 hand, verdict ≤ 2 s, source in caption, caption v2 share line + follow invite, disclaimer, safe content, no medical advice. Hook may use a person by role where natural, not required. Full text: STRATEGY.md (20 Dec).
 
 ## Winner family (rule D)
 Top IG: olive-oil pool 3,285 · hot water 1,944 · mercury 1,779 · ice warship 1,739 · coffee 1,731. Low tier: space, bacteria, mantis, ice cube. Rule: YOU/your body + a kitchen or everyday object/liquid + an outcome that sounds wrong. Shortlist (EPISODES.md): N2 (TIL-45, binding) · N3 salt in pasta water · N4 freezer shrinks ice · N5 glass condensation · N6 chilli · N7 onions · N8 mint · N9 flat soda · N10 cold drink cools you little (9 untaken).

@@ -1070,3 +1070,5 @@ NEXT BUILD INSTRUCTION (from 20 Dec 2026 weekly check; holds the builds 20 Dec �
 - **Did not work:** E25 (no reach lift, 2 of 6 reels distribution failures), follows (0), breakouts (0), IG ceiling ≈ 1.1 k reach.
 - **Bottleneck:** distribution after the first test batch (reason to send), not hook or production.
 - **Next week:** E29 care-stake premises on TIL-45..51; read on 27 Dec together with the pivot gate. No new playbook version (E29 is a single data point away from a hypothesis).
+
+**Amendment 20 Dec 2026 ~12:30 EET (Claudio: "swap"; applies to the 20 Dec NEXT BUILD INSTRUCTION, same variable E29):** order after TIL-45 = N2 becomes **TIL-46 = N17 voice (air + bone conduction), TIL-47 = N18 stomach surface lining (≈ 3 d), TIL-48 = N19 skeleton (≈ 10 %/yr)**, then N11 knuckles, N12 sugar, N13 gum, N14 dim light, N15 5-second rule, N16 shaving. Figures verified 20 Dec (sources in EPISODES.md N17–N19); use the wording limits listed there. Review and signal unchanged (27 Dec, TIL-45..48).
