@@ -6,7 +6,7 @@ Updated: 19 Dec 2026 ~18:20 EET (production run). History: CAMPAIGN_LOG / STRATE
 - 19 Dec: guard published **TIL-43** skates 16:00 — exec bc9a3096…, FB f0309f54…, IG DhIfjFqShG0, YT _DM4F8ORhEg.
 - READY now: **TIL-44** "Your dad's wet shirt steals his heat" (N1, E25 r7; SHA ea988dcc…; raw URL verified 200 + SHA) → guard slot **Sun 20 Dec 16:00**. TIL-35 What-If turkey PARKED (do not publish unless Claudio asks).
 - Next build (20 Dec 16:07): **TIL-45 = N2 "Does cold weather give you a cold?" — BINDING** (TIL-44 end card). Verdict: cold alone doesn't infect you, viruses do (verify CDC / NHS; hedge: cold nasal air may weaken defences — verify before use). **20 Dec weekly check changed the instruction: E29 care-stake premise (see NEXT BUILD below); E25 closed, not required.** Its TOMORROW card binds TIL-46 = N11 (knuckles).
-- Store 250779: 48 superseded rows deleted 19 Dec, 84 left.
+- Store 250779: pruned 20 Dec, 84 left.
 
 ## FORMAT (Claudio, 10 Dec: "Go back to normal format everyday") — normal 15 s Blender
 What-If (TIL-33/34/35) STOPPED. Spec: STRATEGY.md "NEXT BUILD INSTRUCTION (10 Dec 2026 …)", template episodes/32 + 43 + 44 (brief.md), pipeline/ (voice.py → timeline.py → scene.py → overlay.py → audio_mix.py → encode.sh), config.py (15.0 s, af_heart 1.10), NARRATION.md, README.md build notes, pipeline/reference/scene_ep44.py (night street + rain streaks, jointed dad with shiver, camera-space towel hand, heat wisps / steam spheres, fabric cross-section with air pockets + rising water box, table set with draining glass + wall clock), scene_ep43/42/41/40.py (rink + skater, jointed poses + hearts + jars, kitchen macro, ground cut-away). Elements: series pill + title, fact chips, FOLLOW pill, THE REAL SCIENCE card + red disclaimer, TOMORROW end card (binds next topic), FOLLOW pill, E22 hand in first 0.5 s, loop. Hook states the verdict in ≤ 2 s (A1). No Higgsfield.
@@ -19,7 +19,7 @@ Verified science, sources in meta.json · "⚠️ Don't try this." on caption + 
 ## Active experiments
 - **E29 care-stake premise (TIL-45..51)** selected 20 Dec: verdict corrects a belief viewers would repeat to/about someone they care about (parent, sibling, child; body/health/everyday safety) with a quotable number. Signal on 27 Dec: ≥ 2 shares across TIL-45..48 with median reach ≥ 900. E25 closed (not passed), E27 closed, E22 standing, W-lane content rules standing (no reach lift). Pivot gate 27 Dec: 0 breakouts holds; proposal to Claudio.
 
-- E31 (Claudio 20 Dec yes): ONE reel (suggest TIL-45), first-hour pinned reply by Claudio; per-reel follows not offered by IG for Reels (scenario unchanged). Pivot draft: reports/pivot-proposal-DRAFT-2026-12-27.md.
+- E31 (Claudio yes): one reel, first-hour pinned reply by Claudio. Pivot draft: reports/pivot-proposal-DRAFT-2026-12-27.md.
 
 ## NEXT BUILD (20 Dec weekly check, TIL-45..51)
 Order: TIL-45 = N2 (binding), then N11 knuckles, N12 sugar, N13 gum, N14 dim-light reading, N15 5-second rule, N16 shaving (EPISODES.md; verify every figure; kitchen N3..N10 wait). Constants: normal 15 s Blender, E22 hand, verdict ≤ 2 s, source in caption, caption v2 share line + follow invite, disclaimer, safe content, no medical advice. Hook may use a person by role where natural, not required. Full text: STRATEGY.md "NEXT BUILD INSTRUCTION (from 20 Dec 2026 weekly check".
