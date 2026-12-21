@@ -10,23 +10,23 @@ def font(w, s): return ImageFont.truetype(F + f"Inter-{w}.otf", s)
 AMBER = (255, 176, 46); WHITE = (255, 255, 255); INK = (18, 12, 6)
 
 # ---- per-episode content: the only block to change for a new episode ----
-EP_NUM = 45   # W-lane N2, E29 care-stake r1, E22 hand constant
-TITLE = ["COLD CAN'T GIVE", "YOU A COLD"]
+EP_NUM = 46   # W-lane N17, E29 care-stake r2, E22 hand constant
+TITLE = ["OTHERS HEAR YOUR", "RECORDED VOICE"]
 FACTS = [  # (start, end, text) — times match the narration lines
-    (2.10, 3.60, "200+ VIRUSES · RHINOVIRUS IS #1"),
-    (3.85, 5.15, "WINTER = MORE TIME INDOORS, TOGETHER"),
-    (7.45, 11.00, "LAB: COLDER NOSE, −42 % VESICLES"),
+    (1.98, 3.20, "YOU HEAR YOURSELF 2 WAYS: AIR + BONE"),
+    (5.15, 7.75, "BONE BOOSTS LOW NOTES → YOU SOUND DEEPER"),
+    (8.05, 9.55, "OTHERS + MICS: AIR PATH ONLY"),
 ]
-CARD_SUB = "Viruses cause colds — a chilled nose may defend less"
-CARD = [("Viruses that can cause a cold", "200+", "rhinoviruses most common · MedlinePlus (NIH), CDC"),
-        ("Nose, 15 min in 4.4 °C air", "−5 °C", "Huang et al. 2022 · J Allergy Clin Immunol"),
-        ("Antiviral vesicles (lab)", "−42 %", "same study · nasal tissue in the lab"),
+CARD_SUB = "Your head adds a bone path that only you hear"
+CARD = [("Ways you hear your own voice", "2", "air + bone · Scientific American"),
+        ("What others and a mic get", "AIR", "air path only · Scientific American"),
+        ("What the bone path boosts", "LOW", "low notes · Toya et al. 2020, JSLHR"),
        ]
-DISCLAIMER = "Don't try this: don't chill yourself to test it."
+DISCLAIMER = "Don't try this: never push objects into your ears."
 DISC_COLOR = (255, 120, 90)   # red "Don't try this."
-NEXT = "TOMORROW: YOUR VOICE ON A RECORDING"   # binds TIL-46 = N17
+NEXT = "TOMORROW: A NEW STOMACH LINING IN 3 DAYS"   # binds TIL-47 = N18
 LOW_LINES = set()   # two-row captions that start 40 px lower; empty by default
-NEXT_START = 13.65
+NEXT_START = 12.75
 
 # ---- follow invite (Claudio, 20 Nov 2026: "invite the viewer to subscribe to the channel") — house rule, every reel ----
 # Shown mid-reel, while most viewers are still watching (avg watch ≈ 9 s; the 13.5 s end card is seen by few),
