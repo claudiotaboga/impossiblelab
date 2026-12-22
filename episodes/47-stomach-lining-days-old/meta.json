@@ -1,0 +1,48 @@
+{
+ "episode_id": "TIL-47",
+ "status": "ready",
+ "qa_passed": true,
+ "width": 1080,
+ "height": 1920,
+ "duration_seconds": 15.0,
+ "title": "How old is your stomach lining? Only days",
+ "video_url": "https://raw.githubusercontent.com/claudiotaboga/impossiblelab/main/episodes/47-stomach-lining-days-old/video.mp4",
+ "caption": "Your stomach lining is days old. 🍲🔬\n\nStomach contents are strongly acidic (around pH 1, StatPearls) and, with the enzyme pepsin, they break down the meat you eat. The wall survives because its surface cells coat it in thick mucus rich in bicarbonate, which keeps the acid off. Those surface cells still wear out fast, so they are constantly shed and replaced: in people the surface (foveolar) lining is renewed about every 3–6 days (Clayburgh & Turner, Encyclopedia of Gastroenterology, 2004); in mouse studies the surface cells turn over in about 3 days (Stevens et al., cited by Karam 2010, World J Gastroenterol). Deeper gland cells and the muscle last much longer, so this is the surface lining, not the whole stomach. Verdict: last week's stew is older than the lining it lands on. Sources: Clayburgh & Turner 2004; Karam 2010 (WJG); StatPearls \"Physiology, Stomach\"; USDA / Mayo Clinic on leftovers.\n\nFor the dad who keeps last week's stew \"because it's still fine\".\n\nTomorrow: about a tenth of your skeleton is rebuilt every year. 🔔 Follow @the.impossible.lab (or subscribe on YouTube) so you don't miss it.\n\n⚠️ Don't try this. Eat refrigerated leftovers within 3–4 days (USDA), and if you have stomach pain or reflux, see a doctor instead of testing your stomach.\n\n#science #stomach #biology #humanbody #didyouknow #mythbusting #stem #theimpossiblelab",
+ "sources": [
+  "https://www.sciencedirect.com/topics/biochemistry-genetics-and-molecular-biology/stomach-mucosa (Clayburgh DR, Turner JR, 'Stomach, Anatomy', Encyclopedia of Gastroenterology 2004: foveolar epithelium 'replaced every 3–6 days')",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC2816264 (Karam SM 2010, World J Gastroenterol 16(5):538–546, citing Stevens et al.: surface/pit mucous cells turnover about 3 d; neck cells about 1 week)",
+  "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=112305 (BioNumbers 112305: mouse pit cells turn over in about 3 days; Karam 1999 Front Biosci)",
+  "https://www.ncbi.nlm.nih.gov/books/NBK535425/ (StatPearls 'Physiology, Stomach': gastric content pH about 1.0; mucus is a barrier to the acid; foveolar cells secrete mucus and bicarbonate)",
+  "https://www.msdmanuals.com/professional/gastrointestinal-disorders/gastritis-and-peptic-ulcer-disease/overview-of-acid-secretion (MSD Manual: mucus + bicarbonate create a pH gradient from acidic lumen to neutral mucosa; mucus slows acid and pepsin)",
+  "https://www.livescience.com/health/why-doesnt-stomach-acid-burn-through-our-stomachs (Live Science: alkaline, bicarbonate-rich mucus buffers the acid and is continually renewed)",
+  "https://www.mayoclinic.org/healthy-lifestyle/nutrition-and-healthy-eating/expert-answers/food-safety/faq-20058500 (Mayo Clinic, citing USDA: leftovers keep 3–4 days in the refrigerator)"
+ ],
+ "disclaimer": "⚠️ Don't try this. (card: Don't try this: eat leftovers within 3–4 days (USDA).)",
+ "qa": {
+  "duration_s": 15.0,
+  "resolution": "1080x1920",
+  "video": "H.264 High yuv420p, 24 fps (360 frames), faststart",
+  "audio": "AAC LC 128k 48 kHz stereo",
+  "max_1s_video_mbps": 2.79,
+  "loudness_lufs": -14.1,
+  "true_peak_dbfs": -1.8,
+  "loop_raw_frame_diff": 5e-05,
+  "frames_inspected": [
+   "0.3",
+   "1.7",
+   "2.9",
+   "4.2",
+   "6.25",
+   "7.9",
+   "9.6",
+   "10.8",
+   "12.5",
+   "13.75",
+   "14.4",
+   "14.96 (comp 359)"
+  ],
+  "hook": "verdict ends 1.82 s; title readable at 0.3 s; E22 hand + bowl in frame from frame 0",
+  "render": "360 frames in ~37 min (2 processes, ~12.3 s/frame each, bpy 5.3.1)",
+  "sha256": "50b3b1ee1c611879de56692b0480715bb10e8271ab6b83238582a3f8768f3f0d"
+ }
+}

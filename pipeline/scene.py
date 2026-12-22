@@ -1,4 +1,4 @@
-"""The Impossible Lab #46 - others hear your recorded voice (N17, W-lane, E29 care-stake r2).
+"""The Impossible Lab #47 - your stomach lining is days old (N18, W-lane, E29 care-stake r3).
 Usage: python3 scene.py [start end [step]] | [f1,f2,...] | [f]  [--force]   (no args = all frames)
 """
 import bpy, addon_utils, math, random, sys, os, json, time
@@ -161,34 +161,37 @@ def open_cyl(loc, r, d, m, name, thick=0.006, verts=40):
 def alpha(m, a): bsdf(m).inputs["Alpha"].default_value = a; return m
 def alpha(m, a): bsdf(m).inputs["Alpha"].default_value = a; return m
 
-# ================= episode 46: others hear your recorded voice (N17, W-lane, E29 r2) =================
-# Hook: living room, mom on the sofa; YOUR hand holds a phone playing your voice (E22, camera-space).
-# L2-L3: coronal head cut-away, two paths to the inner ear: AIR (amber, around the outside into the ear canal) and BONE (blue, through the skull).
-# L4: bar chart low -> high notes, blue bone part boosts only the low bars ("deeper"). L5: amber rings travel to mom's ear, "AIR ONLY".
-# L6-L7: back to the hook framing, "THE VOICE SHE KNOWS". Loop to frame 0.
-M_KWALL = mat("kwall", (0.42, 0.36, 0.30), 0.85); M_SOFA = mat("sofa", (0.20, 0.28, 0.45), 0.8); M_FLOOR = mat("floor", (0.30, 0.20, 0.12), 0.5)
-M_NWIN = mat("nwin", (0.10, 0.18, 0.40), 0.5, 0, (0.08, 0.16, 0.45), 1.0); M_LAMP = mat("lamp", (1.0, 0.8, 0.5), 0.5, 0, (1.0, 0.7, 0.35), 3.0)
-M_DKG = mat("dkg", (0.03, 0.035, 0.045), 0.5); M_PANTS = mat("pants", (0.16, 0.14, 0.12), 0.8)
+# ================= episode 47: your stomach lining is days old (N18, W-lane, E29 r3) =================
+# Hook: kitchen, dad eating stew at the table; YOUR hand holds a bowl of stew (E22, camera-space).
+# L2-L3: stomach cut-away: green acid pool dissolving meat cubes; acid dots bounce off the white mucus layer.
+# L4-L5: macro of the surface lining: worn cells shed upward, new cells grow from the base, DAY 1..6 counter.
+# L6: open fridge, pot of stew labelled 7 DAYS. L7: back to the hook framing, "LINING: 3-6 DAYS OLD". Loop to frame 0.
+M_KWALL = mat("kwall", (0.50, 0.42, 0.32), 0.85); M_FLOOR = mat("floor", (0.30, 0.20, 0.12), 0.5)
+M_WOOD = mat("wood", (0.36, 0.22, 0.11), 0.55); M_DKG = mat("dkg", (0.03, 0.035, 0.045), 0.5); M_PANTS = mat("pants", (0.16, 0.14, 0.12), 0.8)
 M_SKIN = mat("skin", (0.62, 0.40, 0.27), 0.55); M_SKIN2 = mat("skin2", (0.50, 0.30, 0.19), 0.55)
-M_TOP = mat("top", (0.55, 0.20, 0.32), 0.7); M_HAIR = mat("hair", (0.18, 0.10, 0.06), 0.3); M_EYE = mat("eye", (0.02, 0.02, 0.02), 0.3)
-M_SLEEVE = mat("sleeve", (0.10, 0.30, 0.55), 0.7); M_PHONE = mat("phone", (0.02, 0.02, 0.025), 0.3, 0.6)
-M_SCREEN = mat("screen", (0.02, 0.04, 0.08), 0.3, 0, (0.03, 0.06, 0.14), 1.0)
+M_TOP = mat("top", (0.12, 0.32, 0.30), 0.7); M_HAIR = mat("hair", (0.14, 0.10, 0.08), 0.4); M_EYE = mat("eye", (0.02, 0.02, 0.02), 0.3)
+M_SLEEVE = mat("sleeve", (0.10, 0.30, 0.55), 0.7)
+M_BOWL = mat("bowl", (0.85, 0.82, 0.76), 0.3); M_STEW = mat("stew", (0.42, 0.18, 0.06), 0.35); M_CARROT = mat("carrot", (0.95, 0.38, 0.05), 0.4)
+M_FRIDGE = mat("fridge", (0.88, 0.89, 0.90), 0.3); M_FIN = mat("fin", (0.9, 0.95, 1.0), 0.5, 0, (0.85, 0.92, 1.0), 1.2)
+M_POT = mat("pot", (0.55, 0.57, 0.60), 0.25, 0.9)
 M_WHITE = mat("lblw", (1, 1, 1), 0.4, 0, (1, 1, 1), 2.5); M_AMB = mat("lbla", (1.0, 0.36, 0.01), 0.4, 0, (1.0, 0.30, 0.0), 1.0)
-M_BLU = mat("lblb", (0.4, 0.7, 1.0), 0.4, 0, (0.0, 0.22, 1.0), 1.0); M_PLATE = mat("plate", (0.012, 0.016, 0.028), 0.9)
-M_COLD = mat("cold", (0.02, 0.05, 0.12), 0.9)
-M_SEC = mat("sec", (0.80, 0.50, 0.42), 0.6); M_BONE = mat("bonem", (0.92, 0.86, 0.72), 0.5); M_BRAIN = mat("brain", (0.70, 0.45, 0.52), 0.6)
-M_CANAL = mat("canal", (0.10, 0.04, 0.04), 0.8); M_COCH = mat("coch", (0.95, 0.80, 0.80), 0.4, 0, (1.0, 0.75, 0.75), 0.4)
-M_SRC = mat("src", (1.0, 0.9, 0.6), 0.4, 0, (1.0, 0.85, 0.5), 2.0)
-M_FLAKE = mat("flake", (0.95, 0.97, 1.0), 0.4, 0, (0.9, 0.95, 1.0), 0.8)
+M_PINKL = mat("lblp", (1.0, 0.6, 0.7), 0.4, 0, (1.0, 0.25, 0.40), 1.0); M_GRAYL = mat("lblg", (0.6, 0.6, 0.6), 0.4, 0, (0.45, 0.45, 0.45), 1.0)
+M_PLATE = mat("plate", (0.012, 0.016, 0.028), 0.9); M_COLD = mat("cold", (0.05, 0.03, 0.04), 0.9)
+M_WALL = mat("swall", (0.45, 0.08, 0.10), 0.6); M_LIN = mat("lining", (0.85, 0.42, 0.48), 0.5)
+M_MUC = mat("mucus", (0.92, 0.94, 0.96), 0.3, 0, (0.75, 0.85, 0.95), 0.35); M_CAV = mat("cav", (0.10, 0.03, 0.04), 0.8)
+M_ACID = mat("acid", (0.45, 0.85, 0.10), 0.2, 0, (0.30, 0.85, 0.0), 0.6); M_ADOT = mat("adot", (0.5, 1.0, 0.2), 0.3, 0, (0.35, 1.0, 0.0), 1.0)
+M_ACIDL = mat("acidl", (0.5, 1.0, 0.2), 0.4, 0, (0.25, 0.9, 0.0), 1.0)
+M_MEAT = mat("meat", (0.40, 0.16, 0.08), 0.6); M_CELL = mat("cell", (0.88, 0.45, 0.52), 0.5); M_NUC = mat("nuc", (0.35, 0.10, 0.30), 0.5)
+M_WORN = mat("worn", (0.45, 0.40, 0.40), 0.8); M_BASE = mat("basem", (0.40, 0.07, 0.09), 0.6)
+M_NEW = mat("newc", (1.0, 0.55, 0.62), 0.45, 0, (1.0, 0.35, 0.45), 0.25)
 
 world = bpy.data.worlds.new("w"); S.world = world; world.use_nodes = True
-WBG = world.node_tree.nodes["Background"]; WBG.inputs[0].default_value = (0.30, 0.33, 0.40, 1); WBG.inputs[1].default_value = 0.45
+WBG = world.node_tree.nodes["Background"]; WBG.inputs[0].default_value = (0.33, 0.33, 0.36, 1); WBG.inputs[1].default_value = 0.45
 S.view_settings.exposure = 0.55
 
 # ---------- timing ----------
 t2, t3, t4, t5, t6, t7 = (L[i]["start"] for i in range(2, 8)); tc = CARD_START; T_LOOP = tc + 0.45
-C2, C4, C5, C6 = t2 - 0.08, t4 - 0.08, t5 - 0.08, t6 - 0.08
-TB = t3 + 0.72   # "...and through your skull"
+C2, C4, C6, C7 = t2 - 0.08, t4 - 0.08, t6 - 0.08, t7 - 0.08
 
 def el_(loc, sc, m, name, parent, seg=24): o = sphere(loc, 1.0, m, name, parent, seg); o.scale = sc; return o
 def bar(loc, size, m, name, parent=None, centered=False):   # x/y baked, z unit-height from the origin: vis(o, on, f, (1, 1, h)) sets the height
@@ -197,150 +200,187 @@ def bar(loc, size, m, name, parent=None, centered=False):   # x/y baked, z unit-
     fs = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)]
     me = bpy.data.meshes.new(name); me.from_pydata(vs, [], fs); me.update()
     o = bpy.data.objects.new(name, me); S.collection.objects.link(o); o.location = loc; return link(o, m, parent)
-
-# ---------- living room (x = 0) ----------
-LR = empty("lr")
-box((0, 0.75, 1.5), (4, 0.06, 3.0), M_KWALL, "lwall", LR); box((0, 0, -0.02), (4, 3, 0.04), M_FLOOR, "lfloor", LR)
-box((0.62, 0.70, 1.45), (0.60, 0.04, 0.55), M_NWIN, "lwin", LR); box((0.62, 0.68, 1.45), (0.03, 0.03, 0.55), M_DKG, "lwb", LR); box((0.62, 0.68, 1.45), (0.60, 0.03, 0.03), M_DKG, "lwb", LR)
-for k in range(10): sphere((0.37 + 0.5 * random.random(), 0.66, 1.20 + 0.5 * random.random()), 0.010, M_FLAKE, "wflake", LR, 6)
-box((0, 0.42, 0.25), (1.50, 0.40, 0.50), M_SOFA, "sofab", LR); box((0, 0.62, 0.62), (1.50, 0.12, 0.55), M_SOFA, "sofabk", LR)
-for sx in (-1, 1): box((sx * 0.80, 0.40, 0.42), (0.12, 0.46, 0.34), M_SOFA, "arm", LR)
-cyl((-0.95, 0.45, 0.75), 0.015, 1.5, M_DKG, "lampst", parent=LR); sphere((-0.95, 0.45, 1.55), 0.12, M_LAMP, "lampsh", LR, 16)
-MX = -0.12
-MOM = empty("mom", (MX, 0.30, 0.50), LR)
-el_((0, 0, 0.26), (0.16, 0.12, 0.26), M_TOP, "ptor", MOM, 20); el_((0, 0, 0.64), (0.10, 0.11, 0.12), M_SKIN, "phead", MOM, 24)
-el_((0, 0.035, 0.68), (0.108, 0.112, 0.108), M_HAIR, "phair", MOM, 24); el_((0, 0.06, 0.58), (0.10, 0.06, 0.12), M_HAIR, "phair2", MOM, 16)
-for sx in (-1, 1):
-    sphere((sx * 0.036, -0.10, 0.655), 0.012, M_EYE, "peye", MOM, 8)
-    el_((sx * 0.100, 0.0, 0.635), (0.014, 0.020, 0.028), M_SKIN, "pear", MOM, 12)
-    cyl_between((sx * 0.08, -0.02, 0.0), (sx * 0.08, -0.36, 0.0), 0.055, M_PANTS, MOM, "pleg", True, 10)
-    cyl_between((sx * 0.08, -0.36, 0.0), (sx * 0.08, -0.38, -0.42), 0.045, M_PANTS, MOM, "pshin", True, 10)
-    cyl_between((sx * 0.17, 0, 0.44), (sx * 0.19, -0.10, 0.20), 0.042, M_TOP, MOM, "parm", True, 10)
-    cyl_between((sx * 0.19, -0.10, 0.20), (sx * 0.08, -0.26, 0.10), 0.034, M_SKIN, MOM, "pfarm", True, 10)
-for k in range(5):
-    a, b = -0.026 + k * 0.0104, -0.026 + (k + 1) * 0.0104; zf = lambda x: 0.585 + 9.0 * x * x
-    cyl_between((a, -0.098, zf(a)), (b, -0.098, zf(b)), 0.0045, M_EYE, MOM, "mouth", False, 6)
-RINGS = []
-for k in range(5):
-    bpy.ops.mesh.primitive_torus_add(major_radius=1.0, minor_radius=0.07, major_segments=32, minor_segments=8, location=(0, 0, -50))
-    o = bpy.context.object; o.name = "ring"; bpy.ops.object.shade_smooth(); link(o, M_AMB); noshadow(o); RINGS.append((o, k / 5))
-R_A, R_B = V((0.75, -1.40, 1.12)), V((MX + 0.09, 0.28, 1.14))
-for o, _ in RINGS: o.rotation_mode = "QUATERNION"; o.rotation_quaternion = (R_B - R_A).to_track_quat("Z", "Y")
-L_AIR2 = label("AIR ONLY", (MX + 0.02, 0.05, 1.37), 0.062, M_AMB)
-L_KNOW = label("THE VOICE SHE KNOWS", (MX, 0.05, 1.45), 0.060, M_AMB)
-
-# ---------- head cut-away (x = 20), coronal section through the ears ----------
-HX, HY = 20.0, 0.0
-def half_ell(name, c, r, m, seg=48):
-    bpy.ops.mesh.primitive_uv_sphere_add(segments=seg, ring_count=seg // 2, radius=1.0, location=(0, 0, 0)); o = bpy.context.object; o.name = name
-    o.scale = r; bpy.ops.object.transform_apply(scale=True)
-    bm = bmesh.new(); bm.from_mesh(o.data)
-    res = bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, 0), plane_no=(0, 1, 0), clear_inner=True)
-    cut = [e for e in res["geom_cut"] if isinstance(e, bmesh.types.BMEdge)]
-    bmesh.ops.contextual_create(bm, geom=cut); bm.to_mesh(o.data); bm.free()
-    o.location = c; return link(o, m)
-HD = empty("hd")
-half_ell("skin", (HX, 0.0, 1.28), (0.33, 0.36, 0.42), M_SEC).parent = HD
-half_ell("skull", (HX, -0.003, 1.29), (0.28, 0.32, 0.36), M_BONE).parent = HD
-half_ell("brain", (HX, -0.006, 1.41), (0.22, 0.27, 0.24), M_BRAIN).parent = HD
-box((HX, 0.105, 0.78), (0.26, 0.20, 0.44), M_SEC, "neck", HD)
-for sx in (-1, 1):
-    el_((HX + sx * 0.345, 0.03, 1.16), (0.035, 0.05, 0.075), M_SEC, "outear", HD, 16)
-    box((HX + sx * 0.275, -0.009, 1.16), (0.12, 0.004, 0.032), M_CANAL, "canal", HD)
-    for j, rr in enumerate((0.030, 0.019, 0.009)):
-        bpy.ops.mesh.primitive_torus_add(major_radius=rr, minor_radius=0.0055, location=(HX + sx * 0.195, -0.012, 1.16), rotation=(math.radians(90), 0, 0))
-        o = bpy.context.object; o.name = "coch"; link(o, M_COCH, HD)
-SRC = sphere((HX, -0.015, 0.98), 0.030, M_SRC, "src", HD, 16); noshadow(SRC)
-def bez(p0, p1, p2, s): return p0 * (1 - s) ** 2 + p1 * 2 * s * (1 - s) + p2 * s * s
-def air_path(sx, s):
-    if s < 0.78: return bez(V((HX + sx * 0.05, -0.07, 0.96)), V((HX + sx * 0.62, -0.07, 0.86)), V((HX + sx * 0.40, -0.07, 1.16)), s / 0.78)
-    return V((HX + sx * 0.40, -0.012, 1.16)).lerp(V((HX + sx * 0.215, -0.012, 1.16)), (s - 0.78) / 0.22)
-def bone_path(sx, s): return bez(V((HX + sx * 0.03, -0.014, 0.99)), V((HX + sx * 0.24, -0.014, 0.98)), V((HX + sx * 0.195, -0.014, 1.16)), s)
-ADOT = [(sphere((0, 0, 0), 1.0, M_AMB, "adot", None, 10), sx, k / 9) for sx in (-1, 1) for k in range(9)]
-BDOT = [(sphere((0, 0, 0), 1.0, M_BLU, "bdot", None, 10), sx, k / 7) for sx in (-1, 1) for k in range(7)]
-for o, *_ in ADOT + BDOT: noshadow(o)
-L_AIR = label("AIR", (HX - 0.47, -0.10, 1.50), 0.080, M_AMB); L_BONE = label("BONE", (HX + 0.45, -0.10, 1.50), 0.080, M_BLU)
-noshadow(box((HX, 0.6, 1.3), (6, 0.05, 6), M_COLD, "hback", HD))
-
-# ---------- low/high bars (x = 40) ----------
-BZ = empty("bz"); noshadow(box((40, 0.5, 1.3), (6, 0.05, 6), M_COLD, "bback", BZ))
-AIRH = [0.30, 0.32, 0.34, 0.34, 0.32, 0.30]; BONEH = [0.34, 0.27, 0.18, 0.08, 0.03, 0.0]
-BARS = []
-for k in range(6):
-    x = 39.65 + 0.14 * k
-    a = bar((x, 0, 0.80), (0.10, 0.10, AIRH[k]), M_AMB, "abar", BZ); b = bar((x, 0, 0.80 + AIRH[k]), (0.10, 0.10, 1.0), M_BLU, "bbar")
-    BARS.append((b, BONEH[k]))
-L_LOW = label("LOW", (39.72, -0.10, 0.90), 0.055, M_WHITE); L_HIGH = label("HIGH", (40.28, -0.10, 0.90), 0.055, M_WHITE)
-L_AIRB = label("AIR", (40.32, -0.10, 1.24), 0.050, M_AMB); L_BONEB = label("+ BONE", (40.30, -0.10, 1.36), 0.050, M_BLU)
 def plate(o):
     bpy.context.view_layer.update(); bb = [V(c) for c in o.bound_box]; x0, x1 = min(b.x for b in bb), max(b.x for b in bb); y0, y1 = min(b.y for b in bb), max(b.y for b in bb); p = o.data.size * 0.30
     noshadow(box(((x0 + x1) / 2, (y0 + y1) / 2, -0.012), (x1 - x0 + 2 * p, y1 - y0 + 2 * p, 0.004), M_PLATE, "plate", o))
-for o in (L_AIR2, L_KNOW, L_AIR, L_BONE, L_LOW, L_HIGH, L_AIRB, L_BONEB): plate(o)
+
+# ---------- kitchen (x = 0) ----------
+KT = empty("kt")
+box((0, 0.75, 1.5), (4, 0.06, 3.0), M_KWALL, "kwall", KT); box((0, 0, -0.02), (4, 3, 0.04), M_FLOOR, "kfloor", KT)
+box((-0.55, 0.71, 1.55), (0.50, 0.04, 0.45), mat("kwin", (0.55, 0.70, 0.85), 0.5, 0, (0.55, 0.72, 0.95), 0.8), "kwin", KT)
+box((0, -0.05, 0.74), (1.0, 0.55, 0.04), M_WOOD, "ttop", KT)
+for sx in (-1, 1):
+    for sy in (-1, 1): box((sx * 0.44, -0.05 + sy * 0.22, 0.36), (0.04, 0.04, 0.72), M_WOOD, "tleg", KT)
+MX = -0.10
+box((MX, 0.55, 0.75), (0.42, 0.05, 0.70), M_WOOD, "chairbk", KT); box((MX, 0.40, 0.44), (0.42, 0.36, 0.04), M_WOOD, "chairs", KT)
+DAD = empty("dad", (MX, 0.38, 0.50), KT)
+el_((0, 0, 0.26), (0.18, 0.13, 0.27), M_TOP, "dtor", DAD, 20); el_((0, 0, 0.64), (0.10, 0.11, 0.12), M_SKIN, "dhead", DAD, 24)
+el_((0, 0.02, 0.69), (0.104, 0.108, 0.085), M_HAIR, "dhair", DAD, 24)
+for sx in (-1, 1):
+    sphere((sx * 0.036, -0.10, 0.655), 0.012, M_EYE, "deye", DAD, 8)
+    cyl_between((sx * 0.060, -0.101, 0.690), (sx * 0.018, -0.104, 0.693), 0.005, M_HAIR, DAD, "brow", False, 6)
+    el_((sx * 0.100, 0.0, 0.635), (0.014, 0.020, 0.028), M_SKIN, "dear", DAD, 12)
+    cyl_between((sx * 0.19, 0, 0.44), (sx * 0.22, -0.16, 0.25), 0.045, M_TOP, DAD, "darm", True, 10)
+    cyl_between((sx * 0.22, -0.16, 0.25), (sx * 0.10, -0.33, 0.27), 0.036, M_SKIN, DAD, "dfarm", True, 10)
+for k in range(5):
+    a, b = -0.026 + k * 0.0104, -0.026 + (k + 1) * 0.0104; zf = lambda x: 0.585 + 9.0 * x * x
+    cyl_between((a, -0.098, zf(a)), (b, -0.098, zf(b)), 0.0045, M_EYE, DAD, "mouth", False, 6)
+open_cyl((MX, -0.12, 0.79), 0.085, 0.07, M_BOWL, "dbowl", 0.006, 32).parent = KT
+cyl((MX, -0.12, 0.805), 0.078, 0.01, M_STEW, "dstew", parent=KT)
+for k in range(4): box((MX - 0.04 + 0.027 * k, -0.12 + 0.02 * math.sin(k * 2), 0.815), (0.018, 0.018, 0.012), M_CARROT, "dcar", KT)
+cyl_between((MX + 0.05, -0.14, 0.81), (MX + 0.12, -0.22, 0.88), 0.006, M_POT, KT, "spoon", True, 8)
+# fridge (open shell) to the right, out of the hook frame
+FX, FY = 0.98, 0.38; FW, FD, FH = 0.62, 0.60, 1.75
+box((FX, FY + FD / 2 - 0.02, FH / 2), (FW, 0.04, FH), M_FIN, "fback", KT)
+for sx in (-1, 1): box((FX + sx * (FW / 2 - 0.02), FY, FH / 2), (0.04, FD, FH), M_FRIDGE, "fside", KT)
+box((FX, FY, FH - 0.02), (FW, FD, 0.04), M_FRIDGE, "ftop", KT); box((FX, FY, 0.06), (FW, FD, 0.12), M_FRIDGE, "fbot", KT)
+for z in (0.75, 1.15): box((FX, FY, z), (FW - 0.06, FD - 0.06, 0.015), mat("shelf", (0.8, 0.9, 1.0), 0.1, 0, (0.7, 0.85, 1.0), 0.4), "shelf", KT)
+DOOR = empty("door", (FX + FW / 2, FY - FD / 2, 0), KT); DOOR.rotation_euler = (0, 0, math.radians(-105))
+box((-FW / 2, -0.03, FH / 2), (FW, 0.05, FH), M_FRIDGE, "fdoor", DOOR)
+POTC = V((FX - 0.02, FY - 0.08, 1.16))
+cyl(POTC + V((0, 0, 0.075)), 0.12, 0.15, M_POT, "pot", parent=KT); cyl(POTC + V((0, 0, 0.155)), 0.125, 0.012, M_POT, "lid", parent=KT)
+sphere(POTC + V((0, 0, 0.17)), 0.015, M_DKG, "knob", KT, 10)
+box((FX + 0.17, FY - 0.10, 0.95), (0.08, 0.08, 0.38), mat("jug", (0.95, 0.95, 0.92), 0.4), "jug", KT)
+L_STEW = label("STEW · 7 DAYS", (POTC.x, POTC.y - 0.14, POTC.z + 0.075), 0.040, M_AMB)
+L_LIN = label("STOMACH LINING: 3–6 DAYS", (MX, -0.10, 1.38), 0.068, M_PINKL)
+
+# ---------- stomach cut-away (x = 20) ----------
+SX, SZ = 20.0, 1.22
+ROT = math.radians(28)
+def half_ell(name, c, r, m, zcut=None, seg=48):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=seg, ring_count=seg // 2, radius=1.0, location=(0, 0, 0)); o = bpy.context.object; o.name = name
+    o.scale = r; bpy.ops.object.transform_apply(scale=True)
+    bm = bmesh.new(); bm.from_mesh(o.data)
+    from mathutils import Matrix
+    bmesh.ops.rotate(bm, verts=bm.verts, cent=(0, 0, 0), matrix=Matrix.Rotation(ROT, 3, "Y"))
+    res = bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, 0), plane_no=(0, 1, 0), clear_inner=True)
+    cut = [e for e in res["geom_cut"] if isinstance(e, bmesh.types.BMEdge)]
+    bmesh.ops.contextual_create(bm, geom=cut)
+    if zcut is not None:
+        bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, zcut), plane_no=(0, 0, 1), clear_outer=True)
+    bm.to_mesh(o.data); bm.free()
+    o.location = c; return link(o, m)
+SR = V((0.40, 0.30, 0.56))
+ST = empty("st")
+for nm, k, dy, m in (("wall", 1.0, 0.0, M_WALL), ("lin", 0.88, -0.003, M_LIN), ("muc", 0.82, -0.006, M_MUC), ("cav", 0.77, -0.009, M_CAV)):
+    half_ell(nm, (SX, dy, SZ), tuple(SR * k), m).parent = ST
+ACIDZ = -0.12
+half_ell("acid", (SX, -0.012, SZ), tuple(SR * 0.77), M_ACID, zcut=ACIDZ).parent = ST
+cyl_between((SX - 0.12, 0.0, SZ + 0.50), (SX - 0.30, 0.0, SZ + 0.85), 0.07, M_WALL, ST, "esoph", False, 16)
+cyl_between((SX + 0.22, 0.0, SZ - 0.40), (SX + 0.42, 0.0, SZ - 0.55), 0.06, M_WALL, ST, "duod", False, 16)
+noshadow(box((SX, 0.5, 1.3), (6, 0.05, 6), M_COLD, "sback", ST))
+MEAT = []
+for k in range(5):
+    p = V((SX - 0.16 + 0.08 * k, -0.04, SZ + ACIDZ - 0.05 - 0.05 * math.sin(k * 1.7)))
+    o = box((0, 0, 0), (1, 1, 1), M_MEAT, "meat"); o.location = p; o.rotation_euler = (0.3 * k, 0.5, 0.2 * k); MEAT.append((o, p, 0.055 - 0.004 * k))
+# acid dots: from inside the acid towards the wall, bounced back at the mucus
+DIRS = [V((math.cos(a), 0, math.sin(a))) for a in [math.radians(x) for x in (200, 225, 250, 275, 300, 325, 345, 185, 160)]]
+def ell_r(d):  # radius of the cavity ellipse (rotated) along direction d in the xz plane
+    c, s = math.cos(-ROT), math.sin(-ROT); x, z = d.x * c + d.z * s, -d.x * s + d.z * c
+    return 1.0 / math.sqrt((x / (SR.x * 0.77)) ** 2 + (z / (SR.z * 0.77)) ** 2)
+ADOT = [(sphere((0, 0, 0), 1.0, M_ADOT, "adot", None, 10), d, k / 9) for k, d in enumerate(DIRS)]
+for o, *_ in ADOT: noshadow(o)
+L_ACID = label("ACID", (SX + 0.05, -0.12, SZ + 0.12), 0.075, M_ACIDL)
+L_MUC = label("MUCUS", (SX - 0.02, -0.12, SZ + 0.30), 0.065, M_WHITE)
+
+# ---------- lining macro (x = 40) ----------
+CZ0 = 1.08; CH = 0.30; NC = 9; CW = 0.072
+CL = empty("cl")
+noshadow(box((40, 0.40, 1.3), (6, 0.05, 6), mat("lumen", (0.10, 0.22, 0.04), 0.9, 0, (0.10, 0.30, 0.02), 0.15), "lback", CL))
+box((40, 0, CZ0 - 0.03), (NC * CW + 0.10, 0.12, 0.06), M_BASE, "basem", CL)
+box((40, 0, CZ0 - 0.30), (NC * CW + 0.10, 0.12, 0.48), M_WALL, "subm", CL)
+MUCB = bar((40, 0, CZ0 + CH + 0.005), (NC * CW + 0.10, 0.11, 0.06), M_MUC, "mucb", CL)
+OLD, WORN, NEW = [], [], []
+order = [4, 1, 7, 2, 6, 0, 8, 3, 5]
+for k in range(NC):
+    x = 40 - (NC - 1) / 2 * CW + k * CW
+    o = bar((x, 0, CZ0), (CW - 0.006, 0.09, CH), M_CELL, "cell", CL); sphere((0, -0.046, 0.07), 0.016, M_NUC, "nuc", o, 10)
+    w = bar((x, 0, CZ0), (CW - 0.006, 0.09, CH), M_WORN, "worn")
+    n = bar((x, 0, CZ0), (CW - 0.006, 0.09, 1.0), M_NEW, "newc")
+    OLD.append(o); WORN.append(w); NEW.append(n)
+GDOT = [sphere((40 - 0.30 + 0.6 * random.random(), -0.06, CZ0 + CH + 0.10 + 0.18 * random.random()), 0.010, M_ADOT, "gdot", CL, 8) for _ in range(14)]
+L_WORN = label("WORN OUT", (40, -0.08, 1.56), 0.060, M_GRAYL)
+L_DAY = label("DAY 1", (40, -0.08, 1.56), 0.075, M_PINKL)
+L_NEWC = label("NEW CELLS", (40, -0.08, 1.47), 0.050, M_WHITE)
+L_MUC2 = label("MUCUS", (40 + 0.27, -0.08, CZ0 + CH + 0.035), 0.030, M_DKG)
+for o in (L_STEW, L_LIN, L_ACID, L_MUC, L_WORN, L_DAY, L_NEWC): plate(o)
+
+def _day(scene, *a):
+    t = scene.frame_current / FPS
+    d = 1 + int(5.999 * max(0.0, min(1.0, (t - t5 - 0.15) / (t6 - 0.35 - t5 - 0.15))))
+    L_DAY.data.body = f"DAY {d}"
+bpy.app.handlers.frame_change_pre.append(_day)
 
 # ---------- lights ----------
 def area(name, loc, rot, e, size, col):
     o = bpy.data.objects.new(name, bpy.data.lights.new(name, "AREA")); o.data.energy = e; o.data.size = size; o.data.color = col
     o.location = loc; o.rotation_euler = [math.radians(a) for a in rot]; S.collection.objects.link(o); return o
-area("lkey", (-0.8, -2.2, 2.6), (55, 0, -25), 150, 1.8, (1.0, 0.88, 0.72)); area("lfill", (1.2, -2.0, 1.4), (80, 0, 30), 45, 1.6, (0.8, 0.88, 1.0))
-area("hkey", (19.4, -2.2, 2.6), (50, 0, -15), 90, 1.8, (1.0, 0.96, 0.92)); area("bkey", (39.4, -2.0, 2.6), (50, 0, -15), 60, 1.6, (1.0, 0.96, 0.92))
+area("lkey", (-0.8, -2.2, 2.6), (55, 0, -25), 150, 1.8, (1.0, 0.88, 0.72)); area("lfill", (1.4, -2.0, 1.4), (80, 0, 30), 55, 1.6, (0.8, 0.88, 1.0))
+area("skey", (19.4, -2.2, 2.6), (50, 0, -15), 80, 1.8, (1.0, 0.96, 0.92)); area("ckey", (39.4, -2.0, 2.6), (50, 0, -15), 70, 1.6, (1.0, 0.96, 0.92))
 
-# ---------- camera + your hand holding the phone (camera space, E22) ----------
+# ---------- camera + your hand holding a bowl of stew (camera space, E22) ----------
 cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); S.collection.objects.link(cam); S.camera = cam
 cam.data.sensor_fit = "VERTICAL"; cam.data.sensor_height = 24; cam.data.clip_end = 60; cam.data.clip_start = 0.05; cam.data.lens = 35
 tgt = empty("tgt"); c = cam.constraints.new("TRACK_TO"); c.target = tgt; c.track_axis = "TRACK_NEGATIVE_Z"; c.up_axis = "UP_Y"
 HAND = empty("hand", (0, 0, 0), cam)
-PH = empty("ph", (0.100, 0.020, -0.85), HAND); PH.rotation_euler = (math.radians(-6), math.radians(-12), 0)
-box((0, 0, 0), (0.076, 0.156, 0.010), M_PHONE, "phbody", PH); box((0, 0, 0.0055), (0.068, 0.144, 0.002), M_SCREEN, "phscr", PH)
-WAVE = [bar((-0.028 + 0.007 * k, 0, 0.0068), (0.004, 0.004, 1.0), M_AMB, "wbar", PH, True) for k in range(9)]
-for o in WAVE: o.rotation_euler = (math.radians(-90), 0, 0)   # bars grow along the screen's +y
-bpy.ops.mesh.primitive_cone_add(vertices=3, radius1=0.010, depth=0.002, location=(0, -0.050, 0.007), rotation=(0, 0, math.radians(-90))); o = bpy.context.object; link(o, M_WHITE, PH)
-el_((0.030, -0.030, -0.022), (0.042, 0.062, 0.018), M_SKIN2, "palm", PH, 20)
-cyl_between((-0.043, -0.060, 0.000), (-0.044, 0.005, 0.010), 0.0115, M_SKIN2, PH, "thumb", True, 12)
+BW = empty("bw", (0.105, -0.150, -0.85), HAND); BW.rotation_euler = (math.radians(-58), 0, math.radians(8))
+open_cyl((0, 0, 0), 0.068, 0.050, M_BOWL, "pbowl", 0.005, 32).parent = BW
+cyl((0, 0, 0.012), 0.063, 0.008, M_STEW, "pstew", parent=BW)
+for k in range(5): box((-0.03 + 0.016 * k, 0.015 * math.sin(k * 2.3), 0.018), (0.013, 0.013, 0.008), M_CARROT, "pcar", BW)
+el_((0.0, 0.0, -0.036), (0.060, 0.050, 0.016), M_SKIN2, "palm", BW, 20)
 for k in range(3):
-    yk = -0.020 + 0.032 * k
-    cyl_between((0.045, yk, -0.012), (0.043, yk + 0.004, 0.009), 0.0105, M_SKIN2, PH, "fing", True, 10)
-FA0, FA1 = V((0.040, -0.080, -0.025)), V((0.30, -0.42, 0.06))
-cyl_between(FA0, FA1, 0.030, M_SKIN2, PH, "forearm", True, 16); cyl_between(FA0 + (FA1 - FA0) * 0.35, FA1, 0.044, M_SLEEVE, PH, "cuff", True, 16)
+    xk = -0.030 + 0.030 * k
+    cyl_between((xk, -0.045, -0.032), (xk + 0.004, -0.066, 0.004), 0.0105, M_SKIN2, BW, "fing", True, 10)
+cyl_between((-0.060, 0.010, -0.025), (-0.070, 0.020, 0.020), 0.0115, M_SKIN2, BW, "thumb", True, 12)
+FA0, FA1 = V((0.115, -0.170, -0.88)), V((0.36, -0.52, -0.80))
+cyl_between(FA0, FA1, 0.030, M_SKIN2, HAND, "forearm", True, 16); cyl_between(FA0 + (FA1 - FA0) * 0.35, FA1, 0.044, M_SLEEVE, HAND, "cuff", True, 16)
 
 # ---------- animation ----------
 for f in range(0, N + 1):
     t = f / FPS
-    hook = t < C2 or t >= C6; th = t if t < C2 else (t - DUR if t >= T_LOOP else t)
-    head = C2 <= t < C4; bars = C4 <= t < C5; air = C5 <= t < C6
-    room = hook or air
-    vis(LR, room, f); vis(HAND, hook, f)
-    for k, o in enumerate(WAVE):
-        h = 0.006 + 0.030 * abs(math.sin(th * 7.0 + k * 0.9)) * (0.6 + 0.4 * math.sin(th * 3.1 + k))
-        vis(o, hook, f, (1, 1, h))
-    for o, ph in RINGS:
-        q = ((t - C5) * 0.55 + ph) % 1.0; p = R_A.lerp(R_B, q); o.location = p; o.keyframe_insert("location", frame=f)
-        vis(o, air and t >= t5 + 0.05, f, (0.03 + 0.10 * q,) * 3)
-    vis(L_AIR2, air and t >= t5 + 0.45, f); vis(L_KNOW, hook and t >= t7 + 0.15 and t < tc, f)
-    # head
-    vis(HD, head, f); vis(SRC, head, f, (1 + 0.25 * math.sin(t * 25),) * 3)
-    for o, sx, ph in ADOT:
-        s = ((t - C2) * 0.75 + ph) % 1.0; o.location = air_path(sx, s); o.keyframe_insert("location", frame=f)
-        vis(o, head and (t < t3 or t >= t3), f, (0.020 if (t >= t3 and t < TB) or t < t3 else 0.014,) * 3)
-    for o, sx, ph in BDOT:
-        s = ((t - C2) * 0.75 + ph) % 1.0; o.location = bone_path(sx, s); o.keyframe_insert("location", frame=f)
-        vis(o, head, f, (0.024 if (t < t3 or t >= TB) else 0.013,) * 3)
-    vis(L_AIR, head and t >= t3, f); vis(L_BONE, head and t >= TB, f)
-    # bars
-    vis(BZ, bars, f); g = smooth((t - t4 - 0.25) / 0.8)
-    for b, hb in BARS: vis(b, bars and hb * g > 0.002, f, (1, 1, max(hb * g, 0.0001)))
-    vis(L_LOW, bars, f); vis(L_HIGH, bars, f); vis(L_AIRB, bars, f); vis(L_BONEB, bars and g > 0.3, f)
+    hook = t < C2 or t >= C7; stom = C2 <= t < C4; cells = C4 <= t < C6; fridge = C6 <= t < C7
+    vis(KT, hook or fridge, f); vis(HAND, hook, f)
+    vis(L_STEW, fridge and t >= t6 + 0.35, f); vis(L_LIN, hook and t >= t7 + 0.25 and t < tc, f)
+    # stomach
+    vis(ST, stom, f)
+    g = smooth((t - t2 - 0.2) / 1.3)
+    for o, p, s0 in MEAT:
+        o.location = p + V((0, 0, 0.012 * math.sin(t * 3 + p.x * 40))); o.keyframe_insert("location", frame=f)
+        vis(o, stom, f, (s0 * (1 - 0.6 * g),) * 3)
+    for o, d, ph in ADOT:
+        q = ((t - C2) * 0.9 + ph) % 1.0; tri = 1 - abs(2 * q - 1)   # out to the mucus and back
+        rr = ell_r(d) * (0.25 + 0.72 * tri)
+        o.location = V((SX, -0.05, SZ)) + d * rr; o.keyframe_insert("location", frame=f)
+        vis(o, stom and t >= t3 - 0.1, f, (0.016,) * 3)
+    vis(L_ACID, stom and t >= t2 + 0.25, f); vis(L_MUC, stom and t >= t3 + 0.30, f)
+    # lining macro
+    vis(CL, cells, f); vis(MUCB, cells, f, (1, 1, 1.0))
+    for rank, k in enumerate(order):
+        ts = t4 + 0.35 + rank * (t5 - t4 - 0.4) / NC          # shed time
+        tn = t5 + 0.15 + rank * (t6 - 0.35 - t5 - 0.15) / NC   # regrow time
+        o, w, n = OLD[k], WORN[k], NEW[k]
+        vis(o, cells and t < ts - 0.25, f)
+        u = (t - ts) / 0.9
+        w.location = V((o.location.x, 0, CZ0 + 0.45 * smooth(u))); w.keyframe_insert("location", frame=f)
+        vis(w, cells and ts - 0.25 <= t < ts + 0.9, f, (1, 1, max(0.0001, 1 - 0.7 * smooth(u))))
+        hgt = CH * smooth((t - tn) / 0.45)
+        vis(n, cells and t >= tn, f, (1, 1, max(hgt, 0.0001)))
+    vis(L_WORN, cells and t4 + 0.3 <= t < t5 - 0.05, f); vis(L_DAY, cells and t >= t5 + 0.05, f); vis(L_NEWC, cells and t >= t5 + 0.35, f)
+    vis(L_MUC2, cells, f)
+    for k, o in enumerate(GDOT):
+        o.location = V((o.location.x, -0.06, CZ0 + CH + 0.09 + 0.06 * abs(math.sin(t * 4 + k)))); o.keyframe_insert("location", frame=f)
 
 def shot(x, zc, height, lift=0.12, y=0.0): return (V((x, y - height / 0.6857, zc + lift)), V((x, y, zc)))
 H0 = shot(0.0, 1.00, 2.10, 0.15); H1 = shot(0.0, 1.02, 1.98, 0.15)
-K0, K1 = shot(20.0, 1.25, 2.30, 0.0), shot(20.0, 1.22, 2.15, 0.0)
-B0, B1 = shot(40.0, 1.08, 1.90, 0.0), shot(40.0, 1.10, 1.80, 0.0)
-A0 = (V((0.55, -2.55, 1.30)), V((-0.05, 0.10, 1.02))); A1 = (V((0.45, -2.35, 1.28)), V((-0.07, 0.10, 1.04)))
-SEG = [(0.0, C2, H0, H1), (C2, C4, K0, K1), (C4, C5, B0, B1), (C5, C6, A0, A1), (C6, T_LOOP, H1, H0), (T_LOOP, DUR + 0.01, H0, H0)]
+K0, K1 = shot(20.0, 1.36, 1.95, 0.0), shot(20.0, 1.34, 1.85, 0.0)
+B0, B1 = shot(40.0, 1.30, 1.50, 0.0), shot(40.0, 1.31, 1.40, 0.0)
+F0 = (V((0.62, -1.25, 1.40)), V((0.96, 0.25, 1.18))); F1 = (V((0.68, -1.05, 1.38)), V((0.96, 0.25, 1.19)))
+SEG = [(0.0, C2, H0, H1), (C2, C4, K0, K1), (C4, C6, B0, B1), (C6, C7, F0, F1), (C7, T_LOOP, H1, H0), (T_LOOP, DUR + 0.01, H0, H0)]
 for f in range(0, N + 1):
     t = f / FPS; sg = next((s for s in SEG if s[0] <= t < s[1]), SEG[-1]); u = smooth((t - sg[0]) / (sg[1] - sg[0]))
     cam.location = sg[2][0].lerp(sg[3][0], u); cam.keyframe_insert("location", frame=f); tgt.location = sg[2][1].lerp(sg[3][1], u); tgt.keyframe_insert("location", frame=f)
 
-json.dump({"t_loop": T_LOOP, "t_card": tc, "cuts": [C2, C4, C5, C6], "t": [t2, t3, t4, t5, t6, t7], "tb": TB}, open("/home/claude/reel/beats.json", "w"), indent=1)
+json.dump({"t_loop": T_LOOP, "t_card": tc, "cuts": [C2, C4, C6, C7], "t": [t2, t3, t4, t5, t6, t7], "tb": t5}, open("/home/claude/reel/beats.json", "w"), indent=1)
 for nm in os.environ.get("HIDE", "").split(","):
     for o in bpy.data.objects:
         if nm and o.name.startswith(nm): o.hide_render = True

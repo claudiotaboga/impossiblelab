@@ -1,0 +1,254 @@
+{
+ "lines": [
+  {
+   "i": 1,
+   "text": "Your stomach lining is days old.",
+   "start": 0.2,
+   "end": 1.822,
+   "dur": 1.622,
+   "words": [
+    {
+     "w": "Your",
+     "t": 0.249
+    },
+    {
+     "w": "stomach",
+     "t": 0.467
+    },
+    {
+     "w": "lining",
+     "t": 0.795
+    },
+    {
+     "w": "is",
+     "t": 1.086
+    },
+    {
+     "w": "days",
+     "t": 1.231
+    },
+    {
+     "w": "old.",
+     "t": 1.45
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "text": "Its acid breaks down meat.",
+   "start": 2.022,
+   "end": 3.376,
+   "dur": 1.354,
+   "words": [
+    {
+     "w": "Its",
+     "t": 2.063
+    },
+    {
+     "w": "acid",
+     "t": 2.246
+    },
+    {
+     "w": "breaks",
+     "t": 2.466
+    },
+    {
+     "w": "down",
+     "t": 2.759
+    },
+    {
+     "w": "meat.",
+     "t": 2.979
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "text": "Thick mucus keeps that acid off the wall.",
+   "start": 3.576,
+   "end": 5.564,
+   "dur": 1.988,
+   "words": [
+    {
+     "w": "Thick",
+     "t": 3.636
+    },
+    {
+     "w": "mucus",
+     "t": 3.882
+    },
+    {
+     "w": "keeps",
+     "t": 4.128
+    },
+    {
+     "w": "that",
+     "t": 4.374
+    },
+    {
+     "w": "acid",
+     "t": 4.585
+    },
+    {
+     "w": "off",
+     "t": 4.796
+    },
+    {
+     "w": "the",
+     "t": 4.972
+    },
+    {
+     "w": "wall.",
+     "t": 5.148
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "text": "But the surface cells still wear out fast,",
+   "start": 5.764,
+   "end": 7.69,
+   "dur": 1.926,
+   "words": [
+    {
+     "w": "But",
+     "t": 5.822
+    },
+    {
+     "w": "the",
+     "t": 5.989
+    },
+    {
+     "w": "surface",
+     "t": 6.156
+    },
+    {
+     "w": "cells",
+     "t": 6.457
+    },
+    {
+     "w": "still",
+     "t": 6.691
+    },
+    {
+     "w": "wear",
+     "t": 6.925
+    },
+    {
+     "w": "out",
+     "t": 7.126
+    },
+    {
+     "w": "fast,",
+     "t": 7.293
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "text": "so they're replaced every three to six days.",
+   "start": 7.89,
+   "end": 9.952,
+   "dur": 2.062,
+   "words": [
+    {
+     "w": "so",
+     "t": 7.952
+    },
+    {
+     "w": "they're",
+     "t": 8.092
+    },
+    {
+     "w": "replaced",
+     "t": 8.373
+    },
+    {
+     "w": "every",
+     "t": 8.725
+    },
+    {
+     "w": "three",
+     "t": 8.971
+    },
+    {
+     "w": "to",
+     "t": 9.217
+    },
+    {
+     "w": "six",
+     "t": 9.357
+    },
+    {
+     "w": "days.",
+     "t": 9.533
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "text": "Last week's stew in Dad's fridge?",
+   "start": 10.152,
+   "end": 11.636,
+   "dur": 1.484,
+   "words": [
+    {
+     "w": "Last",
+     "t": 10.197
+    },
+    {
+     "w": "week's",
+     "t": 10.401
+    },
+    {
+     "w": "stew",
+     "t": 10.64
+    },
+    {
+     "w": "in",
+     "t": 10.845
+    },
+    {
+     "w": "Dad's",
+     "t": 10.982
+    },
+    {
+     "w": "fridge?",
+     "t": 11.186
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "text": "Older than his stomach lining.",
+   "start": 11.836,
+   "end": 13.198,
+   "dur": 1.362,
+   "words": [
+    {
+     "w": "Older",
+     "t": 11.877
+    },
+    {
+     "w": "than",
+     "t": 12.108
+    },
+    {
+     "w": "his",
+     "t": 12.306
+    },
+    {
+     "w": "stomach",
+     "t": 12.47
+    },
+    {
+     "w": "lining.",
+     "t": 12.767
+    }
+   ]
+  }
+ ],
+ "card_start": 13.248000000000001,
+ "voice": "af_heart",
+ "speed": 1.1
+}

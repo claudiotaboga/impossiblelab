@@ -152,17 +152,16 @@ def pop(g=1.0, f=None):  # popcorn pop: short bright snap + small body
     n = int(0.09 * SR); tt = np.arange(n) / SR; f = f or rng.uniform(500, 1100)
     return (hp(rng.standard_normal(n), 1800) * np.exp(-tt * 90) * 0.9 + np.sin(2 * np.pi * f * tt) * np.exp(-tt * 60) * 0.6) * g
 # ---- episode 46 SFX: phone playback blips, air whooshes, low bone hum, bar rise, rings, payoff thud ----
-c2, c4, c5, c6 = B["cuts"]; t2, t3, t4, t5, t6, t7 = B["t"]; TL = B["t_loop"]; TB = B["tb"]
-def hum(dur, f=95):  # low bone-conduction hum
-    n = int(dur * SR); tt = np.arange(n) / SR
-    return (np.sin(2 * np.pi * f * tt) + 0.4 * np.sin(4 * np.pi * f * tt)) * np.sin(np.linspace(0, np.pi, n)) ** 1.2
-for k in range(6): put(sfx, beep(1200 + 150 * (k % 3), 0.04), 0.15 + 0.22 * k, 0.05)
-for k in range(4): put(sfx, beep(1200 + 150 * (k % 3), 0.04), TL + 0.15 + 0.22 * k, 0.05)
-put(sfx, whoosh(0.9, 400, 2500), t3 - 0.05, 0.10); put(sfx, hum(1.4), TB - 0.05, 0.22)
-counter(t4 + 0.25, t4 + 1.05, 8, 500, 300, 0.07); put(sfx, hum(2.0, 80), t4 + 0.3, 0.18)
-for k in range(4): put(sfx, whoosh(0.35, 600, 2200), t5 + 0.1 + 0.36 * k, 0.07)
-put(sfx, thud(0.30, 65), t7 + 0.15, 0.25)
-for t_cut in (c2, c4, c5, c6): put(sfx, whoosh(0.35, 1800, 500, False), t_cut - 0.15, 0.08)
+c2, c4, c6, c7 = B["cuts"]; t2, t3, t4, t5, t6, t7 = B["t"]; TL = B["t_loop"]
+for k in range(3): put(sfx, clink(2600 + 300 * k, 0.3), 0.25 + 0.45 * k, 0.04)   # spoon on the bowl
+put(sfx, bubbling(t4 - t2), t2 + 0.1, 0.10); put(sfx, gloop(0.9), t2 + 0.2, 0.10)
+put(sfx, whoosh(0.8, 300, 1800), t3 - 0.05, 0.08)
+for k in range(9): put(sfx, squish(0.25), t4 + 0.35 + k * (t5 - t4 - 0.4) / 9, 0.05)
+counter(t5 + 0.15, t6 - 0.35, 6, 900, 1500, 0.06)
+put(sfx, creak(0.4), t6 - 0.05, 0.10); put(sfx, lp(rng.standard_normal(int(1.4 * SR)), 180) * np.sin(np.linspace(0, np.pi, int(1.4 * SR))), t6, 0.25)
+put(sfx, thud(0.30, 65), t7 + 0.25, 0.25)
+for k in range(3): put(sfx, clink(2600 + 300 * k, 0.3), TL + 0.15 + 0.45 * k, 0.04)
+for t_cut in (c2, c4, c6, c7): put(sfx, whoosh(0.35, 1800, 500, False), t_cut - 0.15, 0.08)
 put(sfx, thud(0.4, 60), CARD_START, 0.6); put(sfx, whoosh(0.3, 800, 3000), CARD_START - 0.25, 0.2)
 amb = lp(rng.standard_normal(N), 300) * 0.010
 

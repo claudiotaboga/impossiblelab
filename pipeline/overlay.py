@@ -10,23 +10,23 @@ def font(w, s): return ImageFont.truetype(F + f"Inter-{w}.otf", s)
 AMBER = (255, 176, 46); WHITE = (255, 255, 255); INK = (18, 12, 6)
 
 # ---- per-episode content: the only block to change for a new episode ----
-EP_NUM = 46   # W-lane N17, E29 care-stake r2, E22 hand constant
-TITLE = ["OTHERS HEAR YOUR", "RECORDED VOICE"]
+EP_NUM = 47   # W-lane N18, E29 care-stake r3, E22 hand constant
+TITLE = ["YOUR STOMACH LINING", "IS DAYS OLD"]
 FACTS = [  # (start, end, text) — times match the narration lines
-    (1.98, 3.20, "YOU HEAR YOURSELF 2 WAYS: AIR + BONE"),
-    (5.15, 7.75, "BONE BOOSTS LOW NOTES → YOU SOUND DEEPER"),
-    (8.05, 9.55, "OTHERS + MICS: AIR PATH ONLY"),
+    (2.10, 3.35, "STOMACH ACID BREAKS DOWN MEAT"),
+    (3.70, 5.50, "MUCUS + BICARBONATE SHIELD THE WALL"),
+    (7.95, 9.90, "SURFACE LINING: NEW EVERY 3–6 DAYS"),
 ]
-CARD_SUB = "Your head adds a bone path that only you hear"
-CARD = [("Ways you hear your own voice", "2", "air + bone · Scientific American"),
-        ("What others and a mic get", "AIR", "air path only · Scientific American"),
-        ("What the bone path boosts", "LOW", "low notes · Toya et al. 2020, JSLHR"),
+CARD_SUB = "Its surface cells wear out and are replaced in days"
+CARD = [("Human surface lining renewed", "3–6 d", "foveolar cells · Clayburgh & Turner 2004"),
+        ("Surface cells, mouse studies", "≈3 d", "Stevens et al. · via Karam 2010, WJG"),
+        ("Acidity of stomach contents", "pH ≈1", "StatPearls · Physiology, Stomach"),
        ]
-DISCLAIMER = "Don't try this: never push objects into your ears."
+DISCLAIMER = "Don't try this: eat leftovers within 3–4 days (USDA)."
 DISC_COLOR = (255, 120, 90)   # red "Don't try this."
-NEXT = "TOMORROW: A NEW STOMACH LINING IN 3 DAYS"   # binds TIL-47 = N18
+NEXT = "TOMORROW: YOUR SKELETON, 10 % NEW A YEAR"   # binds TIL-48 = N19
 LOW_LINES = set()   # two-row captions that start 40 px lower; empty by default
-NEXT_START = 12.75
+NEXT_START = round(CARD_START + 0.40, 2)
 
 # ---- follow invite (Claudio, 20 Nov 2026: "invite the viewer to subscribe to the channel") — house rule, every reel ----
 # Shown mid-reel, while most viewers are still watching (avg watch ≈ 9 s; the 13.5 s end card is seen by few),

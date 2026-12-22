@@ -4,13 +4,13 @@ from kokoro_onnx import Kokoro
 from config import VOICE, VOICE_SPEED
 
 LINES = [
-    "Others hear your recorded voice.",
-    "You hear yourself two ways.",
-    "Through the air, and through your skull.",
-    "Bone boosts the low notes, so you sound deeper inside.",
-    "Everyone else gets only the air.",
-    "So the voice your mom knows?",
-    "The one on your phone.",
+    "Your stomach lining is days old.",
+    "Its acid breaks down meat.",
+    "Thick mucus keeps that acid off the wall.",
+    "But the surface cells still wear out fast,",
+    "so they're replaced every three to six days.",
+    "Last week's stew in Dad's fridge?",
+    "Older than his stomach lining.",
 ]
 
 k = Kokoro("models/kokoro-v1.0.onnx", "models/voices-v1.0.bin")
