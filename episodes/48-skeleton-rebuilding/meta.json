@@ -1,0 +1,45 @@
+{
+ "episode_id": "TIL-48",
+ "status": "ready",
+ "qa_passed": true,
+ "width": 1080,
+ "height": 1920,
+ "duration_seconds": 15.0,
+ "title": "Is your skeleton new every year? About a tenth is",
+ "video_url": "https://raw.githubusercontent.com/claudiotaboga/impossiblelab/main/episodes/48-skeleton-rebuilding/video.mp4",
+ "caption": "Your skeleton is rebuilding right now. 🦴🔄\n\nAll your life, cells called osteoclasts dissolve tiny pits of old bone and osteoblasts refill them with new bone; one cycle takes months (the dig takes about 2–3 weeks, the refill up to 3–4 months, US Surgeon General's Report on Bone Health, 2004). Averaged over the adult skeleton that is roughly 10 % per year (BioNumbers 109908, from Parfitt 1994): about 28 % a year in spongy (trabecular) bone and about 4 % a year in solid (cortical) bone (Manolagas 2000, Endocrine Reviews). So it is not a whole new skeleton every year, and the solid parts change slowly. Verdict: Mom's skeleton isn't quite the one from last Christmas. Sources: Parfitt 1994; Manolagas 2000; BioNumbers 109908; Surgeon General 2004.\n\nFor the mom who says her bones are \"old and done\".\n\nTomorrow: does cracking your knuckles cause arthritis? 🔔 Follow @the.impossible.lab (or subscribe on YouTube) so you don't miss it.\n\n⚠️ Don't try this. There is no home test for bone health: if you worry about bone strength or a fracture, ask a doctor.\n\n#science #bones #skeleton #humanbody #biology #didyouknow #mythbusting #theimpossiblelab",
+ "sources": [
+  "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=109908 (BioNumbers 109908: adult human skeleton remodelled ≈10 %/yr = 0.75 × cortical ≈4 %/yr + 0.25 × trabecular ≈28 %/yr; Parfitt AM 1994, J Cell Biochem 55:273–286; Manolagas SC 2000, Endocr Rev 21(2):115–137, table 1)",
+  "https://www.ncbi.nlm.nih.gov/books/NBK45504/ (Bone Health and Osteoporosis: A Report of the Surgeon General, 2004: osteoclasts dissolve mineral and matrix, osteoblasts lay down new bone; activation/resorption phases 2–3 weeks, formation up to 3–4 months; remodelling continues throughout life)",
+  "https://pubmed.ncbi.nlm.nih.gov/21383216/ (DeWeber K et al. 2011, J Am Board Fam Med 24(2):169: knuckle cracking and hand osteoarthritis — next topic, TIL-49)"
+ ],
+ "disclaimer": "⚠️ Don't try this. (card: Don't try this: no DIY bone tests — ask a doctor.)",
+ "qa": {
+  "duration_s": 15.0,
+  "resolution": "1080x1920",
+  "video": "H.264 High yuv420p, 24 fps (360 frames), faststart",
+  "audio": "AAC LC 128k 48 kHz stereo",
+  "max_1s_video_mbps": 2.43,
+  "loudness_lufs": -14.1,
+  "true_peak_dbfs": -1.8,
+  "loop_raw_frame_diff": 1e-05,
+  "frames_inspected": [
+   "0.3",
+   "1.7",
+   "3.0",
+   "4.2",
+   "5.6",
+   "7.5",
+   "9.4",
+   "10.9",
+   "12.6",
+   "13.9",
+   "14.5",
+   "14.9 (comp 359)"
+  ],
+  "hook": "verdict ends 2.17 s ('rebuilding' at ~1.6 s); title readable at 0.3 s; E22 hand + milk glass in frame from frame 0",
+  "fixes": "card row 1 label/ref collision fixed (shortened), frames 325-359 recomposited",
+  "render": "360 frames in ~70 min (2 processes, ~20-30 s/frame each, bpy 5.3.1)",
+  "sha256": "af09f4de940651838086a8687f28bdc6e946022d6c89a90d2a6a1bd0d2c712fa"
+ }
+}

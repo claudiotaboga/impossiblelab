@@ -1,0 +1,51 @@
+[
+ {
+  "i": 1,
+  "text": "Your skeleton is rebuilding right now.",
+  "file": "vo/line1.wav",
+  "dur": 1.973,
+  "sr": 24000
+ },
+ {
+  "i": 2,
+  "text": "Tiny cells dissolve pits of old bone.",
+  "file": "vo/line2.wav",
+  "dur": 2.146,
+  "sr": 24000
+ },
+ {
+  "i": 3,
+  "text": "Others refill them over a few months.",
+  "file": "vo/line3.wav",
+  "dur": 1.717,
+  "sr": 24000
+ },
+ {
+  "i": 4,
+  "text": "About a tenth of your skeleton, every year,",
+  "file": "vo/line4.wav",
+  "dur": 1.995,
+  "sr": 24000
+ },
+ {
+  "i": 5,
+  "text": "faster in the spongy bone inside.",
+  "file": "vo/line5.wav",
+  "dur": 1.666,
+  "sr": 24000
+ },
+ {
+  "i": 6,
+  "text": "So Mom's skeleton?",
+  "file": "vo/line6.wav",
+  "dur": 1.081,
+  "sr": 24000
+ },
+ {
+  "i": 7,
+  "text": "Not quite the one from last Christmas.",
+  "file": "vo/line7.wav",
+  "dur": 1.695,
+  "sr": 24000
+ }
+]
