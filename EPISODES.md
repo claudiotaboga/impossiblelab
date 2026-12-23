@@ -48,13 +48,13 @@
 | 44 | TIL-44 | 20 Dec 2026 16:00 (on time; webhook 16:00:07, exec from 16:00:09; publish-only run; from READY) | Your dad's wet shirt steals his heat (N1, W-lane, E25 r7) | Your dad's wet shirt steals his heat. | 15.0 s | 0f39300285174a10baef3234447e706e · FB a82e0330125944f2ad429dab853254ea | [DhLEWP1xKA2](https://www.instagram.com/reel/DhLEWP1xKA2/) | [AwpSsS5GnGk](https://youtube.com/shorts/AwpSsS5GnGk) |
 | 45 | TIL-45 | 21 Dec 2026 16:00 (on time; webhook 16:00:05, exec from 16:00:10; publish-only run; from READY) | Cold alone can't give you a cold (N2, binding; E29 care-stake r1) | Cold alone can't give you colds. | 15.0 s | 491c6bd06a48420f9346604281c3f86d · FB 7ec58ff38ddc470093b23fd4365ff535 | [DhNpIfBiXdN](https://www.instagram.com/reel/DhNpIfBiXdN/) | [MrriMKE-SrI](https://youtube.com/shorts/MrriMKE-SrI) |
 | 46 | TIL-46 | 22 Dec 2026 16:00 (on time; webhook 16:00:03, exec from 16:00:05; publish-only run; from READY) | Others hear your recorded voice: you also hear yourself through bone (N17, binding; E29 care-stake r2) | Others hear your recorded voice. | 15.0 s | cc660b0742124b0eafc3dd41bed09648 · FB 4184e21a56364da2ae90fb8cd2be704c | [DhQN6kXBtGZ](https://www.instagram.com/reel/DhQN6kXBtGZ/) | [FoEoMn3WkYY](https://youtube.com/shorts/FoEoMn3WkYY) |
+| 47 | TIL-47 | 23 Dec 2026 16:00 (on time; webhook 16:00:03, exec from 16:00:05; publish-only run; from READY) | Your stomach's surface lining is replaced every 3–6 days (N18, binding; E29 care-stake r3) | Your stomach lining is days old. | 15.0 s | 61a4b4ddcb2445509cfbf3e286702738 · FB ad27bc084c2a4c60b1defad8249b2231 | [DhSytUnhU_q](https://www.instagram.com/reel/DhSytUnhU_q/) | [5isBEqbsVc8](https://youtube.com/shorts/5isBEqbsVc8) |
 
 ## READY TO PUBLISH
 Buffer: the daily run publishes the first entry here at 16:00 EET (its `meta.json` is final and its video is already hosted), moves it to the register, then builds the next episode into this section.
 
 | Episode ID | Folder | Premise | Hook line | Length | SHA-256 | Built |
 |---|---|---|---|---|---|---|
-| TIL-47 | episodes/47-stomach-lining-days-old | Your stomach's surface lining is replaced every 3–6 days (N18, binding; E29 care-stake r3) | Your stomach lining is days old. | 15.0 s | 50b3b1ee1c611879de56692b0480715bb10e8271ab6b83238582a3f8768f3f0d | 22 Dec 2026 (production run; raw URL verified 200 + SHA) |
 
 **PARKED (not for the guard):** TIL-35 turkey myth (episodes/35-turkey-whatif, What-If 30 s, SHA 9c1025d9…, QA pass) — parked 10 Dec by Claudio's "Go back to normal format everyday"; not to be published unless Claudio asks.
 
