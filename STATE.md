@@ -10,7 +10,7 @@ Updated: 23 Dec 2026 ~17:45 EET (production run). History: CAMPAIGN_LOG / STRATE
 
 ## FORMAT (Claudio, 10 Dec: "Go back to normal format everyday") — normal 15 s Blender
 What-If (TIL-33/34/35) STOPPED. Spec: STRATEGY.md "NEXT BUILD INSTRUCTION (10 Dec 2026 …)", template episodes/32 + 46 + 47 (brief.md), pipeline/ (voice.py → timeline.py → scene.py → overlay.py → audio_mix.py → encode.sh; ovl_follow.py composites while rendering), config.py (15.0 s, af_heart 1.10), NARRATION.md, README.md build notes, pipeline/reference/scene_ep48.py (kitchen + mom + Christmas tree, POV milk glass, bone-surface macro with osteoclast/osteoblasts, vertical femur half_ell cut-away); older refs scene_ep47/46/45/44/43/42. Hook states the verdict in ≤ 2 s (A1). No Higgsfield.
-- ep48: render ≈ 70 min for 360 frames (2 processes, 20–32 s/frame; kitchen frames with the glass are the slow ones); test stills 9–19 s. ep47 was 37 min. bpy 5.3.1 (cp313 wheel via proxy). Kokoro models into /home/claude/reel/models/.
+- ep48: render ≈ 70 min for 360 frames (2 processes, 20–32 s/frame; kitchen frames with the glass are the slow ones); test stills 9–19 s. bpy 5.3.1 (cp313 wheel via proxy). Kokoro models into /home/claude/reel/models/.
 - Build tips: TOMORROW pill text must measure ≤ ~900 px at Inter Black 36 (≈ 40 chars) or it overflows — measure before rendering. Card row labels + refs must not collide: label ≤ ~520 px at SemiBold 40 when a ref sits under it (ep48 fix). Material keyframes don't render → frame_change_pre handler. Title + chips own y 190–480 px: subject tops below 27 % of the height. Captions at ~64–73 %: keep 3D labels above. box() bakes location: give world coords; use `bar()` for anything vis-scaled; sphere(parent=) takes LOCAL coords.
 
 ## Standing rules (Claudio) — unchanged
@@ -21,7 +21,7 @@ Verified science, sources in meta.json · "⚠️ Don't try this." on caption + 
 - E31 (Claudio yes): one reel, first-hour pinned reply by Claudio — no run tool can post IG comments. Pivot draft: reports/pivot-proposal-DRAFT-2026-12-27.md.
 
 ## NEXT BUILD (20 Dec weekly check + "swap" amendment, TIL-45..51)
-Order: TIL-45 = N2, TIL-46 = N17, TIL-47 = N18 (all posted), TIL-48 = N19 (READY), **TIL-49 = N11 knuckles (binding)**, then N12 sugar, N13 gum, N14 dim light, N15 5-second rule, N16 shaving (verify each); kitchen N3..N10 wait. Constants: normal 15 s Blender, E22 hand, verdict ≤ 2 s (flat verdicts hold best: TIL-43 72 %, TIL-39 70 %; TIL-45 56 %, TIL-46 50 %), source in caption, caption v2 share line + follow invite, disclaimer, safe content, no medical advice. Full text: STRATEGY.md (20 Dec).
+Order: TIL-45 = N2, TIL-46 = N17, TIL-47 = N18 (all posted), TIL-48 = N19 (READY), **TIL-49 = N11 knuckles (binding)**, then N12 sugar, N13 gum, N14 dim light, N15 5-second rule, N16 shaving (verify each); kitchen N3..N10 wait. Constants: normal 15 s Blender, E22 hand, verdict ≤ 2 s, source in caption, caption v2 share line + follow invite, disclaimer, safe content, no medical advice. Full text: STRATEGY.md (20 Dec).
 
 ## Winner family (rule D)
 Top IG: olive-oil pool 3,285 · hot water 1,946 · mercury 1,779 · ice warship 1,739 · coffee 1,731. Low tier: space, bacteria, mantis, ice cube. Rule: YOU/your body + a kitchen or everyday object/liquid + an outcome that sounds wrong. Untaken shortlist (EPISODES.md): N3 salt in pasta water · N4 freezer shrinks ice · N5 glass condensation · N6 chilli · N7 onions · N8 mint · N9 flat soda · N10 cold drink cools you little (8 kitchen) + N11–N16.
