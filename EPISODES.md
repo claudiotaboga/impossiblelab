@@ -49,13 +49,13 @@
 | 45 | TIL-45 | 21 Dec 2026 16:00 (on time; webhook 16:00:05, exec from 16:00:10; publish-only run; from READY) | Cold alone can't give you a cold (N2, binding; E29 care-stake r1) | Cold alone can't give you colds. | 15.0 s | 491c6bd06a48420f9346604281c3f86d · FB 7ec58ff38ddc470093b23fd4365ff535 | [DhNpIfBiXdN](https://www.instagram.com/reel/DhNpIfBiXdN/) | [MrriMKE-SrI](https://youtube.com/shorts/MrriMKE-SrI) |
 | 46 | TIL-46 | 22 Dec 2026 16:00 (on time; webhook 16:00:03, exec from 16:00:05; publish-only run; from READY) | Others hear your recorded voice: you also hear yourself through bone (N17, binding; E29 care-stake r2) | Others hear your recorded voice. | 15.0 s | cc660b0742124b0eafc3dd41bed09648 · FB 4184e21a56364da2ae90fb8cd2be704c | [DhQN6kXBtGZ](https://www.instagram.com/reel/DhQN6kXBtGZ/) | [FoEoMn3WkYY](https://youtube.com/shorts/FoEoMn3WkYY) |
 | 47 | TIL-47 | 23 Dec 2026 16:00 (on time; webhook 16:00:03, exec from 16:00:05; publish-only run; from READY) | Your stomach's surface lining is replaced every 3–6 days (N18, binding; E29 care-stake r3) | Your stomach lining is days old. | 15.0 s | 61a4b4ddcb2445509cfbf3e286702738 · FB ad27bc084c2a4c60b1defad8249b2231 | [DhSytUnhU_q](https://www.instagram.com/reel/DhSytUnhU_q/) | [5isBEqbsVc8](https://youtube.com/shorts/5isBEqbsVc8) |
+| 48 | TIL-48 | 24 Dec 2026 16:00 (on time; webhook 16:00:04, exec from 16:00:06; publish-only run; from READY) | About a tenth of your skeleton is rebuilt every year, faster in spongy bone (N19, binding; E29 care-stake r4) | Your skeleton is rebuilding right now. | 15.0 s | f840427fe85b4d21b352e84be555f6b9 · FB a179ee5fd177457dbac7c03186f5111a | [DhVXiyChz7E](https://www.instagram.com/reel/DhVXiyChz7E/) | [otMXGlxROQw](https://youtube.com/shorts/otMXGlxROQw) |
 
 ## READY TO PUBLISH
 Buffer: the daily run publishes the first entry here at 16:00 EET (its `meta.json` is final and its video is already hosted), moves it to the register, then builds the next episode into this section.
 
 | Episode ID | Folder | Premise | Hook line | Length | SHA-256 | Built |
 |---|---|---|---|---|---|---|
-| TIL-48 | episodes/48-skeleton-rebuilding | About a tenth of your skeleton is rebuilt every year, faster in spongy bone (N19, binding; E29 care-stake r4) | Your skeleton is rebuilding right now. | 15.0 s | af09f4de940651838086a8687f28bdc6e946022d6c89a90d2a6a1bd0d2c712fa | 23 Dec 2026 (production run; for 24 Dec 16:00) |
 
 **PARKED (not for the guard):** TIL-35 turkey myth (episodes/35-turkey-whatif, What-If 30 s, SHA 9c1025d9…, QA pass) — parked 10 Dec by Claudio's "Go back to normal format everyday"; not to be published unless Claudio asks.
 
