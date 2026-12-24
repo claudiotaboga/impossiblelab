@@ -1,0 +1,51 @@
+[
+ {
+  "i": 1,
+  "text": "Knuckle cracking doesn't cause arthritis.",
+  "file": "vo/line1.wav",
+  "dur": 2.246,
+  "sr": 24000
+ },
+ {
+  "i": 2,
+  "text": "The pop? A gas pocket forming.",
+  "file": "vo/line2.wav",
+  "dur": 1.684,
+  "sr": 24000
+ },
+ {
+  "i": 3,
+  "text": "One doctor cracked one hand for fifty years.",
+  "file": "vo/line3.wav",
+  "dur": 2.267,
+  "sr": 24000
+ },
+ {
+  "i": 4,
+  "text": "Neither got arthritis.",
+  "file": "vo/line4.wav",
+  "dur": 1.235,
+  "sr": 24000
+ },
+ {
+  "i": 5,
+  "text": "A study of two hundred people: no link.",
+  "file": "vo/line5.wav",
+  "dur": 2.081,
+  "sr": 24000
+ },
+ {
+  "i": 6,
+  "text": "So Dad's habit?",
+  "file": "vo/line6.wav",
+  "dur": 0.936,
+  "sr": 24000
+ },
+ {
+  "i": 7,
+  "text": "Annoying. Not arthritis.",
+  "file": "vo/line7.wav",
+  "dur": 1.443,
+  "sr": 24000
+ }
+]

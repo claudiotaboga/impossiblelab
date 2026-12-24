@@ -10,21 +10,21 @@ def font(w, s): return ImageFont.truetype(F + f"Inter-{w}.otf", s)
 AMBER = (255, 176, 46); WHITE = (255, 255, 255); INK = (18, 12, 6)
 
 # ---- per-episode content: the only block to change for a new episode ----
-EP_NUM = 47   # W-lane N18, E29 care-stake r3, E22 hand constant
-TITLE = ["YOUR STOMACH LINING", "IS DAYS OLD"]
+EP_NUM = 49   # W-lane N11, E29 care-stake r5, E22 hand constant
+TITLE = ["KNUCKLE CRACKING", "DOESN'T CAUSE ARTHRITIS"]
 FACTS = [  # (start, end, text) — times match the narration lines
-    (2.10, 3.35, "STOMACH ACID BREAKS DOWN MEAT"),
-    (3.70, 5.50, "MUCUS + BICARBONATE SHIELD THE WALL"),
-    (7.95, 9.90, "SURFACE LINING: NEW EVERY 3–6 DAYS"),
+    (2.75, 4.30, "THE POP = A GAS POCKET FORMING (MRI)"),
+    (4.65, 6.85, "ONE HAND: ≥ 36,500 CRACKS IN 50 YEARS"),
+    (8.50, 9.35, "HAND ARTHRITIS: 18 % VS 22 %"),
 ]
-CARD_SUB = "Its surface cells wear out and are replaced in days"
-CARD = [("Human surface lining renewed", "3–6 d", "foveolar cells · Clayburgh & Turner 2004"),
-        ("Surface cells, mouse studies", "≈3 d", "Stevens et al. · via Karam 2010, WJG"),
-        ("Acidity of stomach contents", "pH ≈1", "StatPearls · Physiology, Stomach"),
+CARD_SUB = "Studies found no link between the habit and hand arthritis"
+CARD = [("One hand, 50 years", "0 OA", "Unger 1998 · Arthritis Rheum 41:949"),
+        ("Hand OA rate", "18 vs 22 %", "DeWeber 2011 · JABFM, 215 adults"),
+        ("The pop", "cavity", "Kawchuk 2015 · PLOS ONE, live MRI"),
        ]
-DISCLAIMER = "Don't try this: eat leftovers within 3–4 days (USDA)."
+DISCLAIMER = "Don't try this: pain or swelling? See a doctor."
 DISC_COLOR = (255, 120, 90)   # red "Don't try this."
-NEXT = "TOMORROW: YOUR SKELETON, 10 % NEW A YEAR"   # binds TIL-48 = N19
+NEXT = "TOMORROW: DOES SUGAR MAKE KIDS HYPER?"   # binds TIL-50 = N12
 LOW_LINES = set()   # two-row captions that start 40 px lower; empty by default
 NEXT_START = round(CARD_START + 0.40, 2)
 

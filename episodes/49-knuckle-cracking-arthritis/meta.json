@@ -1,0 +1,48 @@
+{
+ "episode_id": "TIL-49",
+ "status": "ready",
+ "qa_passed": true,
+ "width": 1080,
+ "height": 1920,
+ "duration_seconds": 15.0,
+ "title": "Does cracking your knuckles cause arthritis? No link found",
+ "video_url": "https://raw.githubusercontent.com/claudiotaboga/impossiblelab/main/episodes/49-knuckle-cracking-arthritis/video.mp4",
+ "caption": "Knuckle cracking doesn't cause arthritis. ✊🦴\n\nThat pop is a gas pocket forming in the joint fluid as the joint surfaces are pulled apart (real-time MRI, Kawchuk et al. 2015, PLOS ONE). One doctor cracked the knuckles of only his left hand, at least twice a day for 50 years (36,500+ times): neither hand got arthritis (Unger 1998, Arthritis & Rheumatism; one person, so anecdotal). In a study of 215 adults aged 50–89, hand osteoarthritis was about as common in knuckle crackers (18 %) as in non-crackers (22 %), with no link to how long or how often they cracked (DeWeber et al. 2011, J Am Board Fam Med). An older study of 300 people also found no extra arthritis, but more hand swelling and weaker grip in habitual crackers (Castellanos & Axelrod 1990, Ann Rheum Dis), so \"no arthritis link\" doesn't mean \"no effect at all\". Verdict: Dad's habit is annoying, not arthritis. Sources: Kawchuk 2015; Unger 1998; DeWeber 2011; Castellanos 1990.\n\nFor the dad whose knuckle cracking drives the whole family mad.\n\nTomorrow: does sugar really make kids hyper? 🔔 Follow @the.impossible.lab (or subscribe on YouTube) so you don't miss it.\n\n⚠️ Don't try this. If cracking a joint hurts, or a joint is swollen or stiff, see a doctor.\n\n#science #knucklecracking #arthritis #humanbody #mythbusting #didyouknow #health #theimpossiblelab",
+ "sources": [
+  "https://www.jrheum.org/content/jrheum/36/11/2624.1.full.pdf (Gaetano 2009, J Rheumatol 36:2624, citing Unger DL 1998, Arthritis Rheum 41:949-950: left hand cracked at least twice a day for 50 years, at least 36,500 cracks; no arthritis in either hand; anecdotal)",
+  "https://www.jabfm.org/content/24/2/169 (DeWeber K, Olszewski M, Ortolano R 2011, J Am Board Fam Med 24(2):169-174, PubMed 21383216: 215 respondents aged 50-89; hand OA 18.1 % in knuckle crackers vs 21.5 % in non-crackers, P = .548; no link with duration or cumulative exposure)",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC4398549 (Kawchuk GN et al. 2015, PLOS ONE 10(4):e0119470: real-time MRI, joint cracking is associated with cavity inception rather than collapse of a pre-existing bubble)",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC1004074 (Castellanos J, Axelrod D 1990, Ann Rheum Dis 49:308-309, PubMed 2344210: 300 patients; no excess hand arthritis in habitual crackers, but more hand swelling and lower grip strength)"
+ ],
+ "disclaimer": "⚠️ Don't try this. (card: Don't try this: pain or swelling? See a doctor.)",
+ "qa": {
+  "duration_s": 15.0,
+  "resolution": "1080x1920",
+  "video": "H.264 High yuv420p, 24 fps (360 frames), faststart",
+  "audio": "AAC LC 128k 48 kHz stereo",
+  "max_1s_video_mbps": 2.8,
+  "loudness_lufs": -14.1,
+  "true_peak_dbfs": -1.7,
+  "loop_raw_frame_diff": 5e-05,
+  "frames_inspected": [
+   "0.3",
+   "0.7",
+   "2.75",
+   "3.4",
+   "5.8",
+   "7.5",
+   "9.0",
+   "10.0",
+   "11.25",
+   "12.1",
+   "12.5",
+   "13.75",
+   "14.6",
+   "14.96 (comp 359)"
+  ],
+  "hook": "title KNUCKLE CRACKING / DOESN'T CAUSE ARTHRITIS readable from frame 0; spoken verdict ends 2.45 s ('doesn't cause' at ~1.4 s); E22 hand + milk glass in frame 0",
+  "fixes": "card labels shortened (label/ref collision), frames 318-359 recomposited; chart and dad close-up reframed after test stills",
+  "render": "360 frames in ~48 min (2 processes, 20-38 s/frame each, bpy 5.3.1)",
+  "sha256": "d62717b08990354b41eefdc9f9da9a4afe6398f92263a8d831d96b9ec8abfd62"
+ }
+}

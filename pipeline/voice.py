@@ -4,13 +4,13 @@ from kokoro_onnx import Kokoro
 from config import VOICE, VOICE_SPEED
 
 LINES = [
-    "Your stomach lining is days old.",
-    "Its acid breaks down meat.",
-    "Thick mucus keeps that acid off the wall.",
-    "But the surface cells still wear out fast,",
-    "so they're replaced every three to six days.",
-    "Last week's stew in Dad's fridge?",
-    "Older than his stomach lining.",
+    "Knuckle cracking doesn't cause arthritis.",
+    "The pop? A gas pocket forming.",
+    "One doctor cracked one hand for fifty years.",
+    "Neither got arthritis.",
+    "A study of two hundred people: no link.",
+    "So Dad's habit?",
+    "Annoying. Not arthritis.",
 ]
 
 k = Kokoro("models/kokoro-v1.0.onnx", "models/voices-v1.0.bin")
