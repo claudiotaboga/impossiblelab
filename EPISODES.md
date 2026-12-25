@@ -50,13 +50,13 @@
 | 46 | TIL-46 | 22 Dec 2026 16:00 (on time; webhook 16:00:03, exec from 16:00:05; publish-only run; from READY) | Others hear your recorded voice: you also hear yourself through bone (N17, binding; E29 care-stake r2) | Others hear your recorded voice. | 15.0 s | cc660b0742124b0eafc3dd41bed09648 · FB 4184e21a56364da2ae90fb8cd2be704c | [DhQN6kXBtGZ](https://www.instagram.com/reel/DhQN6kXBtGZ/) | [FoEoMn3WkYY](https://youtube.com/shorts/FoEoMn3WkYY) |
 | 47 | TIL-47 | 23 Dec 2026 16:00 (on time; webhook 16:00:03, exec from 16:00:05; publish-only run; from READY) | Your stomach's surface lining is replaced every 3–6 days (N18, binding; E29 care-stake r3) | Your stomach lining is days old. | 15.0 s | 61a4b4ddcb2445509cfbf3e286702738 · FB ad27bc084c2a4c60b1defad8249b2231 | [DhSytUnhU_q](https://www.instagram.com/reel/DhSytUnhU_q/) | [5isBEqbsVc8](https://youtube.com/shorts/5isBEqbsVc8) |
 | 48 | TIL-48 | 24 Dec 2026 16:00 (on time; webhook 16:00:04, exec from 16:00:06; publish-only run; from READY) | About a tenth of your skeleton is rebuilt every year, faster in spongy bone (N19, binding; E29 care-stake r4) | Your skeleton is rebuilding right now. | 15.0 s | f840427fe85b4d21b352e84be555f6b9 · FB a179ee5fd177457dbac7c03186f5111a | [DhVXiyChz7E](https://www.instagram.com/reel/DhVXiyChz7E/) | [otMXGlxROQw](https://youtube.com/shorts/otMXGlxROQw) |
+| 49 | TIL-49 | 25 Dec 2026 16:00 (on time; webhook 16:00:00, exec from 16:00:01; publish-only run; from READY) | Knuckle cracking isn't linked to hand arthritis: the pop is a gas cavity forming; Unger's 50-year one-hand test + DeWeber 2011 (18 % vs 22 %) (N11, binding; E29 care-stake r5) | Knuckle cracking doesn't cause arthritis. | 15.0 s | b84633886301484dae84b72a515ab436 · FB cabcba7892584e2e8a7c8ca36373f88b | [DhX8YdUhxML](https://www.instagram.com/reel/DhX8YdUhxML/) | [YBGQ3lFeURg](https://youtube.com/shorts/YBGQ3lFeURg) |
 
 ## READY TO PUBLISH
 Buffer: the daily run publishes the first entry here at 16:00 EET (its `meta.json` is final and its video is already hosted), moves it to the register, then builds the next episode into this section.
 
 | Episode ID | Folder | Premise | Hook line | Length | SHA-256 | Built |
 |---|---|---|---|---|---|---|
-| TIL-49 | episodes/49-knuckle-cracking-arthritis | Knuckle cracking isn't linked to hand arthritis: the pop is a gas cavity forming; Unger's 50-year one-hand test + DeWeber 2011 (18 % vs 22 %) (N11, binding; E29 care-stake r5) | Knuckle cracking doesn't cause arthritis. | 15.0 s | d62717b08990354b41eefdc9f9da9a4afe6398f92263a8d831d96b9ec8abfd62 | 24 Dec 2026 (production run; for 25 Dec 16:00) |
 
 **PARKED (not for the guard):** TIL-35 turkey myth (episodes/35-turkey-whatif, What-If 30 s, SHA 9c1025d9…, QA pass) — parked 10 Dec by Claudio's "Go back to normal format everyday"; not to be published unless Claudio asks.
 
