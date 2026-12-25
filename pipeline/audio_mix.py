@@ -151,19 +151,16 @@ def tinkles(t0, dur, k=10):  # falling shards
 def pop(g=1.0, f=None):  # popcorn pop: short bright snap + small body
     n = int(0.09 * SR); tt = np.arange(n) / SR; f = f or rng.uniform(500, 1100)
     return (hp(rng.standard_normal(n), 1800) * np.exp(-tt * 90) * 0.9 + np.sin(2 * np.pi * f * tt) * np.exp(-tt * 60) * 0.6) * g
-# ---- episode 49 SFX: glass clinks, knuckle pops, joint pop, crack ticks, bar rise, chime, payoff thud ----
-c2, c3, c5, c6, c7 = B["cuts"]; t2, t3, t4, t5, t6, t7 = B["t"]; TL = B["t_loop"]
+# ---- episode 50 SFX: plate clinks, blind reveal, bars rise, mom's "hyper" zigzag buzz, payoff thud ----
+c2, c3, c4, c6, c7 = B["cuts"]; t2, t3, t4, t5, t6, t7 = B["t"]; TL = B["t_loop"]
 for k in range(2): put(sfx, clink(3000 + 400 * k, 0.3), 0.20 + 0.35 * k, 0.03)
-for k in range(4): put(sfx, pop(1.0, 900 + 120 * k), 0.85 + 0.07 * k, 0.22)          # dad cracks (hook)
-put(sfx, pop(1.4, 650), t2 + 0.55, 0.40); put(sfx, thud(0.25, 90), t2 + 0.55, 0.20)   # joint cavity pops
-put(sfx, whoosh(0.5, 400, 1600), t2 + 0.25, 0.05)
-for k in range(10): put(sfx, pop(0.6, 1200), t3 + 0.2 + k * (t4 - t3 - 0.3) / 10, 0.10)  # cracks on the left hand
-put(sfx, plink(1700, 0.5), t4 + 0.15, 0.12); put(sfx, plink(2200, 0.5), t4 + 0.30, 0.10)
-put(sfx, whoosh(0.7, 300, 1500), t5 + 0.1, 0.07); put(sfx, plink(1500, 0.6), t5 + 1.0, 0.12)
-for k in range(4): put(sfx, pop(1.0, 850 + 100 * k), t6 + 0.15 + 0.07 * k, 0.22)        # dad again
+put(sfx, whoosh(0.5, 400, 1600), t2 + 0.25, 0.05); put(sfx, plink(1900, 0.4), t2 + 1.25, 0.12); put(sfx, plink(1500, 0.4), t2 + 1.35, 0.10)
+put(sfx, whoosh(0.7, 300, 1500), t3 + 0.1, 0.07); put(sfx, plink(1500, 0.6), t3 + 0.85, 0.12)
+put(sfx, plink(2400, 0.3), t4 + 0.2, 0.08)
+for k in range(8): put(sfx, pop(0.5, 1400 + 90 * k), t5 + 0.55 + 0.11 * k, 0.12)        # "so hyper!" zigzags
 put(sfx, thud(0.30, 65), t7 + 0.25, 0.25)
 for k in range(2): put(sfx, clink(3000 + 400 * k, 0.3), TL + 0.20 + 0.35 * k, 0.03)
-for t_cut in (c2, c3, c5, c6, c7): put(sfx, whoosh(0.35, 1800, 500, False), t_cut - 0.15, 0.08)
+for t_cut in (c2, c3, c4, c6, c7): put(sfx, whoosh(0.35, 1800, 500, False), t_cut - 0.15, 0.08)
 put(sfx, thud(0.4, 60), CARD_START, 0.6); put(sfx, whoosh(0.3, 800, 3000), CARD_START - 0.25, 0.2)
 amb = lp(rng.standard_normal(N), 300) * 0.010
 

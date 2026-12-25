@@ -1,0 +1,51 @@
+[
+ {
+  "i": 1,
+  "text": "Sugar doesn't make kids hyper.",
+  "file": "vo/line1.wav",
+  "dur": 1.626,
+  "sr": 24000
+ },
+ {
+  "i": 2,
+  "text": "Blind tests gave kids real or fake sugar.",
+  "file": "vo/line2.wav",
+  "dur": 2.486,
+  "sr": 24000
+ },
+ {
+  "i": 3,
+  "text": "Twenty-three trials: no difference.",
+  "file": "vo/line3.wav",
+  "dur": 1.899,
+  "sr": 24000
+ },
+ {
+  "i": 4,
+  "text": "Then moms were told their boys had sugar.",
+  "file": "vo/line4.wav",
+  "dur": 2.011,
+  "sr": 24000
+ },
+ {
+  "i": 5,
+  "text": "All fake. Moms still saw hyper.",
+  "file": "vo/line5.wav",
+  "dur": 1.808,
+  "sr": 24000
+ },
+ {
+  "i": 6,
+  "text": "So the sugar rush?",
+  "file": "vo/line6.wav",
+  "dur": 0.948,
+  "sr": 24000
+ },
+ {
+  "i": 7,
+  "text": "It's in the grown-ups' eyes.",
+  "file": "vo/line7.wav",
+  "dur": 1.202,
+  "sr": 24000
+ }
+]

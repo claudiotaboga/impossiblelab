@@ -1,0 +1,48 @@
+{
+    "episode_id": "TIL-50",
+    "status": "ready",
+    "qa_passed": true,
+    "width": 1080,
+    "height": 1920,
+    "duration_seconds": 15.0,
+    "title": "Does sugar make kids hyper? Blind trials say no",
+    "video_url": "https://raw.githubusercontent.com/claudiotaboga/impossiblelab/main/episodes/50-sugar-kids-hyper/video.mp4",
+    "caption": "Sugar doesn't make kids hyper. 🧁🧒\n\nIn blind trials, children got either real sugar or a sugar-free sweetener, and nobody in the room knew which. A meta-analysis of 23 such trials found no effect of sugar on behaviour or thinking: across 14 measures, every result was compatible with zero (Wolraich, Wilson & White 1995, JAMA; the authors note a small effect in some children can't be ruled out). Then 35 boys aged 5–7, all \"sugar sensitive\" by their mothers' account, ALL got the fake sweetener. Mothers told their son had sugar rated him more hyperactive, and watched and criticised him more (Hoover & Milich 1994, J Abnorm Child Psychol). Verdict: the sugar rush is in the grown-ups' eyes. Sources: Wolraich 1995; Hoover & Milich 1994.\n\nFor the aunt who blames the Christmas cookies for every tantrum.\n\nTomorrow: does swallowed gum really stay in you for 7 years? 🔔 Follow @the.impossible.lab (or subscribe on YouTube) so you don't miss it.\n\n⚠️ Don't try this. Don't load kids up with sugar to test it: it's still bad for their teeth. Worried about behaviour? Talk to a doctor.\n\n#science #sugar #parenting #mythbusting #kids #didyouknow #psychology #theimpossiblelab",
+    "sources": [
+        "https://pubmed.ncbi.nlm.nih.gov/7474248/ (Wolraich ML, Wilson DB, White JW 1995, JAMA 274(20):1617-1621: meta-analysis of 16 reports / 23 within-subject placebo-controlled blinded studies; effect sizes -0.14 to +0.30 across 14 constructs, every 95 % CI includes 0; small effect or subset effect not ruled out)",
+        "https://uknowledge.uky.edu/psychology_facpub/13 (Hoover DW, Milich R 1994, J Abnorm Child Psychol 22(4):501-515, doi 10.1007/BF02168088: 35 boys aged 5-7 reported sugar-sensitive, all given aspartame placebo; mothers told 'sugar' rated sons significantly more hyperactive)"
+    ],
+    "disclaimer": "⚠️ Don't try this. (card: Don't try this on kids. Worried? Ask a doctor.)",
+    "qa": {
+        "duration_s": 15.0,
+        "resolution": "1080x1920",
+        "video": "H.264 High yuv420p, 24 fps (360 frames), faststart",
+        "audio": "AAC LC 128k 48 kHz stereo",
+        "max_1s_video_mbps": 2.95,
+        "loudness_lufs": -14.0,
+        "true_peak_dbfs": -2.0,
+        "loop_raw_frame_diff": 0.0021,
+        "frames_inspected": [
+            "0.3",
+            "1.0",
+            "2.6",
+            "3.6",
+            "4.9",
+            "5.2",
+            "6.2",
+            "6.6",
+            "7.5",
+            "9.6",
+            "10.4",
+            "11.4",
+            "12.6",
+            "13.7",
+            "14.6",
+            "14.95"
+        ],
+        "hook": "title SUGAR DOESN'T MAKE / KIDS HYPER readable from frame 0; spoken verdict ends 1.83 s; E22 hand + cupcake in frame 0",
+        "fixes": "labels moved off the title band and frame edges after test stills; 3D '23 TRIALS' label under the caption removed, frames 110-162 re-rendered",
+        "render": "360 frames in ~67 min (2-3 processes, SPP 4, 18-25 s/frame each, bpy 5.3.1)",
+        "sha256": "558c0b92b761adb3601af1b411d907da860da61bbada8ad53f38de867bf365dc"
+    }
+}

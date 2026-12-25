@@ -4,13 +4,13 @@ from kokoro_onnx import Kokoro
 from config import VOICE, VOICE_SPEED
 
 LINES = [
-    "Knuckle cracking doesn't cause arthritis.",
-    "The pop? A gas pocket forming.",
-    "One doctor cracked one hand for fifty years.",
-    "Neither got arthritis.",
-    "A study of two hundred people: no link.",
-    "So Dad's habit?",
-    "Annoying. Not arthritis.",
+    "Sugar doesn't make kids hyper.",
+    "Blind tests gave kids real or fake sugar.",
+    "Twenty-three trials: no difference.",
+    "Then moms were told their boys had sugar.",
+    "All fake. Moms still saw hyper.",
+    "So the sugar rush?",
+    "It's in the grown-ups' eyes.",
 ]
 
 k = Kokoro("models/kokoro-v1.0.onnx", "models/voices-v1.0.bin")

@@ -10,21 +10,21 @@ def font(w, s): return ImageFont.truetype(F + f"Inter-{w}.otf", s)
 AMBER = (255, 176, 46); WHITE = (255, 255, 255); INK = (18, 12, 6)
 
 # ---- per-episode content: the only block to change for a new episode ----
-EP_NUM = 49   # W-lane N11, E29 care-stake r5, E22 hand constant
-TITLE = ["KNUCKLE CRACKING", "DOESN'T CAUSE ARTHRITIS"]
+EP_NUM = 50   # W-lane N12, E29 care-stake r6, E22 hand constant
+TITLE = ["SUGAR DOESN'T MAKE", "KIDS HYPER"]
 FACTS = [  # (start, end, text) — times match the narration lines
-    (2.75, 4.30, "THE POP = A GAS POCKET FORMING (MRI)"),
-    (4.65, 6.85, "ONE HAND: ≥ 36,500 CRACKS IN 50 YEARS"),
-    (8.50, 9.35, "HAND ARTHRITIS: 18 % VS 22 %"),
+    (2.15, 4.45, "BLIND: SUGAR OR A SWEETENER, NOBODY KNEW"),
+    (4.80, 6.60, "23 BLIND TRIALS · NO EFFECT FOUND"),
+    (9.10, 10.85, "35 BOYS · ALL GOT THE FAKE SUGAR"),
 ]
-CARD_SUB = "Studies found no link between the habit and hand arthritis"
-CARD = [("One hand, 50 years", "0 OA", "Unger 1998 · Arthritis Rheum 41:949"),
-        ("Hand OA rate", "18 vs 22 %", "DeWeber 2011 · JABFM, 215 adults"),
-        ("The pop", "cavity", "Kawchuk 2015 · PLOS ONE, live MRI"),
+CARD_SUB = "In blind trials, sugar did not change kids' behaviour"
+CARD = [("Blind trials", "23", "Wolraich 1995 · JAMA 274:1617"),
+        ("Effect on behaviour", "≈ 0", "all 14 measures: CI includes 0"),
+        ("Told \"sugar\"", "more hyper", "Hoover & Milich 1994 · 35 boys"),
        ]
-DISCLAIMER = "Don't try this: pain or swelling? See a doctor."
+DISCLAIMER = "Don't try this on kids. Worried? Ask a doctor."
 DISC_COLOR = (255, 120, 90)   # red "Don't try this."
-NEXT = "TOMORROW: DOES SUGAR MAKE KIDS HYPER?"   # binds TIL-50 = N12
+NEXT = "TOMORROW: SWALLOWED GUM, 7 YEARS?"   # binds TIL-51 = N13
 LOW_LINES = set()   # two-row captions that start 40 px lower; empty by default
 NEXT_START = round(CARD_START + 0.40, 2)
 
