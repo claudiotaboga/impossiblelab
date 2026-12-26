@@ -1,0 +1,44 @@
+{
+ "episode_id": "TIL-52",
+ "status": "ready",
+ "qa_passed": true,
+ "width": 1080,
+ "height": 1920,
+ "duration_seconds": 15.0,
+ "title": "What if you swam in syrup? Scientists actually tried it",
+ "video_url": "https://raw.githubusercontent.com/claudiotaboga/impossiblelab/main/episodes/52-swim-in-syrup/video.mp4",
+ "caption": "What if you swam in syrup? You'd be just as fast. 🏊‍♂️🍯\n\nIn 2004 two University of Minnesota scientists, Brian Gettelfinger and Edward Cussler, filled a 25 m pool with about 310 kg of guar gum (a food thickener) until the water was about twice as thick. 16 swimmers raced in both pools. Their times changed by no more than about 4 %, and neither pool was consistently faster: thicker water drags you back more, but every stroke also pushes against more. Cussler said the goo looked like snot. The study won an Ig Nobel Prize in 2005. Sources: Gettelfinger & Cussler 2004, AIChE Journal 2004; Nature News (Hopkin) 2004.\n\nSend this to the friend who swims like they're in syrup anyway.\n\nTomorrow: what if you jumped into a hole through the Earth? 🔔 Follow @the.impossible.lab (or subscribe on YouTube) for a new impossible experiment every day.\n\n⚠️ Don't try this. That pool took 22 permits, and a goo-filled pool is slippery and hard to clean. Swim only where there's a lifeguard.\n\n#science #physics #swimming #whatif #experiment #ignobel #funfacts #theimpossiblelab",
+ "sources": [
+  "Gettelfinger B, Cussler EL. 2004. Will humans swim faster or slower in syrup? AIChE Journal 50(11). doi:10.1002/aic.10389",
+  "Hopkin M. 2004. Swimming in syrup is as easy as water. Nature News, 20 Sep 2004. doi:10.1038/news040920-2 https://www.nature.com/news/2004/040920/full/news040920-2.html",
+  "University of Minnesota CSE: Taking the plunge for science wins Ig Nobel Award (2005 Ig Nobel Prize in Chemistry) https://cse.umn.edu/node/38026"
+ ],
+ "disclaimer": "⚠️ Don't try this. That pool took 22 permits, and a goo-filled pool is slippery and hard to clean. Swim only where there's a lifeguard.",
+ "qa": {
+  "duration_s": 15.0,
+  "resolution": "1080x1920",
+  "video": "H.264 High yuv420p, 24 fps (360 frames), faststart",
+  "audio": "AAC LC 128k 48 kHz stereo",
+  "max_1s_video_mbps": 2.37,
+  "loudness_lufs": -14.1,
+  "true_peak_dbfs": -1.9,
+  "frames_inspected": [
+   "0.08",
+   "1.0",
+   "2.6",
+   "4.4",
+   "6.3",
+   "7.0",
+   "9.0",
+   "11.0",
+   "12.4",
+   "13.3",
+   "14.6"
+  ],
+  "hook": "title WHAT IF YOU SWAM IN SYRUP? from frame 0; water vs syrup race side by side in frame 0; answer spoken by 1.5 s",
+  "fixes": "labels shrunk and moved, deck overlap (black wedge) fixed, duplicate 310 kg 3D label removed, cameras widened after test stills",
+  "render": "360 frames, bpy 5.3.1 Cycles CPU 486x864, ~10 s/frame, resumed once",
+  "caption_checks": "⚠️ Don't try this. line before hashtags, 🔔 follow line, share line, 8 hashtags",
+  "sha256": "20905a858283b4b00c2f07ab38f34841520a78721ee6ec12092464942c28d2e1"
+ }
+}

@@ -269,6 +269,20 @@ Median = median views of reels posted ≥ 3 days ago among each account's last ~
 
 Transferable principles (hypotheses, not copied): (1) small format peers again earn 0.60–0.75 views per follower vs ≤ 0.24 for large accounts; (2) what.if.explainer's outliers are bodily or family reveals told to "you" (lips, moving out, grandma, toe), with 4.4 k median and several 100 k+ spikes — outliers come from emotional/bodily premises, not from the mechanical ones (their dad-themed physics posts 1.2–7 k = median); (3) simloop.lab's 45–53× outliers pair an everyday kid/object stake with a "same setup, one change" prediction; our E27 copy-free version produced 0 shares. Account swaps: none (9 accounts, 4 under 160 k). No copying.
 
+## Competitor group (checked 26 Dec 2026 17:17 CET via Make scenario 8550000, exec 02a64745… status success; IG Business Discovery; public counts only; interactive, for the recovery plan)
+| Account | Followers | Median reel views (n, ≥ 3 d) | Best recent reel ÷ median |
+|---|---|---|---|
+| what.if.explainer | 7,461 | 5.3 k (15) | lips never touch 2.28 M (431×); part of you never left your mom 556 k (105×); same kitten, two homes 310 k (59×); posting slowed (19 posts) |
+| simloop.lab | 16,074 | 4.5 k (11) | falling water breaks up 110 k (24×, 1 d); cut the rope, anvil goes up 93 k (20×); truck tight turn 86 k (19×) |
+| thephysicsgirl | 572 k | 118 k (14) | 3D embroidered solar system 2.47 M (21×; craft, low transfer) |
+| sciencechannel | 2.65 M | 52 k (9) | what's in this sauce 968 k (19×, food reveal) |
+| cleoabram | 3.29 M | 416 k (15) | Holotile treadmill 3.31 M (7.9×); hole through the Earth 597 k (1.4×) |
+| astrumspace | 31.8 k | 2.4 k (15) | Voyager light-day 7.0 k (2.9×, space) |
+| zackdfilms | 11.62 M | 1.59 M (3, thin) | wedding ring lost cutting a Christmas tree 3.96 M (2.5×, young) |
+| scishow | 147.6 k | 9.4 k (9) | 2.1× max |
+| kurzgesagt | 1.61 M | 322 k (5) | deadliest kitchen ingredient 424 k (1.3×); moon base 99 k (0.3×) |
+Us: 7 followers, median 782 IG views, best 3,285 (4.2×). Principles → STRATEGY.md "RECOVERY PLAN / PLAYBOOK v4" (Claudio approved 26 Dec 17:37 CET).
+
 ## Experiment backlog
 | ID | Idea | Variable | Primary metric | Status |
 |---|---|---|---|---|

@@ -1,0 +1,48 @@
+{
+ "voice": "af_heart",
+ "speed": 1.1,
+ "lines": [
+  {
+   "i": 1,
+   "text": "Syrup won't slow your swim.",
+   "start": 0.2,
+   "dur": 1.297
+  },
+  {
+   "i": 2,
+   "text": "Scientists filled a real pool with goo,",
+   "start": 1.697,
+   "dur": 1.912
+  },
+  {
+   "i": 3,
+   "text": "twice as thick as water.",
+   "start": 3.809,
+   "dur": 1.288
+  },
+  {
+   "i": 4,
+   "text": "Swimmers' times changed less than four percent.",
+   "start": 5.297,
+   "dur": 2.252
+  },
+  {
+   "i": 5,
+   "text": "Thick goo drags more, but each stroke pushes harder.",
+   "start": 7.749,
+   "dur": 2.594
+  },
+  {
+   "i": 6,
+   "text": "The catch?",
+   "start": 10.543,
+   "dur": 0.575
+  },
+  {
+   "i": 7,
+   "text": "The scientist said it looked like snot.",
+   "start": 11.318,
+   "dur": 1.703
+  }
+ ]
+}
