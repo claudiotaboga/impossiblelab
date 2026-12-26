@@ -51,13 +51,13 @@
 | 47 | TIL-47 | 23 Dec 2026 16:00 (on time; webhook 16:00:03, exec from 16:00:05; publish-only run; from READY) | Your stomach's surface lining is replaced every 3–6 days (N18, binding; E29 care-stake r3) | Your stomach lining is days old. | 15.0 s | 61a4b4ddcb2445509cfbf3e286702738 · FB ad27bc084c2a4c60b1defad8249b2231 | [DhSytUnhU_q](https://www.instagram.com/reel/DhSytUnhU_q/) | [5isBEqbsVc8](https://youtube.com/shorts/5isBEqbsVc8) |
 | 48 | TIL-48 | 24 Dec 2026 16:00 (on time; webhook 16:00:04, exec from 16:00:06; publish-only run; from READY) | About a tenth of your skeleton is rebuilt every year, faster in spongy bone (N19, binding; E29 care-stake r4) | Your skeleton is rebuilding right now. | 15.0 s | f840427fe85b4d21b352e84be555f6b9 · FB a179ee5fd177457dbac7c03186f5111a | [DhVXiyChz7E](https://www.instagram.com/reel/DhVXiyChz7E/) | [otMXGlxROQw](https://youtube.com/shorts/otMXGlxROQw) |
 | 49 | TIL-49 | 25 Dec 2026 16:00 (on time; webhook 16:00:00, exec from 16:00:01; publish-only run; from READY) | Knuckle cracking isn't linked to hand arthritis: the pop is a gas cavity forming; Unger's 50-year one-hand test + DeWeber 2011 (18 % vs 22 %) (N11, binding; E29 care-stake r5) | Knuckle cracking doesn't cause arthritis. | 15.0 s | b84633886301484dae84b72a515ab436 · FB cabcba7892584e2e8a7c8ca36373f88b | [DhX8YdUhxML](https://www.instagram.com/reel/DhX8YdUhxML/) | [YBGQ3lFeURg](https://youtube.com/shorts/YBGQ3lFeURg) |
+| 50 | TIL-50 | 26 Dec 2026 16:00 (on time; webhook 16:00:04, exec from 16:00:06; publish-only run; from READY) | Sugar doesn't make kids hyper: 23 blind trials found no effect; mothers told "sugar" saw hyper boys who all got a fake sweetener (Wolraich 1995 JAMA; Hoover & Milich 1994) (N12, binding; E29 care-stake r6) | Sugar doesn't make kids hyper. | 15.0 s | b27a25e688d54a20b0389d2338e3f24e · FB 9a81d9e53cd54ca7ac74609776249d75 | [DhahHy1IOMK](https://www.instagram.com/reel/DhahHy1IOMK/) | [3OJWA8t8qnw](https://youtube.com/shorts/3OJWA8t8qnw) |
 
 ## READY TO PUBLISH
 Buffer: the daily run publishes the first entry here at 16:00 EET (its `meta.json` is final and its video is already hosted), moves it to the register, then builds the next episode into this section.
 
 | Episode ID | Folder | Premise | Hook line | Length | SHA-256 | Built |
 |---|---|---|---|---|---|---|
-| TIL-50 | episodes/50-sugar-kids-hyper | Sugar doesn't make kids hyper: 23 blind trials found no effect; mothers told "sugar" saw hyper boys who had all got a fake sweetener (Wolraich 1995 JAMA; Hoover & Milich 1994) (N12, binding; E29 care-stake r6) | Sugar doesn't make kids hyper. | 15.0 s | 558c0b92b761adb3601af1b411d907da860da61bbada8ad53f38de867bf365dc | 25 Dec 2026 (QA pass; raw URL 200 + SHA verified) |
 
 **PARKED (not for the guard):** TIL-35 turkey myth (episodes/35-turkey-whatif, What-If 30 s, SHA 9c1025d9…, QA pass) — parked 10 Dec by Claudio's "Go back to normal format everyday"; not to be published unless Claudio asks.
 
