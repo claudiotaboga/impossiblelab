@@ -43,6 +43,7 @@
   "hook": "title SWALLOWED GUM / DOESN'T STAY 7 YEARS readable from frame 0; '7 YEARS?' tag from 0.1 s; spoken verdict ends 2.20 s; E22 hand + gum stick in frame 0",
   "fixes": "acid box removed, stomach label moved off the title band, DAY labels moved off the frame edges after test stills; DAY 2 tag moved above the captions, frames 165-185 re-rendered",
   "render": "360 frames in ~60 min (2 processes, SPP 6, ~22 s/frame each, bpy 5.3.1) + 21-frame fix 3 min",
-  "caption_checks": "⚠️ Don't try this. line before hashtags, 🔔 follow line, share line, 8 hashtags, no question bait"
+  "caption_checks": "⚠️ Don't try this. line before hashtags, 🔔 follow line, share line, 8 hashtags, no question bait",
+  "sha256": "85c6dcaf43e3b11b2a3c8c1e19c17e8c1432aac3faae0ccf3cf0f203d6b662b6"
  }
 }
