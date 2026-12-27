@@ -20,14 +20,13 @@ Verified science, sources in meta.json · "⚠️ Don't try this." on caption + 
 - Recovery plan gates: 3 Jan median IG reach TIL-52..58 ≥ 1,000 · 10 Jan shares + saves per 1,000 reach ≥ 3 (now 0.37) · 17 Jan ≥ 1 reel ≥ 5× median (≈ 3,000 reach / 5,000 views) else report to Claudio · 31 Jan IG ≥ 100 followers, YT ≥ 50 subs.
 - Bet opening (rule 2) first used on TIL-53; compare TIL-53+ 24 h hook hold vs TIL-52 (no bet).
 - Hybrid test TIL-57..62: TIL-58/60/62 open on a Higgsfield realistic shot (spec STRATEGY.md "AI-picture test — HYBRID"; cap 45 credits/reel, stop < 60 balance); TIL-57/59/61 all-Blender controls. Credits used so far: 0.
-- E29 care-stake STOPPED 26 Dec; final week TIL-44..50 median reach 211 (0.36×).
-- E31 (Claudio yes): one reel, first-hour pinned reply by Claudio — no run tool can post IG comments.
+- E29 STOPPED 26 Dec (final week median reach 211).
 
 ## NEXT BUILD
 TIL-54 = B1 raw vs boiled egg (binding). Then RECOVERY QUEUE in EPISODES.md, alternating V/B: V3 teaspoon of neutron star (check vs the "no space settings" ban: keep it on Earth, kitchen scale) · B2 ice cube on wood vs metal · V4 penny from the Empire State Building · V5 Dead Sea swim · V6 bubbly water sinking. TIL-55 = V3 · TIL-56 = B2 · TIL-57 control · TIL-58 hybrid (V4 penny: realistic street/penny hook shot). Keep ≥ 6 untaken items (append when low).
 
 ## Winner family (rule D)
-Top IG: olive-oil pool 3,285 · hot water 1,947 · mercury 1,779 · ice warship 1,739 · coffee 1,731 · skates 1,531. Rule: YOU/your body + a kitchen or everyday object/liquid + an outcome that sounds wrong; object you can SEE beats invisible body process.
+Top IG views: olive-oil pool 3,285 · hot water 1,947 · mercury 1,779. Rule: YOU/your body + a kitchen or everyday object/liquid + an outcome that sounds wrong; object you can SEE beats invisible body process.
 
 ## Latest numbers (27 Dec 15:01 CET guard capture)
 IG followers 7 · YT subs 12 · views 92,576 (IG 45,661 + YT 46,915) · IG shares + saves 12 lifetime (0.37 / 1,000 reach) · 0 breakouts (none ≥ 2× median at 24 h) · rolling median IG reach 590 (49 reels ≥ 20 h); last 7 (TIL-44..50) median 211. TIL-50 24 h: reach 211, hold 56.3 %, watch 7.2 s.
