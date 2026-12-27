@@ -59,6 +59,7 @@ Buffer: the daily run publishes the first entry here at 16:00 EET (its `meta.jso
 
 | Episode ID | Folder | Premise | Hook line | Length | SHA-256 | Built |
 |---|---|---|---|---|---|---|
+| TIL-53 | episodes/53-hole-through-earth | What if you fell through a hole through the Earth? Vacuum tunnel: out the other side in ≈ 38 min (Klotz 2015, PREM 38 min 11 s; uniform 42 min 12 s); with air: stuck in the middle (Concannon & Giordano 2016). Recovery plan r2, V2 OUTLIER, bet opening, all-Blender | Fall through Earth: stuck, or out? | 15.0 s | 5bac333ed0ca204af287665a810988f092b8bb7dcead46388919349db0d7c4f0 | 27 Dec 2026 (daily run) |
 
 **PARKED (not for the guard):** TIL-51 swallowed-gum myth (episodes/51-swallowed-gum-7-years, SHA 85c6dcaf…, QA pass) — pulled from READY 26 Dec by Claudio's recovery decision ("improve immediately"); E29 family/health myths are banned; reuse only if Claudio asks. TIL-35 turkey myth (episodes/35-turkey-whatif, What-If 30 s, SHA 9c1025d9…, QA pass) — parked 10 Dec by Claudio's "Go back to normal format everyday"; not to be published unless Claudio asks.
 
@@ -66,7 +67,7 @@ Buffer: the daily run publishes the first entry here at 16:00 EET (its `meta.jso
 
 **RECOVERY QUEUE (approved by Claudio 26 Dec; see STRATEGY.md "RECOVERY PLAN / PLAYBOOK v4"). Take these, top to bottom, before anything below; alternate OUTLIER (V) and BASE (B) items.** Every figure is a starting claim to verify against the named source before use; every reel opens on a bet.
 - ~~V1~~ **built TIL-52** 26 Dec: WHAT IF YOU SWAM IN SYRUP? (end card binds V2 "TOMORROW: FALL THROUGH THE EARTH").
-- V2. **WHAT IF YOU JUMPED INTO A HOLE THROUGH THE EARTH?** Fall ≈ 38 min end to end with Earth's real density profile (Klotz 2015, Am J Phys 83:231; uniform-density textbook answer ≈ 42 min); peak speed near the centre ≈ 8 km/s; air drag would stop you near the centre. Control: a dropped ball on the surface vs you in the shaft. Kicker: you pop out at the other side and fall back, forever (without air).
+- ~~V2~~ **built TIL-53** 27 Dec (READY for 28 Dec; end card binds B1 "TOMORROW: RAW EGG OR BOILED EGG?"). V2. **WHAT IF YOU JUMPED INTO A HOLE THROUGH THE EARTH?** Fall ≈ 38 min end to end with Earth's real density profile (Klotz 2015, Am J Phys 83:231; uniform-density textbook answer ≈ 42 min); peak speed near the centre ≈ 8 km/s; air drag would stop you near the centre. Control: a dropped ball on the surface vs you in the shaft. Kicker: you pop out at the other side and fall back, forever (without air).
 - B1. **BASE: Same egg, one spun, one still: which is raw?** A raw egg spins slowly and keeps turning after you stop it (liquid inside keeps moving); a boiled one spins fast and stops dead. Bet: "Which one is raw?" Verify (Exploratorium / physics teaching source).
 - V3. **WHAT IF YOU HELD A TEASPOON OF NEUTRON STAR?** A teaspoon (≈ 5 mL) weighs billions of tonnes (verify: NASA/Goddard ≈ 10^17 kg/m³ → ≈ 5×10^11 kg ≈ "as much as a mountain"). Control: a teaspoon of sugar on a scale. Kicker: it falls through the floor and the Earth.
 - B2. **BASE: Same ice cube on wood vs metal: which melts first?** Metal feels colder but melts the ice faster (conducts heat in); bet "Which melts first?" Verify (Exploratorium "Melting ice" / physics source).
