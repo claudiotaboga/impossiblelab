@@ -1,0 +1,50 @@
+{
+ "episode_id": "TIL-53",
+ "status": "ready",
+ "qa_passed": true,
+ "width": 1080,
+ "height": 1920,
+ "duration_seconds": 15.0,
+ "title": "What if you fell through a hole in the Earth?",
+ "video_url": "https://raw.githubusercontent.com/claudiotaboga/impossiblelab/main/episodes/53-hole-through-earth/video.mp4",
+ "caption": "What if you jumped into a hole straight through the Earth? You'd come out the other side. 🌍🕳️\n\nWith no air in the tunnel, gravity speeds you up all the way to the centre, and that speed carries you up the far side, where you stop right at the surface. With Earth's real density (a heavy core), the trip takes about 38 minutes (38 min 11 s, Klotz 2015); the classic uniform-Earth answer is about 42 minutes. Then you'd fall back, again and again. With air, drag caps your speed almost at once and you end up bobbing around the centre: stuck in the middle (Concannon & Giordano 2016). Sources: Klotz, American Journal of Physics 83, 231 (2015); Concannon & Giordano, arXiv:1606.01852 (2016).\n\nSend this to the friend who'd volunteer to jump first.\n\nTomorrow: raw egg or boiled egg, can you tell by spinning them? 🔔 Follow @the.impossible.lab (or subscribe on YouTube) for a new impossible experiment every day.\n\n⚠️ Don't try this. No such hole exists: the deepest ever drilled (Kola) stops at about 12 km, and jumping into any deep shaft or hole is deadly.\n\n#science #physics #whatif #gravity #earth #funfacts #experiment #theimpossiblelab",
+ "sources": [
+  "Klotz AR. 2015. The gravity tunnel in a non-uniform Earth. American Journal of Physics 83, 231. doi:10.1119/1.4898780 (arXiv:1308.1342): PREM 38 min 11 s; uniform density 42 min 12 s",
+  "Concannon TG, Giordano G. 2016. Gravity tunnel drag. arXiv:1606.01852: with air, terminal velocity is reached almost at once; the traveller oscillates with small amplitude about the centre",
+  "Phys.org, March 2015: New way to calculate how long it would take to fall through a hole in the Earth https://phys.org/news/2015-03-fall-hole-earth.html",
+  "Scientific American: How deep is the deepest hole in the world? (Kola Superdeep Borehole, 12,262 m) https://www.scientificamerican.com/article/how-deep-is-the-deepest-hole-in-the-world/"
+ ],
+ "disclaimer": "⚠️ Don't try this. No such hole exists: the deepest ever drilled (Kola) stops at about 12 km, and jumping into any deep shaft or hole is deadly.",
+ "qa": {
+  "duration_s": 15.0,
+  "resolution": "1080x1920",
+  "video": "H.264 High yuv420p, 24 fps (360 frames), faststart",
+  "audio": "AAC LC 128k 48 kHz stereo",
+  "max_1s_video_mbps": 2.72,
+  "loudness_lufs": -14.1,
+  "true_peak_dbfs": -1.9,
+  "frames_inspected": [
+   "0.3",
+   "1.0",
+   "2.6",
+   "4.2",
+   "6.3",
+   "7.0",
+   "8.0",
+   "9.6",
+   "10.2",
+   "11.2",
+   "12.4",
+   "13.3",
+   "14.6",
+   "14.95"
+  ],
+  "hook": "title WHAT IF YOU FELL THROUGH THE EARTH? + bet pills STUCK IN THE MIDDLE or OUT THE OTHER SIDE from frame 0; red ? ring at the centre, green ? ring at the far exit; reveal ✓ OUT THE OTHER SIDE at 7.25 s",
+  "fixes": "test stills: Earth too small + pastel emission (deeper colours, lens 21.5→25.8→21.5 with exit close-up), bet pills covered the head (moved to y 426), exit hidden by captions (close-up cut 6.9–9.9 s)",
+  "loop": "frames 350–359 replay the hook; frame 359 vs 0 mean diff 0.003",
+  "render": "360 frames, bpy 5.3.1 Cycles CPU 486x864, 8 samples, 2 processes ≈ 11 s/frame, 36 min",
+  "caption_checks": "⚠️ Don't try this. line before hashtags, 🔔 follow line, share line, 8 hashtags, no bait",
+  "higgsfield_credits": 0,
+  "sha256": "5bac333ed0ca204af287665a810988f092b8bb7dcead46388919349db0d7c4f0"
+ }
+}

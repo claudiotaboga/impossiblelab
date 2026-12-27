@@ -4,13 +4,13 @@ from kokoro_onnx import Kokoro
 from config import VOICE, VOICE_SPEED
 
 LINES = [
-    "Sugar doesn't make kids hyper.",
-    "Blind tests gave kids real or fake sugar.",
-    "Twenty-three trials: no difference.",
-    "Then moms were told their boys had sugar.",
-    "All fake. Moms still saw hyper.",
-    "So the sugar rush?",
-    "It's in the grown-ups' eyes.",
+    "Fall through Earth: stuck, or out?",
+    "Jump into a hole through the Earth.",
+    "Gravity speeds you up to the centre,",
+    "then your speed carries you out the other side.",
+    "About thirty-eight minutes, end to end.",
+    "The catch?",
+    "Air drag would leave you stuck in the middle.",
 ]
 
 k = Kokoro("models/kokoro-v1.0.onnx", "models/voices-v1.0.bin")

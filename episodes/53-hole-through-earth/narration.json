@@ -1,0 +1,48 @@
+{
+ "voice": "af_heart",
+ "speed": 1.1,
+ "lines": [
+  {
+   "i": 1,
+   "text": "Fall through Earth: stuck, or out?",
+   "start": 0.2,
+   "dur": 1.863
+  },
+  {
+   "i": 2,
+   "text": "Jump into a hole through the Earth.",
+   "start": 2.263,
+   "dur": 1.55
+  },
+  {
+   "i": 3,
+   "text": "Gravity speeds you up to the centre,",
+   "start": 4.013,
+   "dur": 1.634
+  },
+  {
+   "i": 4,
+   "text": "then your speed carries you out the other side.",
+   "start": 5.847,
+   "dur": 1.893
+  },
+  {
+   "i": 5,
+   "text": "About thirty-eight minutes, end to end.",
+   "start": 7.94,
+   "dur": 1.802
+  },
+  {
+   "i": 6,
+   "text": "The catch?",
+   "start": 9.942,
+   "dur": 0.575
+  },
+  {
+   "i": 7,
+   "text": "Air drag would leave you stuck in the middle.",
+   "start": 10.717,
+   "dur": 1.848
+  }
+ ]
+}

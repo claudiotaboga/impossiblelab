@@ -10,21 +10,25 @@ def font(w, s): return ImageFont.truetype(F + f"Inter-{w}.otf", s)
 AMBER = (255, 176, 46); WHITE = (255, 255, 255); INK = (18, 12, 6)
 
 # ---- per-episode content: the only block to change for a new episode ----
-EP_NUM = 50   # W-lane N12, E29 care-stake r6, E22 hand constant
-TITLE = ["SUGAR DOESN'T MAKE", "KIDS HYPER"]
+EP_NUM = 53   # Recovery plan r2 · V2 (binding from TIL-52) · all-Blender
+TITLE = ["WHAT IF YOU FELL", "THROUGH THE EARTH?"]
 FACTS = [  # (start, end, text) — times match the narration lines
-    (2.15, 4.45, "BLIND: SUGAR OR A SWEETENER, NOBODY KNEW"),
-    (4.80, 6.60, "23 BLIND TRIALS · NO EFFECT FOUND"),
-    (9.10, 10.85, "35 BOYS · ALL GOT THE FAKE SUGAR"),
+    (7.95, 9.80, "38 MIN · REAL EARTH (42 IF UNIFORM)"),
+    (10.75, 12.10, "AIR DRAG CAPS YOUR SPEED"),
 ]
-CARD_SUB = "In blind trials, sugar did not change kids' behaviour"
-CARD = [("Blind trials", "23", "Wolraich 1995 · JAMA 274:1617"),
-        ("Effect on behaviour", "≈ 0", "all 14 measures: CI includes 0"),
-        ("Told \"sugar\"", "more hyper", "Hoover & Milich 1994 · 35 boys"),
+CARD_SUB = "A frictionless tunnel straight through Earth's centre"
+CARD = [("Real Earth", "38 min", "Klotz 2015 · Am J Phys 83:231"),
+        ("Uniform Earth", "42 min", "textbook model · same paper"),
+        ("Air in the tunnel", "stuck", "Concannon & Giordano 2016 · arXiv"),
        ]
-DISCLAIMER = "Don't try this on kids. Worried? Ask a doctor."
+DISCLAIMER = "Don't try this. No such hole exists: the deepest is 12.3 km."
 DISC_COLOR = (255, 120, 90)   # red "Don't try this."
-NEXT = "TOMORROW: SWALLOWED GUM, 7 YEARS?"   # binds TIL-51 = N13
+NEXT = "TOMORROW: RAW EGG OR BOILED EGG?"   # binds TIL-54 = B1
+# bet (recovery plan rule 2): two options side by side from frame 0, then each pays off
+RED_B, GREEN_B = (225, 55, 40), (30, 170, 75)
+BET_END = 7.25          # both options until the reveal (traveller reaches the far side)
+OUT_END = 9.84          # "OUT" alone until "The catch?"
+STUCK_START = 12.22      # air run settles at the centre
 LOW_LINES = set()   # two-row captions that start 40 px lower; empty by default
 NEXT_START = round(CARD_START + 0.40, 2)
 
@@ -80,6 +84,19 @@ def frame(f):
     for i, row in enumerate(TITLE):
         shadow_text(img, (W / 2, y0 + i * size * 1.12), row, tf, WHITE if i == 0 else AMBER)
 
+    # bet pills
+    bf = font("ExtraBold", 34)
+    if t < BET_END:
+        al = ease((BET_END - t) / 0.25)
+        pill(img, W / 2 - 252, 426, "STUCK IN THE MIDDLE", bf, RED_B, WHITE, pad=(22, 14), a=al)
+        pill(img, W / 2 + 252, 426, "OUT THE OTHER SIDE", bf, GREEN_B, WHITE, pad=(22, 14), a=al)
+        shadow_text(img, (W / 2, 426), "or", font("Black", 34), WHITE, blur=6)
+    elif t < OUT_END:
+        al = min(ease((t - BET_END) / 0.25), ease((OUT_END - t) / 0.25))
+        pill(img, W / 2, 552, "✓ OUT THE OTHER SIDE", font("ExtraBold", 40), GREEN_B, WHITE, pad=(28, 16), a=al)
+    elif STUCK_START <= t < CARD_START:
+        al = ease((t - STUCK_START) / 0.25)
+        pill(img, W / 2, 552, "WITH AIR: STUCK IN THE MIDDLE", font("ExtraBold", 40), RED_B, WHITE, pad=(28, 16), a=al)
     # fact chips
     for (a, b, txt) in FACTS:
         if a <= t <= b:
