@@ -1,0 +1,50 @@
+{
+ "episode_id": "TIL-54",
+ "status": "ready",
+ "qa_passed": true,
+ "width": 1080,
+ "height": 1920,
+ "duration_seconds": 15.0,
+ "title": "Raw egg or boiled egg? Spin them and watch",
+ "video_url": "https://raw.githubusercontent.com/claudiotaboga/impossiblelab/main/episodes/54-raw-or-boiled-egg/video.mp4",
+ "caption": "Raw egg or boiled egg? Spin both, stop them, let go: the raw one starts spinning again by itself. 🥚🌀\n\nA hard-boiled egg is solid, so when your fingertip stops the shell, the whole egg stops. A raw egg is mostly liquid (white ≈ 58 % + yolk ≈ 31 % of its weight; the shell is ≈ 11 %), and that liquid keeps turning after the shell stops, so it drags the shell back into motion. Spin a hard-boiled egg fast, about 10 turns a second, and it rises up onto its end; a raw egg's sloshing inside soaks up the energy, so it can't. Sources: Exploratorium, Science of Cooking \"Spin an egg\"; University of Illinois Extension \"Eggs: structure\"; Moffatt & Shimomura, Nature 416, 385 (2002).\n\nSend this to the friend who keeps boiled and raw eggs in the same carton.\n\nTomorrow: what if you held a teaspoon of neutron star? 🔔 Follow @the.impossible.lab (or subscribe on YouTube) for a new impossible experiment every day.\n\n⚠️ Don't try this. Not on the edge of a table: a raw egg that rolls off cracks into a slimy mess, and raw egg can carry Salmonella, so wash your hands after touching it.\n\n#science #physics #eggs #kitchenscience #experiment #funfacts #lifehack #theimpossiblelab",
+ "sources": [
+  "Exploratorium, The Accidental Scientist: Science of Cooking, Spin an egg (stopped and released, the hard-cooked egg stays still, the raw egg starts spinning again because the liquid inside kept moving) https://annex.exploratorium.edu/cooking/eggs/activity-spin.html",
+  "University of Illinois Extension, Eggs: structure (shell 11 %, white 58 %, yolk 31 % of the egg's weight) https://extension.illinois.edu/eggs-structure",
+  "Moffatt HK, Shimomura Y. 2002. Spinning eggs - a paradox resolved. Nature 416, 385-386; Plus magazine, Hardboiled detectives (a hard-boiled egg spun at about 10 rev/s rises onto its end; a raw egg's runny inside drags and it does not rise) https://plus.maths.org/content/hardboiled-detectives",
+  "CDC, Tips to reduce your risk of Salmonella from eggs (2010) https://www2c.cdc.gov/podcasts/media/pdf/SalmonellaInEggs%202.pdf"
+ ],
+ "disclaimer": "⚠️ Don't try this. Not on the edge of a table: a raw egg that rolls off cracks into a slimy mess, and raw egg can carry Salmonella, so wash your hands after touching it.",
+ "qa": {
+  "duration_s": 15.0,
+  "resolution": "1080x1920",
+  "video": "H.264 High yuv420p, 24 fps (360 frames), faststart",
+  "audio": "AAC LC 128k 48 kHz stereo",
+  "max_1s_video_mbps": 1.99,
+  "loudness_lufs": -14.1,
+  "true_peak_dbfs": -1.9,
+  "frames_inspected": [
+   "0.3",
+   "1.7",
+   "2.6",
+   "2.9",
+   "4.6",
+   "6.3",
+   "7.5",
+   "8.3",
+   "10.0",
+   "10.2",
+   "12.3",
+   "13.2",
+   "14.0",
+   "14.2"
+  ],
+  "hook": "title RAW EGG OR BOILED EGG? + bet pills EGG A / EGG B over the two eggs + WHICH IS RAW? from frame 0; reveal ✓ EGG A IS RAW at 5.95 s (raw egg restarts on its own)",
+  "fixes": "test stills: hook too tight + eggs clipped (lens 38 -> 31), pale wall/table (deeper wall tiles + wood), lollipop fist removed from the fingers, close-ups re-aimed so the egg sits above the captions, cut-away re-framed; card refs shortened (overlapped the labels)",
+  "loop": "frames 350-359 replay the hook; frame 359 vs 0 mean diff 0.000",
+  "render": "360 frames, bpy 5.3.1 Cycles CPU 486x864, 8 samples, 2 processes ≈ 20 s/frame, ≈ 62 min",
+  "caption_checks": "⚠️ Don't try this. line before hashtags, 🔔 follow line, share line, 8 hashtags, no bait",
+  "higgsfield_credits": 0,
+  "sha256": "a3f5d2aa9f966817ef325e963d0a6fbc4b87c9d046ec0b06dcfecd99b6181110"
+ }
+}

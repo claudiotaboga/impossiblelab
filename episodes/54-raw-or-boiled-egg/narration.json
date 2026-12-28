@@ -1,0 +1,48 @@
+{
+ "voice": "af_heart",
+ "speed": 1.1,
+ "lines": [
+  {
+   "i": 1,
+   "text": "Two eggs. Which one is raw?",
+   "start": 0.2,
+   "dur": 1.357
+  },
+  {
+   "i": 2,
+   "text": "Spin both. Stop them. Let go.",
+   "start": 1.757,
+   "dur": 2.029
+  },
+  {
+   "i": 3,
+   "text": "The cooked egg stays dead still.",
+   "start": 3.986,
+   "dur": 1.509
+  },
+  {
+   "i": 4,
+   "text": "The raw one starts spinning again by itself.",
+   "start": 5.695,
+   "dur": 2.087
+  },
+  {
+   "i": 5,
+   "text": "Nearly ninety percent is liquid,",
+   "start": 7.982,
+   "dur": 1.68
+  },
+  {
+   "i": 6,
+   "text": "and that liquid never stopped turning.",
+   "start": 9.862,
+   "dur": 1.559
+  },
+  {
+   "i": 7,
+   "text": "Spin a cooked egg fast: it stands up.",
+   "start": 11.621,
+   "dur": 2.004
+  }
+ ]
+}

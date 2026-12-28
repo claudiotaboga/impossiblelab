@@ -151,18 +151,21 @@ def tinkles(t0, dur, k=10):  # falling shards
 def pop(g=1.0, f=None):  # popcorn pop: short bright snap + small body
     n = int(0.09 * SR); tt = np.arange(n) / SR; f = f or rng.uniform(500, 1100)
     return (hp(rng.standard_normal(n), 1800) * np.exp(-tt * 90) * 0.9 + np.sin(2 * np.pi * f * tt) * np.exp(-tt * 60) * 0.6) * g
-# ---- episode 53 SFX: rumble at the rim, jump whoosh, rising fall whoosh, exit pop, air hiss, stuck thud ----
+# ---- episode 54 SFX: tick on the bet, spin whirr, finger taps, raw restart whirr, slosh, rising whirr + clack ----
 t1, t2, t3, t4, t5, t6, t7 = B["t"]; TL = B["t_loop"]
-put(sfx, rumble(1.6), 0.0, 0.10); put(sfx, tick(), 0.25, 0.10)
-put(sfx, whoosh(0.5, 400, 1600), B["t_jump"], 0.07)
-put(sfx, whoosh(2.2, 300, 2600), B["t_in"] + 0.2, 0.08)
-put(sfx, whoosh(1.6, 2600, 400, False), B["t_mid"], 0.07)
-put(sfx, pop(1.0, 900), B["t_out"], 0.22); put(sfx, plink(2400, 0.4), B["t_out"] + 0.1, 0.10)
-put(sfx, whoosh(0.35, 1800, 500, False), B["t_out"] - 0.7, 0.08)
-counter(t5 + 0.1, t5 + 1.3, 10, 1400, 2200, 0.05)
-put(sfx, whoosh(0.6, 500, 1800), t6 - 0.1, 0.07); put(sfx, wind(2.2, 0.8), B["t_aj"] + 0.2, 0.06)
-put(sfx, thud(0.40, 60), B["t_ac"] + 0.3, 0.30)
-put(sfx, rumble(0.4), TL, 0.08)
+def whirr(dur, f0, f1, g=1.0):   # egg spinning on wood: rough rolling noise, band sweeps f0 -> f1
+    n = int(dur * SR); x = rng.standard_normal(n)
+    out = np.zeros(n); seg = int(0.05 * SR)
+    for i in range(0, n, seg):
+        f = f0 + (f1 - f0) * i / n; out[i:i + seg] = bp(x[i:i + seg + 0], max(f * 0.6, 60), f * 1.6)[:len(out[i:i + seg])]
+    return out * env(n, 0.08, 0.15) * g
+put(sfx, tick(), 0.25, 0.10); put(sfx, tick(), 0.75, 0.08)
+put(sfx, whirr(B["t_stop"] - B["t_spin"], 700, 600), B["t_spin"], 0.10)
+put(sfx, thud(0.18, 180), B["t_stop"], 0.22); put(sfx, thud(0.18, 200), B["t_stop"] + 0.03, 0.18)
+put(sfx, whirr(2.2, 250, 500), B["t_let"] + 0.15, 0.05); put(sfx, whirr(1.8, 450, 520), t4, 0.08)
+put(sfx, gloop(0.9), t5 + 0.1, 0.08); put(sfx, gloop(0.9), t6 + 0.2, 0.06)
+put(sfx, whirr(2.0, 900, 1500), t7 + 0.1, 0.10); put(sfx, clink(2600, 0.3), B["t_rise"] + 1.1, 0.10)
+put(sfx, tick(), TL, 0.08)
 amb = lp(rng.standard_normal(N), 300) * 0.010
 
 mix = vo * 1.0 + music * 0.55 + sfx * 0.55 + amb

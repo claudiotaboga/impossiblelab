@@ -4,13 +4,13 @@ from kokoro_onnx import Kokoro
 from config import VOICE, VOICE_SPEED
 
 LINES = [
-    "Fall through Earth: stuck, or out?",
-    "Jump into a hole through the Earth.",
-    "Gravity speeds you up to the centre,",
-    "then your speed carries you out the other side.",
-    "About thirty-eight minutes, end to end.",
-    "The catch?",
-    "Air drag would leave you stuck in the middle.",
+    "Two eggs. Which one is raw?",
+    "Spin both. Stop them. Let go.",
+    "The cooked egg stays dead still.",
+    "The raw one starts spinning again by itself.",
+    "Nearly ninety percent is liquid,",
+    "and that liquid never stopped turning.",
+    "Spin a cooked egg fast: it stands up.",
 ]
 
 k = Kokoro("models/kokoro-v1.0.onnx", "models/voices-v1.0.bin")
