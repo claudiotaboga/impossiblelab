@@ -5,7 +5,7 @@ Updated: 28 Dec 2026 ~17:35 EET (daily build run). History: CAMPAIGN_LOG / STRAT
 - **DAILY** (Claudio, 5 Dec). Guard task posts 16:00 EET (fires 15:54) and captures stats; build task 16:07: checks the slot (fallback publish only if empty after 16:05), reads the guard capture (store 250779), builds one reel into READY.
 - 28 Dec: guard published **TIL-53** hole through Earth 16:00 — exec 9a706264…, FB 2fbebd19…, IG DhfqsKWtP-T, YT 1udC5hsykSg.
 - READY now: **TIL-54** "RAW EGG OR BOILED EGG?" (recovery r3, B1 BASE, bet opening #2, all-Blender; SHA a3f5d2aa…; raw URL verified 200 + SHA) → guard slot **Tue 29 Dec 16:00**. **PARKED** (never publish unless Claudio asks): TIL-51 gum myth, TIL-35 What-If turkey.
-- Next build (29 Dec 16:07): **TIL-55 = V3 "A TEASPOON OF NEUTRON STAR" — BINDING** (TIL-54 end card "TOMORROW: A TEASPOON OF NEUTRON STAR"). OUTLIER family; keep it on Earth at kitchen scale (no space setting): you hold a teaspoon of it in your kitchen; bet e.g. "LIGHTER OR HEAVIER THAN A MOUNTAIN?"; verify density (NASA/Goddard, ≈ 10^17 kg/m³ → 5 mL ≈ billions of tonnes); kicker: it drops through the floor.
+- Next build (29 Dec 16:07): **TIL-55 = V3 "A TEASPOON OF NEUTRON STAR" — BINDING** (TIL-54 end card "TOMORROW: A TEASPOON OF NEUTRON STAR"). OUTLIER family; keep it on Earth at kitchen scale: a teaspoon of it in your kitchen; bet e.g. "LIGHTER OR HEAVIER THAN A MOUNTAIN?"; verify density (NASA/Goddard, ≈ 10^17 kg/m³ → 5 mL ≈ billions of tonnes); kicker: it drops through the floor.
 - Store 250779: pruned 28 Dec 17:00 (48 superseded rows), 102 left.
 
 ## FORMAT — normal 15 s Blender + RECOVERY PLAN / PLAYBOOK v4 (Claudio approved 26 Dec 17:37 CET "ok all")
