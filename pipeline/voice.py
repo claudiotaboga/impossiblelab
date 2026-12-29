@@ -4,13 +4,12 @@ from kokoro_onnx import Kokoro
 from config import VOICE, VOICE_SPEED
 
 LINES = [
-    "Two eggs. Which one is raw?",
-    "Spin both. Stop them. Let go.",
-    "The cooked egg stays dead still.",
-    "The raw one starts spinning again by itself.",
-    "Nearly ninety percent is liquid,",
-    "and that liquid never stopped turning.",
-    "Spin a cooked egg fast: it stands up.",
+    "Teaspoon or mountain: which is heavier?",
+    "Fill the spoon with neutron star.",
+    "Its atoms are crushed into neutrons.",
+    "It's a tie: over a billion tonnes each.",
+    "It drops straight through your table.",
+    "One metre away, it pulls you seventeen times harder than Earth.",
 ]
 
 k = Kokoro("models/kokoro-v1.0.onnx", "models/voices-v1.0.bin")

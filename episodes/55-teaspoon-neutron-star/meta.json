@@ -1,0 +1,49 @@
+{
+ "episode_id": "TIL-55",
+ "status": "ready",
+ "qa_passed": true,
+ "width": 1080,
+ "height": 1920,
+ "duration_seconds": 15.0,
+ "title": "A teaspoon of neutron star vs a mountain: which is heavier?",
+ "video_url": "https://raw.githubusercontent.com/claudiotaboga/impossiblelab/main/episodes/55-teaspoon-neutron-star/video.mp4",
+ "caption": "A teaspoon of neutron star weighs about as much as a mountain: over a billion tonnes. 🥄⭐\n\nNeutron stars are the collapsed cores of dead stars: their atoms are crushed until almost only neutrons are left, packed at about 5×10¹⁷ kg per cubic metre on average. A 5 mL teaspoon of that is ≈ 2.5×10¹² kg, about 2.5 billion tonnes; NASA says even one sugar cube of it would weigh about a billion tonnes, \"about as much as a mountain\". On your table it would punch straight through. Stand 1 m away and its own gravity (G·m/r²) would pull you at ≈ 170 m/s², about 17 times Earth's pull (our estimate). In reality, taken out of its star it would not stay a spoonful: freed from the star's gravity it would blow apart. Sources: UIUC Physics Van \"Neutron Star Densities\"; NASA Imagine the Universe \"Neutron Stars and Pulsars\"; Astronomy magazine, Ask Astro (Aug 2018).\n\nSend this to the friend who says their backpack weighs a ton.\n\nTomorrow: ice on wood or metal, which melts first? 🔔 Follow @the.impossible.lab (or subscribe on YouTube) for a new impossible experiment every day.\n\n⚠️ Don't try this. Neutron-star matter only exists inside dead stars; outside one it would explode, so this stays a thought experiment.\n\n#science #physics #neutronstar #astrophysics #funfacts #whatif #kitchenscience #theimpossiblelab",
+ "sources": [
+  "UIUC Physics Van, Neutron Star Densities (Q&A 16748): average density around 5×10^17 kg/m^3, up to 8×10^17 at the core https://van.physics.illinois.edu/ask/listing/16748",
+  "NASA Goddard, Imagine the Universe, Neutron Stars and Pulsars: one sugar cube of neutron star material would weigh about 1 trillion kg on Earth, about as much as a mountain https://imagine.gsfc.nasa.gov/science/objects/pulsars1.html",
+  "NASA Science, Neutron Stars Are Weird: sugar cube ≈ 1 billion tons, as much as a mountain https://science.nasa.gov/universe/neutron-stars-are-weird",
+  "Astronomy magazine, Ask Astro (Aug 2018), What would happen if a piece of a neutron star were brought to Earth: freed from the star's gravity it would expand very rapidly (explode) https://astronomy.com/magazine/ask-astro/2018/08/neutron-star-brought-to-earth",
+  "Own calculation: 5 mL × 5×10^17 kg/m^3 = 2.5×10^12 kg; g = G·m/r² = 6.674×10^-11 × 2.5×10^12 / 1² ≈ 167 m/s² ≈ 17 × 9.81 m/s² (point-mass estimate)"
+ ],
+ "disclaimer": "⚠️ Don't try this. Neutron-star matter only exists inside dead stars; outside one it would explode, so this stays a thought experiment.",
+ "qa": {
+  "duration_s": 15.0,
+  "resolution": "1080x1920",
+  "video": "H.264 High yuv420p, 24 fps (360 frames), faststart",
+  "audio": "AAC LC 128k 48 kHz stereo",
+  "max_1s_video_mbps": 2.26,
+  "loudness_lufs": -14.1,
+  "true_peak_dbfs": -1.9,
+  "frames_inspected": [
+   "0.3",
+   "2.0",
+   "3.5",
+   "4.6",
+   "5.0",
+   "6.1",
+   "6.9",
+   "8.0",
+   "9.4",
+   "9.9",
+   "10.9",
+   "11.0",
+   "12.5",
+   "13.2",
+   "14.2",
+   "loop 359 vs 0 (mean diff 0.04)"
+  ],
+  "notes": "bet pills 0-2.4 s then chips; set C frames 247-346 lifted 72 px so the spoon + 1 m line sit above y 1540; caption has Don't try this + follow line; 8 hashtags",
+  "higgsfield_credits": 0,
+  "render_min": 80
+ }
+}

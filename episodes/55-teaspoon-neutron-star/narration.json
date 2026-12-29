@@ -1,0 +1,243 @@
+{
+ "lines": [
+  {
+   "i": 1,
+   "text": "Teaspoon or mountain: which is heavier?",
+   "file": "vo/line1.wav",
+   "dur": 2.095,
+   "sr": 24000,
+   "start": 0.2,
+   "end": 2.295,
+   "words": [
+    {
+     "w": "Teaspoon",
+     "t": 0.263
+    },
+    {
+     "w": "or",
+     "t": 0.673
+    },
+    {
+     "w": "mountain:",
+     "t": 0.837
+    },
+    {
+     "w": "which",
+     "t": 1.247
+    },
+    {
+     "w": "is",
+     "t": 1.534
+    },
+    {
+     "w": "heavier?",
+     "t": 1.698
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "text": "Fill the spoon with neutron star.",
+   "file": "vo/line2.wav",
+   "dur": 1.584,
+   "sr": 24000,
+   "start": 2.495,
+   "end": 4.079,
+   "words": [
+    {
+     "w": "Fill",
+     "t": 2.543
+    },
+    {
+     "w": "the",
+     "t": 2.751
+    },
+    {
+     "w": "spoon",
+     "t": 2.924
+    },
+    {
+     "w": "with",
+     "t": 3.167
+    },
+    {
+     "w": "neutron",
+     "t": 3.375
+    },
+    {
+     "w": "star.",
+     "t": 3.688
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "text": "Its atoms are crushed into neutrons.",
+   "file": "vo/line3.wav",
+   "dur": 1.768,
+   "sr": 24000,
+   "start": 4.279,
+   "end": 6.047,
+   "words": [
+    {
+     "w": "Its",
+     "t": 4.332
+    },
+    {
+     "w": "atoms",
+     "t": 4.513
+    },
+    {
+     "w": "are",
+     "t": 4.766
+    },
+    {
+     "w": "crushed",
+     "t": 4.947
+    },
+    {
+     "w": "into",
+     "t": 5.272
+    },
+    {
+     "w": "neutrons.",
+     "t": 5.489
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "text": "It's a tie: over a billion tonnes each.",
+   "file": "vo/line4.wav",
+   "dur": 2.079,
+   "sr": 24000,
+   "start": 6.247,
+   "end": 8.326,
+   "words": [
+    {
+     "w": "It's",
+     "t": 6.309
+    },
+    {
+     "w": "a",
+     "t": 6.509
+    },
+    {
+     "w": "tie:",
+     "t": 6.628
+    },
+    {
+     "w": "over",
+     "t": 6.827
+    },
+    {
+     "w": "a",
+     "t": 7.066
+    },
+    {
+     "w": "billion",
+     "t": 7.186
+    },
+    {
+     "w": "tonnes",
+     "t": 7.545
+    },
+    {
+     "w": "each.",
+     "t": 7.863
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "text": "It drops straight through your table.",
+   "file": "vo/line5.wav",
+   "dur": 1.465,
+   "sr": 24000,
+   "start": 8.526,
+   "end": 9.991,
+   "words": [
+    {
+     "w": "It",
+     "t": 8.57
+    },
+    {
+     "w": "drops",
+     "t": 8.687
+    },
+    {
+     "w": "straight",
+     "t": 8.892
+    },
+    {
+     "w": "through",
+     "t": 9.185
+    },
+    {
+     "w": "your",
+     "t": 9.449
+    },
+    {
+     "w": "table.",
+     "t": 9.625
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "text": "One metre away, it pulls you seventeen times harder than Earth.",
+   "file": "vo/line6.wav",
+   "dur": 3.225,
+   "sr": 24000,
+   "start": 10.191,
+   "end": 13.416,
+   "words": [
+    {
+     "w": "One",
+     "t": 10.288
+    },
+    {
+     "w": "metre",
+     "t": 10.476
+    },
+    {
+     "w": "away,",
+     "t": 10.738
+    },
+    {
+     "w": "it",
+     "t": 11.076
+    },
+    {
+     "w": "pulls",
+     "t": 11.227
+    },
+    {
+     "w": "you",
+     "t": 11.49
+    },
+    {
+     "w": "seventeen",
+     "t": 11.677
+    },
+    {
+     "w": "times",
+     "t": 12.09
+    },
+    {
+     "w": "harder",
+     "t": 12.353
+    },
+    {
+     "w": "than",
+     "t": 12.654
+    },
+    {
+     "w": "Earth.",
+     "t": 12.879
+    }
+   ]
+  }
+ ],
+ "card_start": 13.466000000000001
+}

@@ -10,27 +10,29 @@ def font(w, s): return ImageFont.truetype(F + f"Inter-{w}.otf", s)
 AMBER = (255, 176, 46); WHITE = (255, 255, 255); INK = (18, 12, 6)
 
 # ---- per-episode content: the only block to change for a new episode ----
-EP_NUM = 54   # Recovery plan r3 · B1 (binding from TIL-53) · all-Blender
-TITLE = ["RAW EGG OR", "BOILED EGG?"]
+EP_NUM = 55   # Recovery plan r4 · V3 OUTLIER (binding from TIL-54) · all-Blender
+TITLE = ["A TEASPOON OF", "NEUTRON STAR"]
 FACTS = [  # (start, end, text) — times match the narration lines
-    (8.00, 9.80, "≈ 89 % OF A RAW EGG IS LIQUID"),
-    (9.90, 11.50, "SHELL STOPPED · INSIDE STILL TURNING"),
-    (12.00, 13.62, "≈ 10 SPINS A SECOND → IT STANDS UP"),
+    (4.40, 6.10, "≈ 500 MILLION MILLION kg PER m³"),
+    (8.60, 10.10, "1 TEASPOON ≈ 2.5 BILLION TONNES"),
+    (11.20, 13.40, "1 m AWAY: ≈ 17 × EARTH'S PULL"),
 ]
-CARD_SUB = "Spin, stop, let go: what's inside decides"
-CARD = [("Raw egg, stopped", "spins again", "Exploratorium"),
-        ("Liquid inside", "≈ 89 %", "white 58 % + yolk 31 % · U. Illinois"),
-        ("Boiled egg rises", "≈ 10 rev/s", "Moffatt & Shimomura · Nature 2002"),
+CARD_SUB = "Thought experiment: neutron-star matter on Earth"
+CARD = [("Neutron-star matter", "≈ 5×10¹⁷ kg/m³", "average density · UIUC Physics Van"),
+        ("1 teaspoon (5 mL)", "≈ 2.5 billion t", "NASA: 1 sugar cube ≈ a mountain"),
+        ("Its pull at 1 m", "≈ 17 g", "Newton G·m/r² · our estimate"),
        ]
-DISCLAIMER = "Don't try this. Raw egg can carry Salmonella: wash hands."
+DISCLAIMER = "Don't try this. Outside its star, it would explode."
 DISC_COLOR = (255, 120, 90)   # red "Don't try this."
-NEXT = "TOMORROW: A TEASPOON OF NEUTRON STAR"   # binds TIL-55 = V3
+NEXT = "TOMORROW: ICE ON WOOD OR METAL?"   # binds TIL-56 = B2
 # bet (recovery plan rule 2): two options side by side from frame 0, then the reveal
 RED_B, GREEN_B = (225, 55, 40), (30, 170, 75)
-BET_X = 297             # pills sit over the two eggs (screen x 540 ± 297)
-BET_END = 5.95          # both options until the reveal (raw egg restarts)
-OUT_END = 7.90          # "A IS RAW" until the cut-away
+BET_X = 335             # pills sit over the spoon (left) and the mountain (right)
+BET_END = 2.40          # both options through the hook line (chip 1 needs the band at 4.4 s)
+REVEAL_START = 6.55     # "IT'S A TIE" from the reveal word
+OUT_END = 8.50          # "IT'S A TIE" until the drop
 STUCK_START = 99.0      # unused this episode
+SHIFT_UP = (247, 346, 72)   # frames f0..f1 shifted up by dy px (set C)
 LOW_LINES = set()   # two-row captions that start 40 px lower; empty by default
 NEXT_START = round(CARD_START + 0.40, 2)
 
@@ -69,6 +71,9 @@ def wrap(words, fnt, maxw, d):
 def frame(f):
     t = f / FPS
     src = Image.open(f"frames/{f:04d}.png").convert("RGBA").resize((W, H), Image.LANCZOS)
+    if SHIFT_UP and SHIFT_UP[0] <= f <= SHIFT_UP[1]:   # ep55 set C: lift the spoon + 1 m line above the IG UI (y < 1540)
+        dy = SHIFT_UP[2]; sh = Image.new("RGBA", (W, H)); sh.paste(src.crop((0, dy, W, H)), (0, 0))
+        sh.paste(src.crop((0, H - 1, W, H)).resize((W, dy)), (0, H - dy)); src = sh
     img = src
     # top/bottom gradient for legibility
     g = Image.new("RGBA", (W, H), (0, 0, 0, 0)); gd = ImageDraw.Draw(g)
@@ -90,12 +95,12 @@ def frame(f):
     bf = font("ExtraBold", 38)
     if t < BET_END:
         al = ease((BET_END - t) / 0.25)
-        pill(img, W / 2 - BET_X, 426, "EGG A", bf, AMBER, INK, pad=(30, 14), a=al)
-        pill(img, W / 2 + BET_X, 426, "EGG B", bf, AMBER, INK, pad=(30, 14), a=al)
-        shadow_text(img, (W / 2, 426), "WHICH IS RAW?", font("Black", 36), WHITE, blur=6)
-    elif t < OUT_END:
-        al = min(ease((t - BET_END) / 0.25), ease((OUT_END - t) / 0.25))
-        pill(img, W / 2, 552, "✓ EGG A IS RAW", font("ExtraBold", 44), GREEN_B, WHITE, pad=(30, 16), a=al)
+        pill(img, W / 2 - BET_X, 426, "TEASPOON", bf, AMBER, INK, pad=(30, 14), a=al)
+        pill(img, W / 2 + BET_X, 426, "MOUNTAIN", bf, AMBER, INK, pad=(30, 14), a=al)
+        shadow_text(img, (W / 2, 426), "WHICH IS HEAVIER?", font("Black", 36), WHITE, blur=6)
+    elif REVEAL_START <= t < OUT_END:
+        al = min(ease((t - REVEAL_START) / 0.25), ease((OUT_END - t) / 0.25))
+        pill(img, W / 2, 552, "= IT'S A TIE", font("ExtraBold", 44), GREEN_B, WHITE, pad=(30, 16), a=al)
     # fact chips
     for (a, b, txt) in FACTS:
         if a <= t <= b:
