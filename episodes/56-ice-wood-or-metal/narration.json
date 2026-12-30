@@ -1,0 +1,245 @@
+{
+ "lines": [
+  {
+   "i": 1,
+   "text": "Wood or metal: which melts first?",
+   "file": "vo/line1.wav",
+   "dur": 1.859,
+   "sr": 24000,
+   "start": 0.2,
+   "end": 2.059,
+   "words": [
+    {
+     "w": "Wood",
+     "t": 0.256
+    },
+    {
+     "w": "or",
+     "t": 0.506
+    },
+    {
+     "w": "metal:",
+     "t": 0.673
+    },
+    {
+     "w": "which",
+     "t": 0.965
+    },
+    {
+     "w": "melts",
+     "t": 1.257
+    },
+    {
+     "w": "first?",
+     "t": 1.549
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "text": "Metal feels colder. So wood wins?",
+   "file": "vo/line2.wav",
+   "dur": 2.035,
+   "sr": 24000,
+   "start": 2.259,
+   "end": 4.294,
+   "words": [
+    {
+     "w": "Metal",
+     "t": 2.32
+    },
+    {
+     "w": "feels",
+     "t": 2.618
+    },
+    {
+     "w": "colder.",
+     "t": 2.916
+    },
+    {
+     "w": "So",
+     "t": 3.384
+    },
+    {
+     "w": "wood",
+     "t": 3.554
+    },
+    {
+     "w": "wins?",
+     "t": 3.809
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "text": "Wrong! Metal melts half in about a minute.",
+   "file": "vo/line3.wav",
+   "dur": 1.938,
+   "sr": 24000,
+   "start": 4.494,
+   "end": 6.432,
+   "words": [
+    {
+     "w": "Wrong!",
+     "t": 4.552
+    },
+    {
+     "w": "Metal",
+     "t": 4.792
+    },
+    {
+     "w": "melts",
+     "t": 5.032
+    },
+    {
+     "w": "half",
+     "t": 5.272
+    },
+    {
+     "w": "in",
+     "t": 5.478
+    },
+    {
+     "w": "about",
+     "t": 5.615
+    },
+    {
+     "w": "a",
+     "t": 5.855
+    },
+    {
+     "w": "minute.",
+     "t": 5.958
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "text": "It carries heat a thousand times better than wood,",
+   "file": "vo/line4.wav",
+   "dur": 2.305,
+   "sr": 24000,
+   "start": 6.632,
+   "end": 8.937,
+   "words": [
+    {
+     "w": "It",
+     "t": 6.701
+    },
+    {
+     "w": "carries",
+     "t": 6.838
+    },
+    {
+     "w": "heat",
+     "t": 7.146
+    },
+    {
+     "w": "a",
+     "t": 7.351
+    },
+    {
+     "w": "thousand",
+     "t": 7.454
+    },
+    {
+     "w": "times",
+     "t": 7.796
+    },
+    {
+     "w": "better",
+     "t": 8.035
+    },
+    {
+     "w": "than",
+     "t": 8.309
+    },
+    {
+     "w": "wood,",
+     "t": 8.514
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "text": "pouring the room's warmth into the ice.",
+   "file": "vo/line5.wav",
+   "dur": 1.851,
+   "sr": 24000,
+   "start": 9.137,
+   "end": 10.988,
+   "words": [
+    {
+     "w": "pouring",
+     "t": 9.193
+    },
+    {
+     "w": "the",
+     "t": 9.512
+    },
+    {
+     "w": "room's",
+     "t": 9.689
+    },
+    {
+     "w": "warmth",
+     "t": 9.938
+    },
+    {
+     "w": "into",
+     "t": 10.221
+    },
+    {
+     "w": "the",
+     "t": 10.434
+    },
+    {
+     "w": "ice.",
+     "t": 10.612
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "text": "That cold feeling? Your hand's heat, leaving.",
+   "file": "vo/line6.wav",
+   "dur": 2.277,
+   "sr": 24000,
+   "start": 11.188,
+   "end": 13.465,
+   "words": [
+    {
+     "w": "That",
+     "t": 11.256
+    },
+    {
+     "w": "cold",
+     "t": 11.473
+    },
+    {
+     "w": "feeling?",
+     "t": 11.69
+    },
+    {
+     "w": "Your",
+     "t": 12.123
+    },
+    {
+     "w": "hand's",
+     "t": 12.34
+    },
+    {
+     "w": "heat,",
+     "t": 12.593
+    },
+    {
+     "w": "leaving.",
+     "t": 12.918
+    }
+   ]
+  }
+ ],
+ "card_start": 13.515,
+ "voice": "af_heart",
+ "speed": 1.1
+}
