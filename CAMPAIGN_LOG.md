@@ -123,7 +123,7 @@ Links: see EPISODES.md register (IG permalink + YouTube link per reel).
 | TIL-52 | **1,489 / 1,117 · 1,051 (24 h — 28 Dec 15:01 guard capture; hook hold 68.8 %, watch 9.5 s = 63 %, 0 shares / 0 saves) — recovery r1 (V1 OUTLIER): 1.86× the 599 reach median (50 reels), 5.3× the E29 median 211; best hold since TIL-43; below the 2× amplification bar; stopped at the first test pool** | due 30 Dec | due 3 Jan |
 | TIL-53 | **146 / 110 · 126 (23 h — 29 Dec 15:01 guard capture; hook hold 51.8 %, watch 11.0 s = 73 % (best ratio of the normal format), 0 shares / 0 saves) — recovery r2 (V2, first bet opening): 0.19× the 590 reach median (51 reels); clear drop vs TIL-52 (1,117); low tier** | due 31 Dec | due 4 Jan |
 | TIL-54 | due 30 Dec (posted 29 Dec 16:00; recovery r3, B1 BASE, bet opening #2) | due 1 Jan | due 5 Jan |
-| TIL-55 | READY 30 Dec (recovery r4, V3 OUTLIER, first visual bet: tilted seesaw) | — | — |
+| TIL-55 | 30 Dec 16:00 (exec 4162866651f54ea1948bdac1bebd92d4 · FB 6504b3332d964de8bd63082eff642e04; IG [Dhk0SDiJcyE](https://www.instagram.com/reel/Dhk0SDiJcyE/), YT [29bVbI8PgKA](https://youtube.com/shorts/29bVbI8PgKA)) (recovery r4, V3 OUTLIER, first visual bet: tilted seesaw) | — | — |
 24 h IG reach baseline (median TIL-01..05) = **136 accounts**; 24 h IG views median = 205; 24 h YT views median = 1,118.
 
 ## Competitor group (checked 13 Nov 2026 06:07 UTC via Make scenario 8550000, IG Business Discovery; public counts only)
@@ -322,6 +322,7 @@ Us: 7 followers, median 782 IG views, best 3,285 (4.2×). Principles → STRATEG
 | E31 | Reach-ceiling test: re-share the best-retention reel's hook as a first-hour boost (pin comment answering the verdict, reply to the first viewers) to see whether engagement in the first hour lifts the ~1 k test batch | first-hour handling | IG reach at 24 h vs 1,058 | backlog (added 20 Dec; account action → needs Claudio's go-ahead) |
 
 ## Decisions
+- 30 Dec 16:00 publish-only run: TIL-55 published to IG + YT (Make 4162866651f54ea1948bdac1bebd92d4, 5 ops, webhook 16:00:06); FB published (Make 6504b3332d964de8bd63082eff642e04, 3 ops). IG Dhk0SDiJcyE, YT 29bVbI8PgKA. READY now empty — build run must build the next episode (B2 ice on wood vs metal).
 - 29 Dec 16:00 publish-only run: TIL-54 published to IG + YT (Make 39fccd5bf4374ec486cd28330c03bbd6, 5 ops, webhook 16:00:07); FB published (Make 03cb3f0187b74220b6d4ba2fbfac5835, 3 ops). IG DhiPhyrJ4UF, YT qgU8gl-mofY. READY now empty — build run must build the next episode (V3 teaspoon of neutron star).
 - 28 Dec 16:00 publish-only run: TIL-53 published to IG + YT (Make 9a706264537f459cba706e6c870880a3, 5 ops, webhook 16:00:06); FB published (Make 2fbebd19e2aa46708c0953823590bb10, 3 ops). IG DhfqsKWtP-T, YT 1udC5hsykSg. READY now empty (TIL-51/TIL-35 stay parked) — build run must build the next episode (B1 raw vs boiled egg).
 - 28 Dec 16:07 build run: slot filled by the guard (TIL-53, exec 9a706264…, FB 2fbebd19…), nothing sent. TIL-52 24 h reach 1,117 = 1.86× the 599 median (not ≥ 2× → no sequel/pin), hook hold 68.8 %. Plan unchanged: TIL-54 B1 raw vs boiled egg built into READY (all-Blender, 0 Higgsfield credits); end card binds V3 teaspoon of neutron star (kitchen scale, no space setting). Store 250779 pruned 48 superseded rows (102 left).
