@@ -10,29 +10,28 @@ def font(w, s): return ImageFont.truetype(F + f"Inter-{w}.otf", s)
 AMBER = (255, 176, 46); WHITE = (255, 255, 255); INK = (18, 12, 6)
 
 # ---- per-episode content: the only block to change for a new episode ----
-EP_NUM = 55   # Recovery plan r4 · V3 OUTLIER (binding from TIL-54) · all-Blender
-TITLE = ["A TEASPOON OF", "NEUTRON STAR"]
+EP_NUM = 57   # Playbook v5 (answer-first, Claudio 31 Dec) · V5 Dead Sea (binding) · all-Blender control (hybrid test)
+TITLE = ["WHAT IF YOU SWAM", "IN THE DEAD SEA?"]
 FACTS = [  # (start, end, text) — times match the narration lines
-    (4.40, 6.10, "≈ 500 MILLION MILLION kg PER m³"),
-    (8.60, 10.10, "1 TEASPOON ≈ 2.5 BILLION TONNES"),
-    (11.20, 13.40, "1 m AWAY: ≈ 17 × EARTH'S PULL"),
+    (5.30, 7.30, "≈ 10× SALTIER THAN THE OCEAN"),
+    (8.40, 9.60, "1 LITRE: 1.24 kg vs 1.00 kg"),
 ]
-CARD_SUB = "Thought experiment: neutron-star matter on Earth"
-CARD = [("Neutron-star matter", "≈ 5×10¹⁷ kg/m³", "average density · UIUC Physics Van"),
-        ("1 teaspoon (5 mL)", "≈ 2.5 billion t", "NASA: 1 sugar cube ≈ a mountain"),
-        ("Its pull at 1 m", "≈ 17 g", "Newton G·m/r² · our estimate"),
+CARD_SUB = "Floating in the Dead Sea vs fresh water"
+CARD = [("Dead Sea brine", "≈ 1.24 g/cm³", "typical density · Meiburg & Lensky, UCSB"),
+        ("Salt", "≈ 10× the ocean", "≈ 330 g/kg at depth · UW CIMSS"),
+        ("Body ≈ 0.985 g/cm³", "≈ 20 % above", "Archimedes: 1 − 0.985/1.24 · varies"),
        ]
-DISCLAIMER = "Don't try this. Outside its star, it would explode."
+DISCLAIMER = "Don't try this. Never dive in or splash: it burns eyes."
 DISC_COLOR = (255, 120, 90)   # red "Don't try this."
-NEXT = "TOMORROW: ICE ON WOOD OR METAL?"   # binds TIL-56 = B2
+NEXT = "TOMORROW: ICE IN SALT WATER OR TAP?"   # binds TIL-58 = B3 (hybrid slot)
 # bet (recovery plan rule 2): two options side by side from frame 0, then the reveal
 RED_B, GREEN_B = (225, 55, 40), (30, 170, 75)
-BET_X = 335             # pills sit over the spoon (left) and the mountain (right)
-BET_END = 2.40          # both options through the hook line (chip 1 needs the band at 4.4 s)
-REVEAL_START = 6.55     # "IT'S A TIE" from the reveal word
-OUT_END = 8.50          # "IT'S A TIE" until the drop
+BET_X = 250             # the two options of the bet, side by side above the two tanks
+BET_END = 0.0          # options through the fresh-water beat; chip 1 needs the band at 4.1 s
+REVEAL_START = -1.0     # "FLOATS HIGHER" from the reveal line
+OUT_END = 5.00
 STUCK_START = 99.0      # unused this episode
-SHIFT_UP = (247, 346, 72)   # frames f0..f1 shifted up by dy px (set C)
+SHIFT_UP = None
 LOW_LINES = set()   # two-row captions that start 40 px lower; empty by default
 NEXT_START = round(CARD_START + 0.40, 2)
 
@@ -95,12 +94,12 @@ def frame(f):
     bf = font("ExtraBold", 38)
     if t < BET_END:
         al = ease((BET_END - t) / 0.25)
-        pill(img, W / 2 - BET_X, 426, "TEASPOON", bf, AMBER, INK, pad=(30, 14), a=al)
-        pill(img, W / 2 + BET_X, 426, "MOUNTAIN", bf, AMBER, INK, pad=(30, 14), a=al)
-        shadow_text(img, (W / 2, 426), "WHICH IS HEAVIER?", font("Black", 36), WHITE, blur=6)
+        pill(img, W / 2 - BET_X, 426, "FLOAT HIGHER", bf, GREEN_B, WHITE, pad=(30, 14), a=al)
+        pill(img, W / 2 + BET_X, 426, "SINK", bf, RED_B, WHITE, pad=(30, 14), a=al)
+        shadow_text(img, (W / 2, 426), "OR", font("Black", 40), WHITE, blur=6)
     elif REVEAL_START <= t < OUT_END:
         al = min(ease((t - REVEAL_START) / 0.25), ease((OUT_END - t) / 0.25))
-        pill(img, W / 2, 552, "= IT'S A TIE", font("ExtraBold", 44), GREEN_B, WHITE, pad=(30, 16), a=al)
+        pill(img, W / 2, 440, "SAME PERSON · DEAD SEA: ≈ 1/5 ABOVE", font("ExtraBold", 40), GREEN_B, WHITE, pad=(30, 16), a=al)
     # fact chips
     for (a, b, txt) in FACTS:
         if a <= t <= b:

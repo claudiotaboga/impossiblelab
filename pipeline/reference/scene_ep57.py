@@ -1,7 +1,7 @@
 """The Impossible Lab #57 - what if you swam in the Dead Sea? (recovery r6, V5 OUTLIER, all-Blender control)
 Sets: HOOK (origin) two tall cut-away tanks side by side, FRESH WATER (left) vs DEAD SEA (right), same upright mannequin;
 both start at the same height (the bet), the fresh one settles to nose level (0.985 / 1.00 -> ~1.5 % out), the Dead Sea one
-pops up to mid-chest (0.985 / 1.24 -> ~21 % out). SALT (x=100): ocean glass + 1 salt cube vs Dead Sea glass + 10 cubes.
+pops up to mid-chest (0.985 / 1.24 -> ~21 % out). v2 (Playbook v5, answer-first): both already at their float heights in frame 0; line 3 dunks the Dead Sea float and it pops back. SALT (x=100): ocean glass + 1 salt cube vs Dead Sea glass + 10 cubes.
 SCALE (x=200): balance with two 1 L bottles, Dead Sea side drops (1.24 vs 1.00 kg). KICKER: close on the Dead Sea float,
 a tiny cut on the forearm flashes with sting rays. Last ~0.4 s returns to the hook framing (loop).
 Usage: python3 scene.py [start end [step]] | [f1,f2,...] | [f]  [--force]
@@ -217,7 +217,7 @@ LBLS = [text("FRESH", (XF + 0.1, -TD / 2 - 0.1, TH + 0.25), TR, 0.18, M_LBLB), t
 for xx in (XF, XD): noshadow(box((xx, -TD / 2 - 0.006, LEV), (TW, 0.01, 0.03), M_SURF, "surfline"))
 PF = person("pf", M_BLUE2); PD = person("pd", M_SHIRT)
 P_NEUT = LEV - 0.66        # hook: water at the neck for both
-P_FRESH = LEV - 0.80       # ~1.5 % out: only the top of the head
+P_FRESH = LEV - 0.76       # ~1.5 % out: only the top of the head
 P_DEAD = LEV - 0.32        # ~21 % out: head, shoulders, upper chest
 CUT = box((0, 0, 0), (0.022, 0.05, 0.08), M_CUT, "cut")
 RAYS = [cyl_between((0, 0, 0), (0, 0, 1), 0.006, M_RAY, None, "ray", caps=False) for _ in range(6)]
@@ -283,11 +283,13 @@ def float_pose(P, f, x, z, t, ph, arm_up=0.0):
 for f in range(0, N + 1):
     t = f / FPS; m = mode_of(t)
     u = 0.0 if t >= T_LOOP else t            # loop: final frames reset to the opening state
-    kf = ease((u - t2 - 0.2) / 1.2)          # fresh settles
-    kd = ease((u - t3 - 0.1) / 0.9)          # dead sea pops up
-    bump = 0.08 * math.sin(min(max((u - t3 - 0.1) / 0.9, 0), 1) * math.pi)   # overshoot bob
-    zf = P_NEUT + (P_FRESH - P_NEUT) * kf
-    zd = P_NEUT + (P_DEAD - P_NEUT) * kd + bump
+    # answer-first (Playbook v5): frame 0 already shows the result; line 3 dunks the Dead Sea float and it pops back up
+    d = (u - t3 + 0.05)
+    if 0 <= d < 0.3: dunk = -0.34 * ease(d / 0.3)
+    elif 0.3 <= d < 1.3: dunk = -0.34 * (1 - ease((d - 0.3) / 0.6)) + 0.07 * math.sin(min((d - 0.3) / 1.0, 1) * math.pi)
+    else: dunk = 0.0
+    zf = P_FRESH
+    zd = P_DEAD + dunk
     up = ease((u - t6 - 0.1) / 0.6) if m == "kick" else 0.0
     float_pose(PF, f, XF, zf, t, 0.0)
     float_pose(PD, f, XD, zd, t, 1.3, up)

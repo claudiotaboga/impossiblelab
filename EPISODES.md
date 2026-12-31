@@ -63,7 +63,7 @@ Buffer: the daily run publishes the first entry here at 16:00 EET (its `meta.jso
 
 | Episode ID | Folder | Premise | Hook line | Length | SHA-256 | Built |
 |---|---|---|---|---|---|---|
-| TIL-57 | episodes/57-swim-dead-sea | What if you swam in the Dead Sea? Same person: barely floats in fresh water (98 % under), ≈ 1/5 above in the Dead Sea (1.24 g/cm³, ≈ 10× saltier than the ocean); kicker: every tiny cut stings. Recovery r6, V5 OUTLIER, bet #6, all-Blender hybrid-test control | Dead Sea: float higher, or sink? | 15.0 s | 56857c8550248e5e07419468afeaa240c17fb84c483370f1b76522054b4b8847 | 31 Dec 2026 |
+| TIL-57 | episodes/57-swim-dead-sea | What if you swam in the Dead Sea? v2 ANSWER-FIRST (Playbook v5): frame 0 already shows the same person barely afloat in fresh water and ≈ 1/5 out in the Dead Sea (1.24 g/cm³, ≈ 10× saltier than the ocean); kicker: every tiny cut stings. Title "What if you swam in the Dead Sea? #physics". All-Blender hybrid-test control | You can't sink in this sea. | 15.0 s | 73874cfd12ff8f653481122be1bf3f662b565f4771b3085f5142faf50f832fe9 | 31 Dec 2026 (v2 evening) |
 
 **PARKED (not for the guard):** TIL-51 swallowed-gum myth (episodes/51-swallowed-gum-7-years, SHA 85c6dcaf…, QA pass) — pulled from READY 26 Dec by Claudio's recovery decision ("improve immediately"); E29 family/health myths are banned; reuse only if Claudio asks. TIL-35 turkey myth (episodes/35-turkey-whatif, What-If 30 s, SHA 9c1025d9…, QA pass) — parked 10 Dec by Claudio's "Go back to normal format everyday"; not to be published unless Claudio asks.
 

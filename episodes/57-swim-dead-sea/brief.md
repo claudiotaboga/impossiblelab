@@ -1,5 +1,5 @@
-# TIL-57 brief — WHAT IF YOU SWAM IN THE DEAD SEA? (recovery r6 · V5 OUTLIER · all-Blender control)
-Built 31 Dec 2026 (scheduled build run, unattended) for the Fri 1 Jan 16:00 slot. Binding: TIL-56 end card "TOMORROW: SWIM IN THE DEAD SEA?".
+# TIL-57 brief — WHAT IF YOU SWAM IN THE DEAD SEA? (Playbook v5 answer-first, v2 · V5 · all-Blender control)
+Built 31 Dec 2026 (scheduled build run, unattended) for the Fri 1 Jan 16:00 slot. Binding: TIL-56 end card "TOMORROW: SWIM IN THE DEAD SEA?". **v2 (31 Dec evening, Claudio "Use the suggestions explained in the video"):** rebuilt answer-first, with no bet: frame 0 already shows the Dead Sea float high and the fresh one barely afloat, and line 1 states the answer. Recipe audit: all 3× hits opened on a claim (hold 60–72 %); bet reels held 49.5–57.5 %.
 
 ## 1. Performance update (guard capture 31 Dec 15:02 CET)
 - TIL-55 (V3 neutron-star teaspoon, visual bet) 24 h: IG reach 126 = 0.23× the 556 rolling median (53 reels), views 173, hook hold 57.5 %, watch 9.7 s = 65 %, 0 shares/saves; YT 1,018.
@@ -19,18 +19,18 @@ Built 31 Dec 2026 (scheduled build run, unattended) for the Fri 1 Jan 16:00 slot
 Same person floats in fresh water (barely, head at the surface) and in the Dead Sea (pops up to mid-chest). Audience: travellers, swimmers, people who "can't float". Send test: "send this to the friend who sinks in every pool" — passes (personal, true, visible).
 
 ## 4. Hooks (≤ 6 words, pose the bet)
-1. "Dead Sea: float higher, or sink?" ← WINNER (bet in the words, 6 words, both options named)
+1. "You can't sink in this sea." ← WINNER v2 (answer-first claim, 6 words; v1 bet hook "Dead Sea: float higher, or sink?" retired)
 2. "Could you even sink here?"
 3. "Same body. Two pools. Watch."
 4. "Fresh water or Dead Sea?"
 5. "Saltier water, higher you?"
 
-## 5. Script (15.0 s, Kokoro af_heart 1.10, 44 words, speech 11.4 s)
+## 5. Script v2 (15.0 s, Kokoro af_heart 1.10, 44 words, speech 10.8 s; v2 lines 2–7 start ≈ 0.55 s earlier than the table)
 | t (s) | Visual | Speech | On screen | Audio |
 |---|---|---|---|---|
-| 0.20 | Two tanks FRESH / DEAD SEA, same figure at neck level | Dead Sea: float higher, or sink? | title + FLOAT HIGHER / OR / SINK pills | ticks, lapping |
+| 0.20 | Two tanks: fresh float at the surface, Dead Sea float high (answer visible in frame 0) | You can't sink in this sea. | title + green pill SAME PERSON · DEAD SEA: ≈ 1/5 ABOVE (0–5 s) | ticks, lapping |
 | 2.05 | Fresh figure settles to the top of the head; push-in | In fresh water, you barely float. | — | soft whoomph |
-| 3.94 | Dead Sea figure pops up to mid-chest | Here, a fifth of you pops out. | DEAD SEA: FLOATS HIGHER · chip ≈ 1/5 ABOVE | splash |
+| 3.39 | Dead Sea float is dunked and pops straight back up | Here, a fifth of you pops out. | answer pill stays | splash |
 | 5.70 | Ocean glass + 1 salt cube vs Dead Sea glass + 10 cubes | It's almost ten times saltier than the ocean, | chip ≈ 10× SALTIER; FOLLOW pill 5.0–8.2 | plinks |
 | 8.01 | Balance: 1 L water vs 1 L Dead Sea, tips to Dead Sea | so each litre weighs a quarter more than water. | 1.00 kg / 1.24 kg · chip | creak + clunk |
 | 10.30 | Close on the Dead Sea float, arm comes out | The catch? | — | — |
@@ -45,7 +45,7 @@ scene_ep57.py: tank() cut-aways from ep52 (#09 olive-oil set), upright mannequin
 See meta.json (share line "the friend who sinks in every pool", series line → tomorrow B3 + 🔔 follow, ⚠️ Don't try this, 8 hashtags).
 
 ## 8. Experiment record
-Recovery r6, V5 OUTLIER, bet #6 (visual: same person, two liquids). Hybrid test: all-Blender CONTROL (TIL-57/59/61 vs hybrid TIL-58/60/62). Higgsfield credits used: 0. Next: TIL-58 = B3 ice in salt vs tap water (BASE, per alternation rule D; hybrid slot).
+Playbook v5 reel 1 (answer-first, sound-off frame 0), V5 idea; first test of v5 vs the bet reels TIL-53..56 (hook hold). Hybrid test: all-Blender CONTROL (TIL-57/59/61 vs hybrid TIL-58/60/62). Higgsfield credits used: 0. Next: TIL-58 = B3 ice in salt vs tap water (binding end card; hybrid slot, the realistic shot = the answer-first frame 0).
 
 ## 9. Sources (verified 31 Dec)
 - Meiburg & Lensky, Annu. Rev. Fluid Mech. (UCSB preprint): Dead Sea "typical density of approximately 1.24 g/cm³"; "salinity level nearly ten times that of the ocean".
