@@ -1,0 +1,51 @@
+[
+ {
+  "i": 1,
+  "text": "Dead Sea: float higher, or sink?",
+  "file": "vo/line1.wav",
+  "dur": 1.646,
+  "sr": 24000
+ },
+ {
+  "i": 2,
+  "text": "In fresh water, you barely float.",
+  "file": "vo/line2.wav",
+  "dur": 1.691,
+  "sr": 24000
+ },
+ {
+  "i": 3,
+  "text": "Here, a fifth of you pops out.",
+  "file": "vo/line3.wav",
+  "dur": 1.56,
+  "sr": 24000
+ },
+ {
+  "i": 4,
+  "text": "It's almost ten times saltier than the ocean,",
+  "file": "vo/line4.wav",
+  "dur": 2.109,
+  "sr": 24000
+ },
+ {
+  "i": 5,
+  "text": "so each litre weighs a quarter more than water.",
+  "file": "vo/line5.wav",
+  "dur": 2.097,
+  "sr": 24000
+ },
+ {
+  "i": 6,
+  "text": "The catch?",
+  "file": "vo/line6.wav",
+  "dur": 0.575,
+  "sr": 24000
+ },
+ {
+  "i": 7,
+  "text": "Every tiny cut stings like fire.",
+  "file": "vo/line7.wav",
+  "dur": 1.702,
+  "sr": 24000
+ }
+]

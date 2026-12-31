@@ -1,0 +1,49 @@
+{
+ "episode_id": "TIL-57",
+ "status": "ready",
+ "qa_passed": true,
+ "width": 1080,
+ "height": 1920,
+ "duration_seconds": 15.0,
+ "title": "What if you swam in the Dead Sea?",
+ "video_url": "https://raw.githubusercontent.com/claudiotaboga/impossiblelab/main/episodes/57-swim-dead-sea/video.mp4",
+ "caption": "You'd float with about a fifth of your body sticking out. 🌊🧂\n\nTake the same person and put them in fresh water and in the Dead Sea. The Dead Sea is almost ten times saltier than the ocean, so its brine is about 1.24 g/cm³ (Meiburg & Lensky, UCSB): one litre weighs about 1.24 kg instead of 1.00 kg. An average human body is about 0.985 g/cm³, so by Archimedes' principle only about 79 % of you stays under (0.985 ÷ 1.24), and roughly 20 % rides above the surface. In fresh water you barely float: about 98 % under. It varies with your breath and body fat. The catch: that salty brine makes every small cut sting badly and burns if it gets in your eyes. Sources: Meiburg & Lensky (UCSB); UW-Madison CIMSS; USGS Water Science School; University Physics (Young & Freedman); National Geographic.\n\nSend this to the friend who sinks in every pool.\n\nTomorrow: an ice cube in salt water vs tap water, which melts first? 🔔 Follow @the.impossible.lab (or subscribe on YouTube) so you don't miss it.\n\n⚠️ Don't try this. Never dive in or splash in the Dead Sea: the brine burns your eyes and stings every cut.\n\n#deadsea #physics #science #buoyancy #whatif #sciencefacts #stem #theimpossiblelab",
+ "sources": [
+  "Meiburg & Lensky, Annual Review of Fluid Mechanics (UCSB preprint): Dead Sea 'typical density of approximately 1.24 g/cm3', 'salinity level nearly ten times that of the ocean' https://me.ucsb.edu/sites/default/files/publications/Meiburg/Meiburg%20%2B%20Lensky%20ARFM%20submitted.pdf",
+  "UW-Madison CIMSS SAGE oceanography: Dead Sea salinity approaches 300 per mil at 40 m and is 332 per mil (saturated) below 100 m, nearly ten times the oceans https://cimss.ssec.wisc.edu/sage/oceanography/lesson3/ocean/dead_max.htm",
+  "USGS Water Science School, Floating in the Dead Sea: no outflow so salt concentrates; denser than sea water; people float 'as if in a chair' https://water.usgs.gov/edu/gallery/dead-sea-floating.html",
+  "Young & Freedman, University Physics, problem 13.44: average density of the human body 985 kg/m3 https://vaia.com/en-us/textbooks/physics/university-physics-with-modern-physics-1-edition/chapter-13/problem-44-the-average-density-of-the-human-body-is-985-math",
+  "OpenStax-based Physics (UCF Pressbooks) 14.4 Archimedes' principle: fraction submerged = rho_object / rho_fluid https://pressbooks.online.ucf.edu/phy2048tjb/chapter/14-4-archimedes-principle-and-buoyancy/",
+  "National Geographic Travel (Nanos 2009), Ten things to know before you go bobbing in the Dead Sea: open cuts sting badly; water in the eye burns; don't put your face in https://www.nationalgeographic.com/travel/article/blogging_through_israel_bobbin",
+  "Own calculation: 0.985/1.24 = 0.79 submerged -> about 21 % (voice 'a fifth', card about 20 %) above; 0.985/1.000 = 98.5 % under in fresh water; 1.24 kg per litre = 'a quarter more'"
+ ],
+ "disclaimer": "⚠️ Don't try this. Never dive in or splash in the Dead Sea: the brine burns your eyes and stings every cut.",
+ "qa": {
+  "duration_s": 15.0,
+  "resolution": "1080x1920",
+  "video": "H.264 High yuv420p, 24 fps (360 frames), faststart",
+  "audio": "AAC LC 128k 48 kHz stereo",
+  "max_1s_video_mbps": 2.8,
+  "loudness_lufs": -14.1,
+  "true_peak_dbfs": -1.5,
+  "frames_inspected": [
+   "0.3",
+   "2.5",
+   "4.2",
+   "5.4",
+   "6.3",
+   "8.3",
+   "9.6",
+   "10.2",
+   "11.0",
+   "12.1",
+   "13.3",
+   "14.4",
+   "14.96",
+   "loop 359 vs 0 (mean diff 1.4)"
+  ],
+  "notes": "bet = FLOAT HIGHER / OR / SINK pills over two tanks with the same figure at the same height (frame 0); reveal pill at y 440 from 4.0 s (moved up from 552 to clear the 3D tank labels); chips 5.85/8.95 s; scale set re-rendered (frames 191-246) with a wider lens so labels stay inside the frame; caption has Don't try this + follow line; 8 hashtags",
+  "higgsfield_credits": 0,
+  "render_min": 58
+ }
+}
