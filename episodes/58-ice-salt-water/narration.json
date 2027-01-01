@@ -1,0 +1,44 @@
+[
+ {
+  "i": 1,
+  "text": "Salty water melts ice slower.",
+  "file": "vo/line1.wav",
+  "dur": 1.607,
+  "sr": 24000
+ },
+ {
+  "i": 2,
+  "text": "In tap water, it's gone in about ten minutes.",
+  "file": "vo/line2.wav",
+  "dur": 2.275,
+  "sr": 24000
+ },
+ {
+  "i": 3,
+  "text": "Cold meltwater sinks. Warm water moves in.",
+  "file": "vo/line3.wav",
+  "dur": 2.602,
+  "sr": 24000
+ },
+ {
+  "i": 4,
+  "text": "In salt water, it floats on top.",
+  "file": "vo/line4.wav",
+  "dur": 1.797,
+  "sr": 24000
+ },
+ {
+  "i": 5,
+  "text": "That cold lid roughly doubles its life.",
+  "file": "vo/line5.wav",
+  "dur": 2.042,
+  "sr": 24000
+ },
+ {
+  "i": 6,
+  "text": "Yet on roads, salt melts ice faster.",
+  "file": "vo/line6.wav",
+  "dur": 2.056,
+  "sr": 24000
+ }
+]

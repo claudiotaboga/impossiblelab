@@ -1,0 +1,51 @@
+{
+ "episode_id": "TIL-58",
+ "status": "ready",
+ "qa_passed": true,
+ "width": 1080,
+ "height": 1920,
+ "duration_seconds": 15.0,
+ "title": "Why ice melts slower in salt water #physics",
+ "video_url": "https://raw.githubusercontent.com/claudiotaboga/impossiblelab/main/episodes/58-ice-salt-water/video.mp4",
+ "caption": "Salty water melts ice slower. 🧊🧂\n\nDrop the same ice cube into tap water and into salt water. In tap water its cold meltwater is denser than the warmer water around it, so it sinks, and warm water keeps flowing in: the cube is gone in about 10 minutes (Louisiana Sea Grant classroom test). In salt water the fresh meltwater is lighter than the brine, so it floats on top as a cold layer that shields the cube: it lasts roughly twice as long (UIUC Physics Van). Times depend on cube size, temperature and how salty the water is. The twist: salt sprinkled straight onto ice lowers its freezing point and melts it, which is why roads get salted. Sources: UIUC Physics Van; Louisiana Sea Grant; MIT BLOSSOMS; Rutgers Marine Science.\n\nSend this to the friend who salts everything to melt ice.\n\nTomorrow: could a penny dropped from a skyscraper hurt you? 🔔 Follow @the.impossible.lab (or subscribe on YouTube) so you don't miss it.\n\n⚠️ Don't try this. Never drink the salty, dyed water, and keep food dye away from small kids.\n\n#ice #physics #science #kitchenscience #scienceexperiment #sciencefacts #stem #theimpossiblelab",
+ "sources": [
+  "UIUC Physics Van Q&A 1662, Why does ice melt faster in tap water than in salt water?: cold meltwater is denser than warm tap water and sinks (convection); salt water is denser than tap water warm or cold, so the meltwater stays on top and the cube melts much more slowly; reader test: tap water melts cubes in about half the time; direct salt contact promotes melting https://van.physics.illinois.edu/ask/listing/1662",
+  "Louisiana Sea Grant, CEGO Ice Cube Experiment: after about 10 minutes the freshwater ice cube has fully melted; the salt-water cube forms a thin coloured layer at the top https://www.laseagrant.org/wp-content/uploads/CEGO-Ice-Cube-Experiment.pdf",
+  "MIT BLOSSOMS, Will an ice cube melt faster in freshwater or saltwater? (transcript): fresh water clearly faster; cold fresh meltwater floats on the denser salt water and forms a cold layer https://web.mit.edu/blossoms/sites/default/files/video/transcript/Ice-CubeMelt-Transcript.pdf",
+  "Rutgers Marine Science, Ice Cubes Explanation: meltwater floats on salt water and insulates the ice https://datalab.marine.rutgers.edu/explorations/chemistry/documents/Ice%20Cubes%20Explanation.pdf",
+  "Hook shot: AI-generated with Higgsfield (seedance_2_5), job 80710ffe-9079-4eb7-958f-c47a705e72fb, 15 credits; illustrative, physics checked against the sources above"
+ ],
+ "disclaimer": "⚠️ Don't try this. Never drink the salty, dyed water, and keep food dye away from small kids.",
+ "higgsfield_credits": 15,
+ "sha256": "72f39d91d3820e612cac706e21ccb0d80e549cee0e437c9c0916633b902f7c5f",
+ "qa": {
+  "duration_s": 15.0,
+  "resolution": "1080x1920",
+  "video": "H.264 High yuv420p, 24 fps (360 frames), faststart",
+  "audio": "AAC LC 128k 48 kHz stereo",
+  "max_1s_video_mbps": 2.76,
+  "loudness_lufs": -14.2,
+  "true_peak_dbfs": -2.0,
+  "frames_inspected": [
+   "0.0 sound-off test: tap glass blue plume sinking, salt glass blue layer on top + title + answer pill + TAP/SALT WATER tags",
+   "0.3",
+   "1.9",
+   "2.5",
+   "3.8",
+   "4.9",
+   "5.5",
+   "6.8",
+   "8.0",
+   "9.0",
+   "9.9",
+   "10.2",
+   "11.7",
+   "12.2",
+   "13.0",
+   "13.9",
+   "14.6",
+   "14.9 loop (clip 23 -> clip 24 = frame 0)"
+  ],
+  "notes": "HYBRID: frames 0-47 + 350-359 realistic Higgsfield clip (seedance_2_5, 15 credits), 48-349 Blender. First encode true peak -0.4 dBFS -> re-muxed with a limiter (-14.2 LUFS, -2.0 dBTP). Close-up frames 108-238 and road frames 275-349 re-rendered: 3D labels had hit the title band. AI shot checked: no text, no artefacts, physics correct (plume sinks in tap, layer floats in salt). Caption has the Don't-try-this line + the follow line; title ends with #physics (43 chars)."
+ }
+}
