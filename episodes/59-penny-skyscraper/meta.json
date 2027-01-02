@@ -1,0 +1,36 @@
+{
+ "episode_id": "TIL-59",
+ "status": "ready",
+ "qa_passed": true,
+ "width": 1080,
+ "height": 1920,
+ "duration_seconds": 15.0,
+ "title": "Can a penny from a skyscraper kill you? #physics",
+ "video_url": "https://raw.githubusercontent.com/claudiotaboga/impossiblelab/main/episodes/59-penny-skyscraper/video.mp4",
+ "caption": "A falling penny can't kill you. 🪙🏙️\n\nA US cent weighs just 2.5 g and is flat, so it flutters like a leaf instead of diving. Air drag caps its speed after about 15 m (50 ft) of falling: it tops out near 40 km/h (25 mph), from a rooftop or from the top of a skyscraper. In Louis Bloomfield's wind-tunnel tests at Virginia Tech it felt like a flick, and one bounced off his face. With no air at all, the same drop would end at about 335 km/h (208 mph). Heavier or pointed objects are a different story. Sources: LiveScience; Scientific American; UIUC Physics Van; US Mint.\n\nSend this to the friend who still believes the penny myth.\n\nTomorrow: an egg that floats. 🔔 Follow @the.impossible.lab (or subscribe on YouTube) so you don't miss it.\n\n⚠️ Don't try this. Never drop anything from a height where people walk: heavier or pointed objects can really hurt.\n\n#physics #science #sciencefacts #mythbusting #skyscraper #stem #scienceexplained #theimpossiblelab",
+ "sources": [
+  "LiveScience, Life's Little Mysteries 18832 (Louis Bloomfield, Virginia Tech wind-tunnel tests): terminal velocity about 25 mph (40 km/h) after about 50 ft (15 m); flutters like a leaf; feels like a flick on the forehead; 208 mph (335 km/h) without air resistance https://livescience.com/18832-penny-dropped-skyscraper.html",
+  "Scientific American, Could a penny dropped off a skyscraper kill you?: about 25 mph after about 50 ft; Bloomfield: 'one bounced off my face once' https://www.scientificamerican.com/article/could-a-penny-dropped-off/",
+  "UIUC Physics Van Q&A 8546, Pennies From Heaven: terminal speed of order 20-30 mph, 'enough to give you a jolt but not enough to kill you' https://van.physics.illinois.edu/ask/listing/8546",
+  "US Mint, Coin Specifications: cent 2.500 g, 0.750 in (19.05 mm) https://usmint.gov/learn/coin-specifications"
+ ],
+ "disclaimer": "⚠️ Don't try this. Never drop anything from a height where people walk: heavier or pointed objects can really hurt.",
+ "higgsfield_credits": 0,
+ "sha256": "938952b4f655ad85bc467f5dfc0a7165fd0f1bd352f35a711400ef9241755d9b",
+ "qa": {
+  "duration_s": 15.0,
+  "resolution": "1080x1920",
+  "video": "H.264 High yuv420p, max 1-s window 4.06 Mbps",
+  "audio": "AAC 128k 48 kHz stereo",
+  "loudness": "-14.1 LUFS integrated, -1.9 dBTP",
+  "faststart": true,
+  "first_sound_s": 0.0,
+  "frame0_moving": true,
+  "cut_frame": 40,
+  "loop_frame_diff": 0.7,
+  "onscreen_words": 7,
+  "disclaimer": true,
+  "follow_invite": true,
+  "render_min": "≈ 63 (2 processes, ≈ 20 s/frame)"
+ }
+}

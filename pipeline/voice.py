@@ -4,12 +4,13 @@ from kokoro_onnx import Kokoro
 from config import VOICE, VOICE_SPEED
 
 LINES = [
-    "Teaspoon or mountain: which is heavier?",
-    "Fill the spoon with neutron star.",
-    "Its atoms are crushed into neutrons.",
-    "It's a tie: over a billion tonnes each.",
-    "It drops straight through your table.",
-    "One metre away, it pulls you seventeen times harder than Earth.",
+    "A falling penny can't kill you.",
+    "It's flat and light, so it flutters.",
+    "Air caps its speed within fifteen metres.",
+    "It lands at about forty kilometres an hour.",
+    "No air? It'd hit at over three hundred.",
+    "A physicist got hit in the face.",
+    "It bounced off.",
 ]
 
 k = Kokoro("models/kokoro-v1.0.onnx", "models/voices-v1.0.bin")

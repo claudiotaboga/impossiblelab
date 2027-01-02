@@ -10,30 +10,52 @@ def font(w, s): return ImageFont.truetype(F + f"Inter-{w}.otf", s)
 AMBER = (255, 176, 46); WHITE = (255, 255, 255); INK = (18, 12, 6)
 
 # ---- per-episode content: the only block to change for a new episode ----
-EP_NUM = 57   # Playbook v5 (answer-first, Claudio 31 Dec) · V5 Dead Sea (binding) · all-Blender control (hybrid test)
-TITLE = ["WHAT IF YOU SWAM", "IN THE DEAD SEA?"]
+EP_NUM = 59   # Playbook v5 + v5.1 hooks · V4 penny from a skyscraper (binding) · all-Blender control (hybrid test)
+TITLE = ["PENNY FROM A", "SKYSCRAPER"]
+ANSWER = "ONLY 40 km/h"
 FACTS = [  # (start, end, text) — times match the narration lines
-    (5.30, 7.30, "≈ 10× SALTIER THAN THE OCEAN"),
-    (8.40, 9.60, "1 LITRE: 1.24 kg vs 1.00 kg"),
+    (3.75, 5.55, "TOP SPEED AFTER ≈ 15 m"),
+    (5.95, 7.90, "≈ 40 km/h  ·  25 mph"),
+    (10.45, 12.90, "VIRGINIA TECH WIND-TUNNEL TEST", 1190),
 ]
-CARD_SUB = "Floating in the Dead Sea vs fresh water"
-CARD = [("Dead Sea brine", "≈ 1.24 g/cm³", "typical density · Meiburg & Lensky, UCSB"),
-        ("Salt", "≈ 10× the ocean", "≈ 330 g/kg at depth · UW CIMSS"),
-        ("Body ≈ 0.985 g/cm³", "≈ 20 % above", "Archimedes: 1 − 0.985/1.24 · varies"),
+CARD_SUB = "A penny dropped from a skyscraper"
+CARD = [("Penny top speed", "≈ 40 km/h", "25 mph after ≈ 15 m · Virginia Tech"),
+        ("With no air", "≈ 335 km/h", "208 mph · no drag · LiveScience"),
+        ("US cent", "2.5 g", "flat, light · US Mint"),
        ]
-DISCLAIMER = "Don't try this. Never dive in or splash: it burns eyes."
+DISCLAIMER = "Don't try this. Never drop things where people walk."
 DISC_COLOR = (255, 120, 90)   # red "Don't try this."
-NEXT = "TOMORROW: ICE IN SALT WATER OR TAP?"   # binds TIL-58 = B3 (hybrid slot)
-# bet (recovery plan rule 2): two options side by side from frame 0, then the reveal
+NEXT = "TOMORROW: AN EGG THAT FLOATS"   # binds TIL-60 = B4 (hybrid slot)
 RED_B, GREEN_B = (225, 55, 40), (30, 170, 75)
-BET_X = 250             # the two options of the bet, side by side above the two tanks
-BET_END = 0.0          # options through the fresh-water beat; chip 1 needs the band at 4.1 s
-REVEAL_START = -1.0     # "FLOATS HIGHER" from the reveal line
-OUT_END = 5.00
-STUCK_START = 99.0      # unused this episode
-SHIFT_UP = None
-LOW_LINES = set()   # two-row captions that start 40 px lower; empty by default
+BET_X = 250
+BET_END = 0.0          # no bet pills (Playbook v5)
+REVEAL_START = -1.0    # answer pill from frame 0
+OUT_END = 3.40
+STUCK_START = 99.0
+SHIFT_UP = (195, 248, 160)   # bars set: lift the short blue bar above the captions
+LOW_LINES = set()
 NEXT_START = round(CARD_START + 0.40, 2)
+import json as _json
+SCR = {int(k): v for k, v in _json.load(open("/home/claude/reel/screen.json")).items()}
+BEATS = _json.load(open("/home/claude/reel/beats.json"))
+T_CUT = BEATS["t_cut"]; T5 = BEATS["t"][3]; T6 = BEATS["t"][4]; T_HIT = BEATS["t_hit"]
+def penny_layer(img, f, t):
+    """amber ring around the penny + live speed readout on the fall (ep59)."""
+    p = SCR.get(f, {})
+    d = ImageDraw.Draw(img)
+    if T_CUT <= t < T5 - 0.05 and "p2" in p:
+        x, y = p["p2"][0] * W, p["p2"][1] * H
+        d.ellipse((x - 62, y - 62, x + 62, y + 62), outline=(*AMBER, 255), width=6)
+        s = t - T_CUT; v = 40.2 * math.tanh(9.81 * s / 11.18)
+        pill(img, x + 200 if x < W / 2 else x - 200, y, f"{v:4.0f} km/h", font("Black", 48), INK, AMBER, pad=(26, 12))
+    elif "p1" in p and (t < T_HIT[0] + 0.25 or (T6 <= t < 14.58 and abs(t - T_HIT[1]) < 0.6 and t < T_HIT[1] + 0.25) or t >= 14.58):
+        x, y = p["p1"][0] * W, p["p1"][1] * H
+        if 0 < x < W and 0 < y < H: d.ellipse((x - 50, y - 50, x + 50, y + 50), outline=(*AMBER, 255), width=5)
+    if T5 - 0.05 <= t < T6 - 0.05:
+        for key, txt, col in (("air", "WITH AIR ≈ 40 km/h", (20, 60, 160)), ("noair", "NO AIR ≈ 335 km/h", RED_B)):
+            if key in p:
+                g = ease((t - T5 - (0.2 if key == "air" else 1.0)) / 0.3)
+                if g > 0: pill(img, *((min(max(p[key][0] * W, 250), W - 250), 1080) if key == "air" else (400, 600)), txt, font("ExtraBold", 38), col, WHITE, pad=(24, 12), a=g)
 
 # ---- follow invite (Claudio, 20 Nov 2026: "invite the viewer to subscribe to the channel") — house rule, every reel ----
 # Shown mid-reel, while most viewers are still watching (avg watch ≈ 9 s; the 13.5 s end card is seen by few),
@@ -99,12 +121,14 @@ def frame(f):
         shadow_text(img, (W / 2, 426), "OR", font("Black", 40), WHITE, blur=6)
     elif REVEAL_START <= t < OUT_END:
         al = min(ease((t - REVEAL_START) / 0.25), ease((OUT_END - t) / 0.25))
-        pill(img, W / 2, 440, "SAME PERSON · DEAD SEA: ≈ 1/5 ABOVE", font("ExtraBold", 40), GREEN_B, WHITE, pad=(30, 16), a=al)
+        pill(img, W / 2, 440, ANSWER, font("Black", 50), GREEN_B, WHITE, pad=(34, 16), a=al)
+    penny_layer(img, f, t)
     # fact chips
-    for (a, b, txt) in FACTS:
+    for fa in FACTS:
+        a, b, txt = fa[:3]; yy = fa[3] if len(fa) > 3 else 440
         if a <= t <= b:
             al = min(ease((t - a) / 0.25), ease((b - t) / 0.25))
-            pill(img, W / 2, 440 + 20 * (1 - al), txt, font("ExtraBold", 40), (20, 60, 160), WHITE, a=al)
+            pill(img, W / 2, yy + 20 * (1 - al), txt, font("ExtraBold", 40), (20, 60, 160), WHITE, a=al)
 
     # word-by-word captions
     d = ImageDraw.Draw(img)

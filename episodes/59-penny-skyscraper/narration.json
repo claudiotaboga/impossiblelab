@@ -1,0 +1,51 @@
+[
+ {
+  "i": 1,
+  "text": "A falling penny can't kill you.",
+  "file": "vo/line1.wav",
+  "dur": 1.448,
+  "sr": 24000
+ },
+ {
+  "i": 2,
+  "text": "It's flat and light, so it flutters.",
+  "file": "vo/line2.wav",
+  "dur": 1.715,
+  "sr": 24000
+ },
+ {
+  "i": 3,
+  "text": "Air caps its speed within fifteen metres.",
+  "file": "vo/line3.wav",
+  "dur": 1.974,
+  "sr": 24000
+ },
+ {
+  "i": 4,
+  "text": "It lands at about forty kilometres an hour.",
+  "file": "vo/line4.wav",
+  "dur": 2.161,
+  "sr": 24000
+ },
+ {
+  "i": 5,
+  "text": "No air? It'd hit at over three hundred.",
+  "file": "vo/line5.wav",
+  "dur": 2.042,
+  "sr": 24000
+ },
+ {
+  "i": 6,
+  "text": "A physicist got hit in the face.",
+  "file": "vo/line6.wav",
+  "dur": 1.582,
+  "sr": 24000
+ },
+ {
+  "i": 7,
+  "text": "It bounced off.",
+  "file": "vo/line7.wav",
+  "dur": 0.804,
+  "sr": 24000
+ }
+]

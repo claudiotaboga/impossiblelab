@@ -151,20 +151,14 @@ def tinkles(t0, dur, k=10):  # falling shards
 def pop(g=1.0, f=None):  # popcorn pop: short bright snap + small body
     n = int(0.09 * SR); tt = np.arange(n) / SR; f = f or rng.uniform(500, 1100)
     return (hp(rng.standard_normal(n), 1800) * np.exp(-tt * 90) * 0.9 + np.sin(2 * np.pi * f * tt) * np.exp(-tt * 60) * 0.6) * g
-# ---- episode 55 SFX: ticks on the bet, star hum, atom crush, seesaw clunk, table crack + fall, low pull hum ----
-t1, t2, t3, t4, t5, t6 = B["t"]; TL = B["t_loop"]
-def hum(dur, f, g=1.0):
-    n = int(dur * SR); tt = np.arange(n) / SR
-    return (np.sin(2 * np.pi * f * tt) + 0.4 * np.sin(2 * np.pi * 2.01 * f * tt)) * env(n, 0.2, 0.3) * g
-def crack(g=1.0):
-    n = int(0.35 * SR); tt = np.arange(n) / SR
-    return hp(rng.standard_normal(n), 900) * np.exp(-tt * 14) * g
-put(sfx, tick(), 0.25, 0.10); put(sfx, tick(), 0.75, 0.08)
-put(sfx, hum(1.6, 110, 0.12), t2 + 0.1)
-put(sfx, thud(0.25, 70), t3 + 1.45, 0.35)
-put(sfx, thud(0.3, 55), B["t_tie"] + 0.45, 0.45); put(sfx, clink(1800, 0.25), B["t_tie"] + 0.5, 0.06)
-put(sfx, crack(1.0), B["t_drop"] + 0.55, 0.30); put(sfx, thud(0.4, 45), B["t_drop"] + 0.6, 0.5)
-put(sfx, hum(2.6, 70, 0.10), t6 + 0.4)
+# ---- episode 59 SFX: click at 0:00, coin tink on the forehead, falling wind, whoosh for the no-air bar, second tink ----
+t2, t3, t4, t5, t6, t7 = B["t"]; TL = B["t_loop"]
+put(sfx, tick(0.04), 0.0, 0.35)
+put(sfx, clink(2600, 0.45), B["t_hit"][0], 0.55); put(sfx, thud(0.15, 160), B["t_hit"][0], 0.15)
+put(sfx, whoosh(0.35, 800, 4000), B["t_cut"] - 0.2, 0.25)
+put(sfx, wind(t5 - B["t_cut"], 0.35), B["t_cut"])
+put(sfx, whoosh(1.0, 300, 5000), t5 + 0.5, 0.40); counter(t5 + 0.55, t5 + 1.45, 14, 900, 2400, 0.08)
+put(sfx, clink(2600, 0.45), B["t_hit"][1], 0.55); put(sfx, thud(0.15, 160), B["t_hit"][1], 0.15)
 put(sfx, tick(), TL, 0.08)
 amb = lp(rng.standard_normal(N), 300) * 0.010
 
