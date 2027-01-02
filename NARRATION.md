@@ -22,3 +22,7 @@ Pacing lives in `pipeline/config.py`: 15 s reel, Kokoro `af_heart` at speed 1.10
 - **Plain words.** "Thicker", not "more viscous"; "catch fire", not "ignite".
 - **Every number must be checkable** and match the card. Qualify estimates ("about", "nearly").
 - **Read it aloud once.** If a line needs a breath in the middle, split it.
+
+
+## Hook rules v5.1 (Claudio 2 Jan 2027) — see STRATEGY.md "PLAYBOOK v5.1 HOOK RULES"
+Line 1: ≤ 6 words, no intro, answer-first, one pattern: mistake/negation · secret · contrarian · direct target · result + number. The on-screen text never repeats line 1 word for word (it adds the number or the promise). First sound at 0:00, voice at 0.05 s.

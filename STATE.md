@@ -14,6 +14,9 @@ Spec: STRATEGY.md "PLAYBOOK v5: ANSWER-FIRST" (last NEXT BUILD INSTRUCTION; repl
 - ep58: 3D labels above objects land in the title band (y 190–480) in close-ups → hide them there or use overlay chips; first encode hit −0.4 dBTP → re-mux audio with alimiter (limit 0.78, loudnorm I −13.5) → −14.2 LUFS / −2.0 dBTP.
 - Build tips: title + chips + answer pill own y 190–480; captions ~64–73 %; bpy 5.3.1 cp313 wheel via proxy; keep the wheel filename; find -delete stale stills before the full render; a container restart kills nohup renders — re-launch, existing frames are skipped.
 
+## Hook rules v5.1 (Claudio 2 Jan) — STRATEGY.md last NEXT BUILD INSTRUCTION
+Frame 0 in motion + result first · cut/push-in at 1.5–2 s · title + pill ≤ 8 words, ≠ line 1, safe zone · line 1 ≤ 6 words, no intro, 5 patterns · first sound 0:00, voice 0.05 s (config START 0.05).
+
 ## Standing rules (Claudio) — unchanged
 Verified science, sources in meta.json · "⚠️ Don't try this." on caption + card · follow invite in video end + caption 🔔 line · caption v2 (share line + series line, no bait) · safe content (no graphic harm, no brands/real people) · no planets/space · Playbook v5 (answer-first, one format, no family bolt-ons/health myths, 3× hits → 5 more of the same) · no medical advice · never resend locked/registered episodes, never clear locks, webhook URL never in the repo.
 
